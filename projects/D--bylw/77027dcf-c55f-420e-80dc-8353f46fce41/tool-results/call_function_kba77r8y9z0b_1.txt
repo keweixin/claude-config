@@ -1,0 +1,1036 @@
+     1→     1→import React, { useEffect, useRef, useState } from "react";
+     2→     2→import {
+     3→     3→  Activity,
+     4→     4→  AlertTriangle,
+     5→     5→  Ban,
+     6→     6→  CheckCircle2,
+     7→     7→  ChevronLeft,
+     8→     8→  ChevronRight,
+     9→     9→  Cpu,
+    10→    10→  HardDriveDownload,
+    11→    11→  RefreshCw,
+    12→    12→  Reply,
+    13→    13→  Server,
+    14→    14→  Settings,
+    15→    15→  Shield,
+    16→    16→  ShieldAlert,
+    17→    17→  ShieldCheck,
+    18→    18→  Sparkles,
+    19→    19→  SquarePen,
+    20→    20→  Trash2,
+    21→    21→  Users,
+    22→    22→} from "lucide-react";
+    23→    23→import { AnimatePresence, motion } from "motion/react";
+    24→    24→
+    25→    25→import { AdminAPI, AdminExtraAPI } from "../api";
+    26→    26→import { ConfirmDialog, EmptyState, LoadingState, MetricCard, PageHeader, Panel, StatusBadge, MiniProgress, PageShell } from "../components/common";
+    27→    27→import { cn, formatBytes, formatDate, normalizeStatus, unwrap } from "../utils";
+    28→    28→import type { ModalConfig } from "../types";
+    29→    29→
+    30→    30→type AnyRecord = Record<string, any>;
+    31→    31→
+    32→    32→function readError(error: unknown) {
+    33→    33→  if (error instanceof Error) return error.message || "Request failed";
+    34→    34→  if (typeof error === "string" && error.trim()) return error;
+    35→    35→  return "Request failed";
+    36→    36→}
+    37→    37→
+    38→    38→function useResource<T>(factory: () => Promise<T>, deps: React.DependencyList = []) {
+    39→    39→  const factoryRef = useRef(factory);
+    40→    40→  factoryRef.current = factory;
+    41→    41→  const [data, setData] = useState<T | null>(null);
+    42→    42→  const [loading, setLoading] = useState(true);
+    43→    43→  const [error, setError] = useState<string | null>(null);
+    44→    44→  const [tick, setTick] = useState(0);
+    45→    45→
+    46→    46→  useEffect(() => {
+    47→    47→    let active = true;
+    48→    48→    setLoading(true);
+    49→    49→    setError(null);
+    50→    50→    factoryRef.current()
+    51→    51→      .then((value) => active && setData(value))
+    52→    52→      .catch((err) => active && setError(readError(err)))
+    53→    53→      .finally(() => active && setLoading(false));
+    54→    54→    return () => {
+    55→    55→      active = false;
+    56→    56→    };
+    57→    57→  }, [tick, ...deps]);
+    58→    58→
+    59→    59→  return { data, loading, error, reload: () => setTick((n) => n + 1), setData };
+    60→    60→}
+    61→    61→
+    62→    62→function getList<T>(payload: AnyRecord | null | undefined, keys: string[]) {
+    63→    63→  if (!payload) return [] as T[];
+    64→    64→  
+    65→    65→  for (const key of keys) {
+    66→    66→    const val = payload[key];
+    67→    67→    if (Array.isArray(val)) return val as T[];
+    68→    68→    if (val && typeof val === 'object') {
+    69→    69→      if (Array.isArray(val.items)) return val.items as T[];
+    70→    70→      if (Array.isArray(val.data)) return val.data as T[];
+    71→    71→      if (Array.isArray(val.rows)) return val.rows as T[];
+    72→    72→    }
+    73→    73→  }
+    74→    74→  
+    75→    75→  if (Array.isArray(payload.items)) return payload.items as T[];
+    76→    76→  if (Array.isArray(payload.data)) return payload.data as T[];
+    77→    77→  if (Array.isArray(payload.rows)) return payload.rows as T[];
+    78→    78→  return [] as T[];
+    79→    79→}
+    80→    80→
+    81→    81→function getNumber(value: any, fallback = 0) {
+    82→    82→  const parsed = Number(value);
+    83→    83→  return Number.isFinite(parsed) ? parsed : fallback;
+    84→    84→}
+    85→    85→
+    86→    86→function clampPercent(value: any) {
+    87→    87→  return Math.max(0, Math.min(100, getNumber(value)));
+    88→    88→}
+    89→    89→
+    90→    90→function formatPercent(value: any) {
+    91→    91→  return `${clampPercent(value).toFixed(0)}%`;
+    92→    92→}
+    93→    93→
+    94→    94→function shortText(value: any, fallback = "--") {
+    95→    95→  if (value === null || value === undefined || value === "") return fallback;
+    96→    96→  return String(value);
+    97→    97→}
+    98→    98→
+    99→    99→
+   100→   100→
+   101→   101→function ErrorState({ message, onRetry }: { message: string; onRetry: () => void }) {
+   102→   102→  return (
+   103→   103→    <div className="panel">
+   104→   104→      <div className="empty-state border-rose-200 text-rose-700">
+   105→   105→        <AlertTriangle size={22} className="mx-auto mb-3 text-rose-500" />
+   106→   106→        <div className="text-base font-semibold">无法加载数据</div>
+   107→   107→        <div className="mx-auto mt-2 max-w-xl text-sm">{message}</div>
+   108→   108→        <button className="btn-primary mt-5" onClick={onRetry}>
+   109→   109→          <RefreshCw size={16} />
+   110→   110→          <span>重试</span>
+   111→   111→        </button>
+   112→   112→      </div>
+   113→   113→    </div>
+   114→   114→  );
+   115→   115→}
+   116→   116→
+   117→   117→function DashboardHero({
+   118→   118→  title,
+   119→   119→  subtitle,
+   120→   120→  footer,
+   121→   121→}: {
+   122→   122→  title: string;
+   123→   123→  subtitle: string;
+   124→   124→  footer?: React.ReactNode;
+   125→   125→}) {
+   126→   126→  return (
+   127→   127→    <section
+   128→   128→      className="glass-card relative overflow-hidden border-white/60"
+   129→   129→      style={{
+   130→   130→        background:
+   131→   131→          "radial-gradient(circle at 12% 18%, rgba(14,165,164,0.16), transparent 26%), radial-gradient(circle at 92% 0%, rgba(23,59,140,0.12), transparent 22%), linear-gradient(135deg, rgba(255,255,255,0.96), rgba(255,255,255,0.78))",
+   132→   132→      }}
+   133→   133→    >
+   134→   134→      <div className="absolute inset-0 bg-[linear-gradient(135deg,transparent_0_46%,rgba(255,255,255,0.05)_46%_49%,transparent_49%_100%)]" />
+   135→   135→      <div className="relative grid gap-6 lg:grid-cols-[1.2fr_0.8fr] lg:items-end">
+   136→   136→        <div>
+   137→   137→          <div className="inline-flex items-center gap-2 rounded-full border border-white/20 bg-white/10 px-4 py-2 text-[11px] font-bold uppercase tracking-[0.26em] text-cyan-200">
+   138→   138→            <Sparkles size={14} />
+   139→   139→            管理员控制台
+   140→   140→          </div>
+   141→   141→          <h2 className="mt-5 text-3xl font-black tracking-tight md:text-4xl text-slate-900">{title}</h2>
+   142→   142→          <p className="mt-3 max-w-3xl text-sm md:text-base text-slate-600">{subtitle}</p>
+   143→   143→        </div>
+   144→   144→        {footer ? <div className="lg:justify-self-end">{footer}</div> : null}
+   145→   145→      </div>
+   146→   146→    </section>
+   147→   147→  );
+   148→   148→}
+   149→   149→
+   150→   150→function StatGrid({ children }: { children: React.ReactNode }) {
+   151→   151→  return <div className="metric-grid">{children}</div>;
+   152→   152→}
+   153→   153→
+   154→   154→function TableWrap({ children }: { children: React.ReactNode }) {
+   155→   155→  return (
+   156→   156→    <div className="overflow-hidden rounded-[1.5rem] border border-white/55 bg-white/70 shadow-[0_18px_38px_rgba(15,23,42,0.05)] backdrop-blur-xl">
+   157→   157→      <div className="custom-scrollbar overflow-auto">{children}</div>
+   158→   158→    </div>
+   159→   159→  );
+   160→   160→}
+   161→   161→
+   162→   162→function useConfirmDialog() {
+   163→   163→  const [dialog, setDialog] = useState<ModalConfig>({
+   164→   164→    open: false,
+   165→   165→    title: "",
+   166→   166→    content: "",
+   167→   167→    confirmLabel: "Confirm",
+   168→   168→    tone: "primary",
+   169→   169→  });
+   170→   170→  return {
+   171→   171→    dialog,
+   172→   172→    close: () => setDialog((current) => ({ ...current, open: false })),
+   173→   173→    ask: (next: Omit<ModalConfig, "open">) => setDialog({ ...next, open: true }),
+   174→   174→  };
+   175→   175→}
+   176→   176→
+   177→   177→function useToastState() {
+   178→   178→  const [message, setMessage] = useState<string | null>(null);
+   179→   179→  useEffect(() => {
+   180→   180→    if (!message) return;
+   181→   181→    const timer = window.setTimeout(() => setMessage(null), 3200);
+   182→   182→    return () => window.clearTimeout(timer);
+   183→   183→  }, [message]);
+   184→   184→  return { message, setMessage };
+   185→   185→}
+   186→   186→
+   187→   187→function QuickToast({ message }: { message: string | null }) {
+   188→   188→  return (
+   189→   189→    <AnimatePresence>
+   190→   190→      {message ? (
+   191→   191→        <motion.div
+   192→   192→          initial={{ opacity: 0, y: 10, scale: 0.98 }}
+   193→   193→          animate={{ opacity: 1, y: 0, scale: 1 }}
+   194→   194→          exit={{ opacity: 0, y: 8, scale: 0.98 }}
+   195→   195→          className="fixed bottom-6 right-6 z-[90] rounded-2xl border border-emerald-200 bg-emerald-500/95 px-4 py-3 text-sm font-semibold text-white shadow-xl"
+   196→   196→        >
+   197→   197→          {message}
+   198→   198→        </motion.div>
+   199→   199→      ) : null}
+   200→   200→    </AnimatePresence>
+   201→   201→  );
+   202→   202→}
+   203→   203→
+   204→   204→type UserRow = {
+   205→   205→  id: number;
+   206→   206→  username?: string;
+   207→   207→  email?: string;
+   208→   208→  role?: string;
+   209→   209→  is_active?: boolean;
+   210→   210→  status?: string;
+   211→   211→  created_at?: string;
+   212→   212→  last_login?: string;
+   213→   213→};
+   214→   214→
+   215→   215→type TaskRow = {
+   216→   216→  id: number;
+   217→   217→  name?: string;
+   218→   218→  username?: string;
+   219→   219→  user_id?: number;
+   220→   220→  status?: string;
+   221→   221→  progress?: number;
+   222→   222→  created_at?: string;
+   223→   223→  completed_at?: string;
+   224→   224→};
+   225→   225→
+   226→   226→type AuditRow = {
+   227→   227→  id: number;
+   228→   228→  event_type?: string;
+   229→   229→  level?: string;
+   230→   230→  description?: string;
+   231→   231→  user_id?: number;
+   232→   232→  ip_address?: string;
+   233→   233→  created_at?: string;
+   234→   234→};
+   235→   235→
+   236→   236→type ErrorRow = {
+   237→   237→  id: number;
+   238→   238→  service?: string;
+   239→   239→  error_type?: string;
+   240→   240→  message?: string;
+   241→   241→  user_id?: number;
+   242→   242→  task_id?: number;
+   243→   243→  created_at?: string;
+   244→   244→};
+   245→   245→
+   246→   246→type ModerationRow = {
+   247→   247→  id: number;
+   248→   248→  username?: string;
+   249→   249→  user_id?: number;
+   250→   250→  content_type?: string;
+   251→   251→  content_text?: string;
+   252→   252→  risk_level?: string;
+   253→   253→  risk_score?: number;
+   254→   254→  status?: string;
+   255→   255→  reviewer_username?: string;
+   256→   256→  review_result?: string;
+   257→   257→  review_note?: string;
+   258→   258→  created_at?: string;
+   259→   259→  reviewed_at?: string;
+   260→   260→  reasons?: string[];
+   261→   261→  suggestions?: string[];
+   262→   262→};
+   263→   263→
+   264→   264→type FeedbackRow = {
+   265→   265→  id: number;
+   266→   266→  username?: string;
+   267→   267→  user_id?: number;
+   268→   268→  content?: string;
+   269→   269→  status?: string;
+   270→   270→  created_at?: string;
+   271→   271→  updated_at?: string;
+   272→   272→};
+   273→   273→
+   274→   274→type BackupRow = {
+   275→   275→  id: number;
+   276→   276→  backup_type?: string;
+   277→   277→  file_path?: string;
+   278→   278→  file_size?: number;
+   279→   279→  status?: string;
+   280→   280→  note?: string;
+   281→   281→  created_at?: string;
+   282→   282→  completed_at?: string;
+   283→   283→};
+   284→   284→
+   285→   285→type AdminStats = AnyRecord;
+   286→   286→type SystemConfig = AnyRecord;
+   287→   287→
+   288→   288→export function AdminDashboardPage() {
+   289→   289→  const [period, setPeriod] = useState("week");
+   290→   290→  const stats = useResource<AdminStats>(async () => unwrap(await AdminAPI.getStats()), []);
+   291→   291→  const usage = useResource<AnyRecord>(async () => unwrap(await AdminExtraAPI.getUsageStats(period)), [period]);
+   292→   292→  const system = useResource<AnyRecord>(async () => unwrap(await AdminExtraAPI.getSystemStatus()), []);
+   293→   293→
+   294→   294→  const metrics = [
+   295→   295→    { title: "总用户数", value: getNumber(stats.data?.users?.total), hint: `本时段新增 +${getNumber(usage.data?.users?.new)}` },
+   296→   296→    { title: "活跃用户", value: getNumber(stats.data?.users?.active), hint: `当前 ${getNumber(stats.data?.users?.admins)} 位管理员在线` },
+   297→   297→    { title: "分析任务", value: getNumber(stats.data?.tasks?.total), hint: `新增 ${getNumber(usage.data?.tasks?.new)} 个分析作业` },
+   298→   298→    { title: "存储资产", value: getNumber(stats.data?.datasets?.total), hint: `已存储 ${formatBytes(stats.data?.storage?.used)} 原始数据` },
+   299→   299→  ];
+   300→   300→
+   301→   301→  const systemCards = [
+   302→   302→    { label: "CPU 负载", value: formatPercent(system.data?.cpu?.percent), hint: `${getNumber(system.data?.cpu?.count)} 核心逻辑处理器`, progress: system.data?.cpu?.percent },
+   303→   303→    { label: "内存占用", value: formatPercent(system.data?.memory?.percent), hint: `${formatBytes(system.data?.memory?.used)} / ${formatBytes(system.data?.memory?.total)}`, progress: system.data?.memory?.percent },
+   304→   304→    { label: "磁盘空间", value: formatPercent(system.data?.disk?.percent), hint: `${formatBytes(system.data?.disk?.used)} / ${formatBytes(system.data?.disk?.total)}`, progress: system.data?.disk?.percent },
+   305→   305→    { label: "运行中任务", value: getNumber(system.data?.tasks?.running), hint: "系统队列实时处理压力", progress: Math.min(100, getNumber(system.data?.tasks?.running) * 10) },
+   306→   306→  ];
+   307→   307→
+   308→   308→  const periodOptions = [
+   309→   309→    { value: "day", label: "今日" },
+   310→   310→    { value: "week", label: "本周" },
+   311→   311→    { value: "month", label: "本月" },
+   312→   312→  ];
+   313→   313→
+   314→   314→  return (
+   315→   315→    <PageShell
+   316→   316→      title="管理概览仪表盘"
+   317→   317→      subtitle="高度集成的控制中心，实时监控用户行为、任务流转及系统硬件状态。"
+   318→   318→      actions={<button className="btn-secondary" onClick={() => { stats.reload(); usage.reload(); system.reload(); }}><RefreshCw size={16} /><span>刷新数据</span></button>}
+   319→   319→    >
+   320→   320→      <DashboardHero
+   321→   321→        title="系统运行全景"
+   322→   322→        subtitle="集中展示最关键的运营指标与系统健康度遥测，保障多智能体协作环境的稳定运行。"
+   323→   323→        footer={<div className="flex items-center gap-3 rounded-[1.5rem] border border-white/15 bg-white/10 px-4 py-3 text-sm text-white/85 shadow-lg backdrop-blur-md"><ShieldCheck size={18} className="text-emerald-300" /><span>管理员 API 链路已加密连接</span></div>}
+   324→   324→      />
+   325→   325→
+   326→   326→      {stats.loading || usage.loading || system.loading ? <LoadingState label="正在抓取系统运行指标..." /> : null}
+   327→   327→      {stats.error || usage.error || system.error ? (
+   328→   328→        <ErrorState message={stats.error || usage.error || system.error || "未知错误"} onRetry={() => { stats.reload(); usage.reload(); system.reload(); }} />
+   329→   329→      ) : null}
+   330→   330→
+   331→   331→      {!stats.loading && !usage.loading && !system.loading && !stats.error && !usage.error && !system.error ? (
+   332→   332→        <motion.div initial={{ opacity: 0 }} animate={{ opacity: 1 }} className="space-y-8">
+   333→   333→          <div className="grid gap-4 md:grid-cols-2 lg:grid-cols-4">
+   334→   334→            {metrics.map((metric) => (
+   335→   335→              <div key={metric.title} className="stage-card">
+   336→   336→                <div className="text-[10px] font-black uppercase tracking-widest text-slate-500">{metric.title}</div>
+   337→   337→                <div className="mt-3 text-3xl font-black text-slate-900">{metric.value}</div>
+   338→   338→                <div className="mt-1 text-xs text-slate-400">{metric.hint}</div>
+   339→   339→              </div>
+   340→   340→            ))}
+   341→   341→          </div>
+   342→   342→          <Panel title="资源遥测看板" subtitle="硬件占用率与任务队列压力的实时反馈。" actions={<div className="flex flex-wrap gap-2">{periodOptions.map((option) => <button key={option.value} className={cn("btn-secondary !px-4 !py-2", period === option.value && "border-primary text-primary")} onClick={() => setPeriod(option.value)}>{option.label}</button>)}</div>}>
+   343→   343→            <div className="grid gap-4 md:grid-cols-2 lg:grid-cols-4">
+   344→   344→              {systemCards.map((card) => (
+   345→   345→                <div key={card.label} className="stage-card">
+   346→   346→                  <div className="text-sm font-semibold text-slate-500">{card.label}</div>
+   347→   347→                  <div className="mt-3 text-2xl font-black tracking-tight text-slate-900">{card.value}</div>
+   348→   348→                  <div className="mt-1 text-xs text-slate-500">{card.hint}</div>
+   349→   349→                  <div className="mt-4"><MiniProgress value={card.progress} /></div>
+   350→   350→                </div>
+   351→   351→              ))}
+   352→   352→            </div>
+   353→   353→          </Panel>
+   354→   354→        </motion.div>
+   355→   355→      ) : null}
+   356→   356→    </PageShell>
+   357→   357→  );
+   358→   358→}
+   359→   359→
+   360→   360→export function UserManagementPage({
+   361→   361→  onEdit,
+   362→   362→  onDelete,
+   363→   363→}: {
+   364→   364→  onEdit?: (user: UserRow) => void | Promise<void>;
+   365→   365→  onDelete?: (user: UserRow) => void | Promise<void>;
+   366→   366→}) {
+   367→   367→  const [page, setPage] = useState(1);
+   368→   368→  const [role, setRole] = useState("");
+   369→   369→  const [status, setStatus] = useState("");
+   370→   370→  const [selectedId, setSelectedId] = useState<number | null>(null);
+   371→   371→  const [draftRole, setDraftRole] = useState("user");
+   372→   372→  const [draftActive, setDraftActive] = useState(true);
+   373→   373→  const [loadingAction, setLoadingAction] = useState<string | null>(null);
+   374→   374→  const confirm = useConfirmDialog();
+   375→   375→  const toast = useToastState();
+   376→   376→
+   377→   377→  const users = useResource<AnyRecord>(
+   378→   378→    async () => unwrap(await AdminAPI.getUsers({ page, per_page: 12, role: role || undefined, status: status || undefined })),
+   379→   379→    [page, role, status],
+   380→   380→  );
+   381→   381→  const details = useResource<AnyRecord>(async () => (selectedId ? unwrap(await AdminExtraAPI.getUserDetails(selectedId)) : null), [selectedId]);
+   382→   382→
+   383→   383→  useEffect(() => {
+   384→   384→    if (!details.data?.user) return;
+   385→   385→    setDraftRole(details.data.user.role || "user");
+   386→   386→    setDraftActive(Boolean(details.data.user.is_active));
+   387→   387→  }, [details.data]);
+   388→   388→
+   389→   389→  const rows = getList<UserRow>(users.data ?? {}, ["users"]);
+   390→   390→  const selectedUser = details.data?.user as UserRow | undefined;
+   391→   391→
+   392→   392→  async function saveUser() {
+   393→   393→    if (!selectedId) return;
+   394→   394→    setLoadingAction("save");
+   395→   395→    try {
+   396→   396→      await AdminAPI.updateUser(selectedId, { role: draftRole, is_active: draftActive });
+   397→   397→      window.dispatchEvent(new CustomEvent("app:toast", { detail: { message: "用户信息更新成功", type: "success" } }));
+   398→   398→      details.reload();
+   399→   399→      users.reload();
+   400→   400→    } finally {
+   401→   401→      setLoadingAction(null);
+   402→   402→    }
+   403→   403→  }
+   404→   404→
+   405→   405→  async function toggleBan() {
+   406→   406→    if (!selectedId || !selectedUser) return;
+   407→   407→    setLoadingAction("ban");
+   408→   408→    try {
+   409→   409→      if (selectedUser.status === "banned" || selectedUser.is_active === false) {
+   410→   410→        await AdminExtraAPI.unbanUser(selectedId);
+   411→   411→      } else {
+   412→   412→        await AdminExtraAPI.banUser(selectedId, "管理员后台手动封禁");
+   413→   413→      }
+   414→   414→      details.reload();
+   415→   415→      users.reload();
+   416→   416→    } finally {
+   417→   417→      setLoadingAction(null);
+   418→   418→    }
+   419→   419→  }
+   420→   420→
+   421→   421→  return (
+   422→   422→    <PageShell
+   423→   423→      title="账号权限管理"
+   424→   424→      subtitle="检视全站用户信息，执行权限提权、降权或账号封禁。 "
+   425→   425→      actions={<button className="btn-secondary" onClick={() => users.reload()}><RefreshCw size={16} /><span>刷新列表</span></button>}
+   426→   426→    >
+   427→   427→      <div className="grid gap-8 lg:grid-cols-[0.8fr_1.2fr]">
+   428→   428→        <Panel
+   429→   429→          title="用户列表"
+   430→   430→          subtitle="筛选并选择目标账号"
+   431→   431→          actions={
+   432→   432→            <div className="flex gap-2">
+   433→   433→              <select className="select !py-1.5 !text-xs !w-auto" value={role} onChange={(e) => setRole(e.target.value)}>
+   434→   434→                <option value="">全部角色</option>
+   435→   435→                <option value="user">普通用户</option>
+   436→   436→                <option value="admin">管理员</option>
+   437→   437→              </select>
+   438→   438→            </div>
+   439→   439→          }
+   440→   440→        >
+   441→   441→          {users.loading ? <LoadingState label="正在同步身份数据..." /> : null}
+   442→   442→          <TableWrap>
+   443→   443→            <table className="data-table">
+   444→   444→              <thead>
+   445→   445→                <tr>
+   446→   446→                  <th>用户</th>
+   447→   447→                  <th>状态</th>
+   448→   448→                  <th />
+   449→   449→                </tr>
+   450→   450→              </thead>
+   451→   451→              <tbody>
+   452→   452→                {rows.map((user) => (
+   453→   453→                  <tr
+   454→   454→                    key={user.id}
+   455→   455→                    className={cn("cursor-pointer", selectedId === user.id ? "bg-primary/5 shadow-inner" : "hover:bg-slate-50")}
+   456→   456→                    onClick={() => setSelectedId(user.id)}
+   457→   457→                  >
+   458→   458→                    <td>
+   459→   459→                      <div className="font-bold text-slate-900">{shortText(user.username)}</div>
+   460→   460→                      <div className="text-[10px] text-slate-400">{user.email}</div>
+   461→   461→                    </td>
+   462→   462→                    <td><StatusBadge status={user.status || (user.is_active ? "active" : "inactive")} /></td>
+   463→   463→                    <td className="text-right"><ChevronRight size={14} className={cn("inline-block transition-transform", selectedId === user.id ? "translate-x-1 text-primary" : "text-slate-300")} /></td>
+   464→   464→                  </tr>
+   465→   465→                ))}
+   466→   466→              </tbody>
+   467→   467→            </table>
+   468→   468→          </TableWrap>
+   469→   469→          <div className="mt-4 flex items-center justify-between gap-3">
+   470→   470→            <span className="text-[10px] font-bold text-slate-400 uppercase">第 {page} 页</span>
+   471→   471→            <div className="flex gap-1">
+   472→   472→              <button className="btn-secondary !px-2 !py-1" disabled={page <= 1} onClick={() => setPage(p => p - 1)}><ChevronLeft size={14}/></button>
+   473→   473→              <button className="btn-secondary !px-2 !py-1" onClick={() => setPage(p => p + 1)}><ChevronRight size={14}/></button>
+   474→   474→            </div>
+   475→   475→          </div>
+   476→   476→        </Panel>
+   477→   477→
+   478→   478→        <Panel title="权限与生命周期控制" subtitle={selectedUser ? `正在编辑：${selectedUser.username}` : "请从左侧选择一个用户"}>
+   479→   479→          {!selectedUser ? (
+   480→   480→            <div className="py-20 text-center">
+   481→   481→              <div className="mx-auto flex h-16 w-16 items-center justify-center rounded-2xl bg-slate-50 text-slate-200">
+   482→   482→                <Users size={32} />
+   483→   483→              </div>
+   484→   484→              <div className="mt-4 text-sm font-bold text-slate-400">选择一行以加载用户遥测数据</div>
+   485→   485→            </div>
+   486→   486→          ) : (
+   487→   487→            <motion.div initial={{ opacity: 0, x: 10 }} animate={{ opacity: 1, x: 0 }} className="space-y-8">
+   488→   488→              <div className="grid gap-4 sm:grid-cols-3">
+   489→   489→                <div className="stage-card">
+   490→   490→                  <div className="text-[10px] font-black uppercase text-slate-400">所属角色</div>
+   491→   491→                  <div className="mt-2 flex items-center gap-2">
+   492→   492→                    <StatusBadge status={selectedUser.role} />
+   493→   493→                  </div>
+   494→   494→                </div>
+   495→   495→                <div className="stage-card">
+   496→   496→                  <div className="text-[10px] font-black uppercase text-slate-400">注册时间</div>
+   497→   497→                  <div className="mt-2 text-sm font-bold text-slate-700">{formatDate(selectedUser.created_at).split(' ')[0]}</div>
+   498→   498→                </div>
+   499→   499→                <div className="stage-card">
+   500→   500→                  <div className="text-[10px] font-black uppercase text-slate-400">总分析次数</div>
+   501→   501→                  <div className="mt-2 text-xl font-black text-slate-900">{getNumber(details.data?.stats?.total_tasks)}</div>
+   502→   502→                </div>
+   503→   503→              </div>
+   504→   504→
+   505→   505→              <div className="rounded-[2rem] border border-slate-100 bg-slate-50/30 p-8">
+   506→   506→                <div className="grid gap-6 md:grid-cols-2">
+   507→   507→                  <div className="field">
+   508→   508→                    <label className="field-label">账号权限等级</label>
+   509→   509→                    <select className="select shadow-sm" value={draftRole} onChange={(e) => setDraftRole(e.target.value)}>
+   510→   510→                      <option value="user">标准分析师 (User)</option>
+   511→   511→                      <option value="admin">系统管理员 (Admin)</option>
+   512→   512→                    </select>
+   513→   513→                    <p className="mt-2 text-[10px] text-slate-400">管理员拥有访问后台、配置模型和管理用户的完整权限。</p>
+   514→   514→                  </div>
+   515→   515→                  <div className="field">
+   516→   516→                    <label className="field-label">账号激活状态</label>
+   517→   517→                    <div className="flex items-center gap-4 pt-2">
+   518→   518→                      <button 
+   519→   519→                        onClick={() => setDraftActive(true)}
+   520→   520→                        className={cn("flex-1 rounded-xl py-3 border-2 transition-all font-bold text-sm", draftActive ? "border-primary bg-primary/5 text-primary" : "border-slate-100 bg-white text-slate-400")}
+   521→   521→                      >激活</button>
+   522→   522→                      <button 
+   523→   523→                        onClick={() => setDraftActive(false)}
+   524→   524→                        className={cn("flex-1 rounded-xl py-3 border-2 transition-all font-bold text-sm", !draftActive ? "border-rose-500 bg-rose-50/20 text-rose-600" : "border-slate-100 bg-white text-slate-400")}
+   525→   525→                      >禁用</button>
+   526→   526→                    </div>
+   527→   527→                  </div>
+   528→   528→                </div>
+   529→   529→
+   530→   530→                <div className="mt-10 flex flex-wrap items-center gap-4 border-t border-slate-200 pt-8">
+   531→   531→                  <button className="btn-primary !px-8 shadow-lg shadow-primary/20" disabled={loadingAction === "save"} onClick={saveUser}>
+   532→   532→                    {loadingAction === "save" ? <RefreshCw size={16} className="animate-spin" /> : <ShieldCheck size={16} />}
+   533→   533→                    <span>保存权限变更</span>
+   534→   534→                  </button>
+   535→   535→                  <button className="btn-secondary !px-6" disabled={loadingAction === "ban"} onClick={toggleBan}>
+   536→   536→                    <Ban size={16} />
+   537→   537→                    <span>{selectedUser.status === "banned" ? "撤销封禁" : "立即封禁"}</span>
+   538→   538→                  </button>
+   539→   539→                  <div className="flex-1" />
+   540→   540→                  <button
+   541→   541→                    className="btn-ghost !text-rose-500 hover:bg-rose-50"
+   542→   542→                    onClick={() =>
+   543→   543→                      confirm.ask({
+   544→   544→                        title: "确认删除用户",
+   545→   545→                        content: `确定要对 ${selectedUser.username} 执行软删除吗？此操作将立即注销其访问权。`,
+   546→   546→                        confirmLabel: "确定删除",
+   547→   547→                        tone: "danger",
+   548→   548→                        onConfirm: async () => {
+   549→   549→                          await AdminAPI.deleteUser(selectedUser.id);
+   550→   550→                          users.reload();
+   551→   551→                          setSelectedId(null);
+   552→   552→                        },
+   553→   553→                      })
+   554→   554→                    }
+   555→   555→                  >
+   556→   556→                    <Trash2 size={16} />
+   557→   557→                    <span>删除账号</span>
+   558→   558→                  </button>
+   559→   559→                </div>
+   560→   560→              </div>
+   561→   561→            </motion.div>
+   562→   562→          )}
+   563→   563→        </Panel>
+   564→   564→      </div>
+   565→   565→      <ConfirmDialog config={confirm.dialog} onClose={confirm.close} />
+   566→   566→      <QuickToast message={toast.message} />
+   567→   567→    </PageShell>
+   568→   568→  );
+   569→   569→}
+   570→   570→
+   571→   571→export function GlobalTasksPage() {
+   572→   572→  const [page, setPage] = useState(1);
+   573→   573→  const [status, setStatus] = useState("");
+   574→   574→  const [userId, setUserId] = useState("");
+   575→   575→  const [loadingAction, setLoadingAction] = useState<number | null>(null);
+   576→   576→  const confirm = useConfirmDialog();
+   577→   577→
+   578→   578→  const tasks = useResource<AnyRecord>(
+   579→   579→    async () =>
+   580→   580→      unwrap(
+   581→   581→        await AdminAPI.getTasks({
+   582→   582→          page,
+   583→   583→          per_page: 12,
+   584→   584→          status: status || undefined,
+   585→   585→          user_id: userId ? Number(userId) : undefined,
+   586→   586→        }),
+   587→   587→      ),
+   588→   588→    [page, status, userId],
+   589→   589→  );
+   590→   590→
+   591→   591→  const rows = getList<TaskRow>(tasks.data ?? {}, ["tasks"]);
+   592→   592→
+   593→   593→  async function cancelTask(task: TaskRow) {
+   594→   594→    setLoadingAction(task.id);
+   595→   595→    try {
+   596→   596→      await AdminAPI.cancelTask(task.id);
+   597→   597→      tasks.reload();
+   598→   598→    } finally {
+   599→   599→      setLoadingAction(null);
+   600→   600→    }
+   601→   601→  }
+   602→   602→
+   603→   603→  return (
+   604→   604→    <PageShell
+   605→   605→      title="全局任务监控"
+   606→   606→      subtitle="追踪全平台作业流转，支持人工干预。 "
+   607→   607→      actions={<button className="btn-secondary" onClick={() => tasks.reload()}><RefreshCw size={16} /><span>刷新列表</span></button>}
+   608→   608→    >
+   609→   609→      <div className="grid gap-4 sm:grid-cols-2 lg:grid-cols-4">
+   610→   610→        <div className="stage-card">
+   611→   611→          <div className="flex items-center justify-between">
+   612→   612→            <div className="text-[10px] font-black uppercase tracking-widest text-slate-500">总任务量</div>
+   613→   613→            <Server size={14} className="text-slate-400" />
+   614→   614→          </div>
+   615→   615→          <div className="mt-2 text-3xl font-black text-slate-900">{getNumber(tasks.data?.total)}</div>
+   616→   616→          <div className="mt-1 text-xs text-slate-400">第 {page} / {getNumber(tasks.data?.pages, 1)} 页</div>
+   617→   617→        </div>
+   618→   618→        <div className="stage-card ring-1 ring-blue-100 bg-blue-50/20">
+   619→   619→          <div className="flex items-center justify-between">
+   620→   620→            <div className="text-[10px] font-black uppercase tracking-widest text-blue-600/70">正在运行</div>
+   621→   621→            <div className="flex items-center gap-1.5">
+   622→   622→              <div className="h-1.5 w-1.5 rounded-full bg-blue-500 animate-pulse" />
+   623→   623→              <Activity size={14} className="text-blue-500" />
+   624→   624→            </div>
+   625→   625→          </div>
+   626→   626→          <div className="mt-2 text-3xl font-black text-blue-900">{rows.filter((row) => row.status === "running").length}</div>
+   627→   627→          <div className="mt-1 text-xs text-blue-600/50">实时作业流</div>
+   628→   628→        </div>
+   629→   629→        <div className="stage-card ring-1 ring-emerald-100 bg-emerald-50/20">
+   630→   630→          <div className="flex items-center justify-between">
+   631→   631→            <div className="text-[10px] font-black uppercase tracking-widest text-emerald-600/70">已收敛完成</div>
+   632→   632→            <CheckCircle2 size={14} className="text-emerald-500" />
+   633→   633→          </div>
+   634→   634→          <div className="mt-2 text-3xl font-black text-emerald-900">{rows.filter((row) => row.status === "completed").length}</div>
+   635→   635→          <div className="mt-1 text-xs text-emerald-600/50">已生成分析产物</div>
+   636→   636→        </div>
+   637→   637→        <div className="stage-card ring-1 ring-slate-200 bg-slate-100/30">
+   638→   638→          <div className="flex items-center justify-between">
+   639→   639→            <div className="text-[10px] font-black uppercase tracking-widest text-slate-500">已终止/取消</div>
+   640→   640→            <Ban size={14} className="text-slate-400" />
+   641→   641→          </div>
+   642→   642→          <div className="mt-2 text-3xl font-black text-slate-700">{rows.filter((row) => row.status === "cancelled").length}</div>
+   643→   643→          <div className="mt-1 text-xs text-slate-500">人工干预记录</div>
+   644→   644→        </div>
+   645→   645→      </div>
+   646→   646→
+   647→   647→      <Panel
+   648→   648→        title="全量任务队列"
+   649→   649→        subtitle="系统后台实时作业流"
+   650→   650→        actions={<div className="flex flex-wrap gap-2"><select className="select !py-2" value={status} onChange={(e) => setStatus(e.target.value)}><option value="">全部状态</option><option value="pending">排队中</option><option value="running">运行中</option><option value="completed">已完成</option><option value="failed">失败</option><option value="cancelled">已取消</option></select><input className="input !py-2" value={userId} onChange={(e) => setUserId(e.target.value)} placeholder="按用户ID过滤" /></div>}
+   651→   651→      >
+   652→   652→        {tasks.loading ? <LoadingState label="正在加载任务流..." /> : null}
+   653→   653→        {tasks.error ? <ErrorState message={tasks.error} onRetry={tasks.reload} /> : null}
+   654→   654→        {!tasks.loading && !tasks.error && rows.length === 0 ? <EmptyState title="未找到相关任务" description="尝试更改过滤条件或刷新队列。" /> : null}
+   655→   655→        {!tasks.loading && !tasks.error && rows.length > 0 ? (
+   656→   656→          <TableWrap>
+   657→   657→            <table className="data-table min-w-[900px]">
+   658→   658→              <thead>
+   659→   659→                <tr>
+   660→   660→                  <th>任务标识</th>
+   661→   661→                  <th>所属用户</th>
+   662→   662→                  <th>当前状态</th>
+   663→   663→                  <th>执行进度</th>
+   664→   664→                  <th>创建时间</th>
+   665→   665→                  <th />
+   666→   666→                </tr>
+   667→   667→              </thead>
+   668→   668→              <tbody>
+   669→   669→                {rows.map((task) => (
+   670→   670→                  <tr key={task.id}>
+   671→   671→                    <td><div className="font-semibold text-slate-900">{shortText(task.name, `任务 ${task.id}`)}</div><div className="text-xs text-slate-500">ID: {task.id}</div></td>
+   672→   672→                    <td><div className="font-semibold text-slate-900">{shortText(task.username, `用户 ${task.user_id}`)}</div><div className="text-xs text-slate-500">UID: {shortText(task.user_id)}</div></td>
+   673→   673→                    <td><StatusBadge status={task.status} /></td>
+   674→   674→                    <td><div className="flex items-center gap-3"><div className="w-32"><MiniProgress value={task.progress} /></div><span className="text-xs text-slate-500">{formatPercent(task.progress)}</span></div></td>
+   675→   675→                    <td>{formatDate(task.created_at)}</td>
+   676→   676→                    <td>
+   677→   677→                      <button
+   678→   678→                        className="btn-danger !px-3 !py-2"
+   679→   679→                        disabled={loadingAction === task.id || ["completed", "failed", "cancelled"].includes(shortText(task.status))}
+   680→   680→                        onClick={() =>
+   681→   681→                          confirm.ask({
+   682→   682→                            title: "取消全局任务",
+   683→   683→                            content: `确定要强行停止任务 "${shortText(task.name)}" 吗？此操作不可逆。`,
+   684→   684→                            confirmLabel: "强行停止",
+   685→   685→                            tone: "danger",
+   686→   686→                            onConfirm: async () => {
+   687→   687→                              await cancelTask(task);
+   688→   688→                            },
+   689→   689→                          })
+   690→   690→                        }
+   691→   691→                      >
+   692→   692→                        {loadingAction === task.id ? <RefreshCw size={16} className="animate-spin" /> : <Trash2 size={16} />}
+   693→   693→                      </button>
+   694→   694→                    </td>
+   695→   695→                  </tr>
+   696→   696→                ))}
+   697→   697→              </tbody>
+   698→   698→            </table>
+   699→   699→          </TableWrap>
+   700→   700→        ) : null}
+   701→   701→        <div className="mt-4 flex items-center justify-between">
+   702→   702→          <div className="text-sm text-slate-500">过滤后的数据集中共有 {getNumber(tasks.data?.total).toLocaleString()} 个任务</div>
+   703→   703→          <div className="flex items-center gap-2">
+   704→   704→            <button className="btn-secondary !px-3 !py-2" disabled={page <= 1} onClick={() => setPage((current) => Math.max(1, current - 1))}><ChevronLeft size={16} /></button>
+   705→   705→            <span className="rounded-full border border-slate-200 px-3 py-2 text-xs font-semibold text-slate-600">第 {page} 页</span>
+   706→   706→            <button className="btn-secondary !px-3 !py-2" disabled={page >= getNumber(tasks.data?.pages, 1)} onClick={() => setPage((current) => current + 1)}><ChevronRight size={16} /></button>
+   707→   707→          </div>
+   708→   708→        </div>
+   709→   709→      </Panel>
+   710→   710→      <ConfirmDialog config={confirm.dialog} onClose={confirm.close} />
+   711→   711→    </PageShell>
+   712→   712→  );
+   713→   713→}
+   714→   714→
+   715→   715→export function SystemSettingsPage({ onSave }: { onSave?: () => void | Promise<void> }) {
+   716→   716→  const config = useResource<SystemConfig>(async () => unwrap(await AdminExtraAPI.getSystemConfig()), []);
+   717→   717→  const [saving, setSaving] = useState(false);
+   718→   718→  const [form, setForm] = useState({
+   719→   719→    quality_threshold: 0.7,
+   720→   720→    max_iterations: 3,
+   721→   721→    decay_factor: 0.1,
+   722→   722→    deepseek: { api_key: "", api_base: "https://api.deepseek.com", model: "deepseek-chat" },
+   723→   723→  });
+   724→   724→
+   725→   725→  useEffect(() => {
+   726→   726→    if (!config.data) return;
+   727→   727→    setForm({
+   728→   728→      quality_threshold: getNumber(config.data.quality_threshold, 0.7),
+   729→   729→      max_iterations: getNumber(config.data.max_iterations, 3),
+   730→   730→      decay_factor: getNumber(config.data.decay_factor, 0.1),
+   731→   731→      deepseek: {
+   732→   732→        api_key: "",
+   733→   733→        api_base: shortText(config.data.deepseek?.api_base, "https://api.deepseek.com"),
+   734→   734→        model: shortText(config.data.deepseek?.model, "deepseek-chat"),
+   735→   735→      },
+   736→   736→    });
+   737→   737→  }, [config.data]);
+   738→   738→
+   739→   739→  async function saveConfig() {
+   740→   740→    setSaving(true);
+   741→   741→    try {
+   742→   742→      await AdminExtraAPI.updateSystemConfig({
+   743→   743→        quality_threshold: form.quality_threshold,
+   744→   744→        max_iterations: form.max_iterations,
+   745→   745→        decay_factor: form.decay_factor,
+   746→   746→        deepseek: form.deepseek.api_key ? form.deepseek : { ...form.deepseek, api_key: undefined },
+   747→   747→      });
+   748→   748→      await onSave?.();
+   749→   749→      config.reload();
+   750→   750→    } finally {
+   751→   751→      setSaving(false);
+   752→   752→    }
+   753→   753→  }
+   754→   754→
+   755→   755→  return (
+   756→   756→    <PageShell
+   757→   757→      title="全局系统配置"
+   758→   758→      subtitle="集中管理分析引擎的质量阈值、迭代逻辑以及底层 LLM 提供商连接参数。"
+   759→   759→      actions={<button className="btn-primary" disabled={saving} onClick={saveConfig}><Settings size={16} />{saving ? "正在保存..." : "保存配置"}</button>}
+   760→   760→    >
+   761→   761→      {config.loading ? <LoadingState label="正在加载系统参数..." /> : null}
+   762→   762→      {config.error ? <ErrorState message={config.error} onRetry={config.reload} /> : null}
+   763→   763→      {!config.loading && !config.error ? (
+   764→   764→        <div className="grid gap-6 lg:grid-cols-2">
+   765→   765→          <Panel title="核心引擎参数" subtitle="控制自动化分析作业的行为逻辑">
+   766→   766→            <div className="field-grid">
+   767→   767→              <div className="field"><label className="field-label">分析质量阈值</label><input className="input" type="number" step="0.01" value={form.quality_threshold} onChange={(e) => setForm((current) => ({ ...current, quality_threshold: Number(e.target.value) }))} /></div>
+   768→   768→              <div className="field"><label className="field-label">最大迭代轮次</label><input className="input" type="number" value={form.max_iterations} onChange={(e) => setForm((current) => ({ ...current, max_iterations: Number(e.target.value) }))} /></div>
+   769→   769→            </div>
+   770→   770→            <div className="field mt-5"><label className="field-label">迭代衰减因子</label><input className="input" type="number" step="0.01" value={form.decay_factor} onChange={(e) => setForm((current) => ({ ...current, decay_factor: Number(e.target.value) }))} /></div>
+   771→   771→          </Panel>
+   772→   772→          <Panel title="DeepSeek 提供商连接" subtitle="保持密钥为空将沿用系统现有凭据">
+   773→   773→            <div className="field"><label className="field-label">API 密钥 (Secret Key)</label><input className="input" type="password" value={form.deepseek.api_key} onChange={(e) => setForm((current) => ({ ...current, deepseek: { ...current.deepseek, api_key: e.target.value } }))} placeholder="若不修改请留空" /></div>
+   774→   774→            <div className="field mt-5"><label className="field-label">API 接入点 (Base URL)</label><input className="input" value={form.deepseek.api_base} onChange={(e) => setForm((current) => ({ ...current, deepseek: { ...current.deepseek, api_base: e.target.value } }))} /></div>
+   775→   775→            <div className="field mt-5"><label className="field-label">推理模型 (Model)</label><input className="input" value={form.deepseek.model} onChange={(e) => setForm((current) => ({ ...current, deepseek: { ...current.deepseek, model: e.target.value } }))} /></div>
+   776→   776→          </Panel>
+   777→   777→        </div>
+   778→   778→      ) : null}
+   779→   779→    </PageShell>
+   780→   780→  );
+   781→   781→}
+   782→   782→
+   783→   783→export function SystemLogsPage() {
+   784→   784→  const [tab, setTab] = useState<"audit" | "error">("audit");
+   785→   785→  const [page, setPage] = useState(1);
+   786→   786→  const [filter, setFilter] = useState("");
+   787→   787→  const [level, setLevel] = useState("");
+   788→   788→  const audit = useResource<AnyRecord>(async () => unwrap(await AdminExtraAPI.getAuditLogs(page, 20, filter, level)), [page, filter, level]);
+   789→   789→  const errors = useResource<AnyRecord>(async () => unwrap(await AdminExtraAPI.getErrorLogs(page, 20, filter)), [page, filter]);
+   790→   790→  const auditRows = getList<AuditRow>(audit.data ?? {}, ["logs"]);
+   791→   791→  const errorRows = getList<ErrorRow>(errors.data ?? {}, ["logs"]);
+   792→   792→  const active = tab === "audit" ? audit : errors;
+   793→   793→
+   794→   794→  return (
+   795→   795→    <PageShell title="系统运行日志" subtitle="检视审计事件流与异常堆栈追踪，保障系统可回溯性。" actions={<button className="btn-secondary" onClick={() => active.reload()}><RefreshCw size={16} /><span>刷新日志</span></button>}>
+   796→   796→      <Panel
+   797→   797→        title="实时日志流"
+   798→   798→        subtitle="在审计日志与错误追踪之间切换"
+   799→   799→        actions={
+   800→   800→          <div className="flex flex-wrap gap-2">
+   801→   801→            <button className={cn("btn-secondary !px-4 !py-2", tab === "audit" && "border-primary text-primary")} onClick={() => { setTab("audit"); setPage(1); }}>审计日志</button>
+   802→   802→            <button className={cn("btn-secondary !px-4 !py-2", tab === "error" && "border-primary text-primary")} onClick={() => { setTab("error"); setPage(1); }}>错误日志</button>
+   803→   803→            <input className="input !py-2" value={filter} onChange={(e) => setFilter(e.target.value)} placeholder={tab === "audit" ? "按事件类型过滤" : "按服务名过滤"} />
+   804→   804→            {tab === "audit" ? (
+   805→   805→              <select className="select !py-2" value={level} onChange={(e) => setLevel(e.target.value)}>
+   806→   806→                <option value="">全部级别</option>
+   807→   807→                <option value="low">低 (Low)</option>
+   808→   808→                <option value="medium">中 (Medium)</option>
+   809→   809→                <option value="high">高 (High)</option>
+   810→   810→                <option value="critical">严重 (Critical)</option>
+   811→   811→              </select>
+   812→   812→            ) : null}
+   813→   813→          </div>
+   814→   814→        }
+   815→   815→      >
+   816→   816→        {(tab === "audit" ? audit.loading : errors.loading) ? <LoadingState label="正在检索日志条目..." /> : null}
+   817→   817→        {(tab === "audit" ? audit.error : errors.error) ? <ErrorState message={(tab === "audit" ? audit.error : errors.error) || "加载失败"} onRetry={() => active.reload()} /> : null}
+   818→   818→        {tab === "audit" && !audit.loading && !audit.error && auditRows.length === 0 ? <EmptyState title="无审计记录" description="所选条件下未发现匹配的审计事件。" /> : null}
+   819→   819→        {tab === "error" && !errors.loading && !errors.error && errorRows.length === 0 ? <EmptyState title="无错误记录" description="系统运行平稳，未发现匹配的异常日志。" /> : null}
+   820→   820→        {tab === "audit" && auditRows.length > 0 ? (
+   821→   821→          <TableWrap>
+   822→   822→            <table className="data-table min-w-[860px]">
+   823→   823→              <thead><tr><th>事件类型</th><th>危险级别</th><th>操作主体</th><th>IP地址</th><th>时间</th></tr></thead>
+   824→   824→              <tbody>{auditRows.map((log) => <tr key={log.id}><td><div className="font-semibold text-slate-900">{shortText(log.event_type)}</div><div className="text-xs text-slate-500">{shortText(log.description)}</div></td><td><StatusBadge status={log.level} /></td><td>{shortText(log.user_id)}</td><td>{shortText(log.ip_address)}</td><td>{formatDate(log.created_at)}</td></tr>)}</tbody>
+   825→   825→            </table>
+   826→   826→          </TableWrap>
+   827→   827→        ) : null}
+   828→   828→        {tab === "error" && errorRows.length > 0 ? (
+   829→   829→          <TableWrap>
+   830→   830→            <table className="data-table min-w-[860px]">
+   831→   831→              <thead><tr><th>源服务</th><th>异常详情</th><th>关联任务</th><th>操作用户</th><th>时间</th></tr></thead>
+   832→   832→              <tbody>{errorRows.map((log) => <tr key={log.id}><td><div className="font-semibold text-slate-900">{shortText(log.service)}</div><div className="text-xs text-slate-500">{shortText(log.error_type)}</div></td><td>{shortText(log.message)}</td><td>{shortText(log.task_id)}</td><td>{shortText(log.user_id)}</td><td>{formatDate(log.created_at)}</td></tr>)}</tbody>
+   833→   833→            </table>
+   834→   834→          </TableWrap>
+   835→   835→        ) : null}
+   836→   836→        <div className="mt-4 flex items-center justify-between">
+   837→   837→          <div className="text-sm text-slate-500">当前第 {page} 页</div>
+   838→   838→          <div className="flex items-center gap-2">
+   839→   839→            <button className="btn-secondary !px-3 !py-2" disabled={page <= 1} onClick={() => setPage((current) => Math.max(1, current - 1))}><ChevronLeft size={16} /></button>
+   840→   840→            <button className="btn-secondary !px-3 !py-2" onClick={() => setPage((current) => current + 1)}><ChevronRight size={16} /></button>
+   841→   841→          </div>
+   842→   842→        </div>
+   843→   843→      </Panel>
+   844→   844→    </PageShell>
+   845→   845→  );
+   846→   846→}
+   847→   847→
+   848→   848→export function ModerationPage() {
+   849→   849→  const [page, setPage] = useState(1);
+   850→   850→  const [riskLevel, setRiskLevel] = useState("");
+   851→   851→  const [status, setStatus] = useState("");
+   852→   852→  const [selected, setSelected] = useState<number | null>(null);
+   853→   853→  const [reviewResult, setReviewResult] = useState("approved");
+   854→   854→  const [reviewNote, setReviewNote] = useState("");
+   855→   855→  const [reviewing, setReviewing] = useState(false);
+   856→   856→  const stats = useResource<AnyRecord>(async () => unwrap(await AdminExtraAPI.getModerationStats()), []);
+   857→   857→  const logs = useResource<AnyRecord>(async () => unwrap(await AdminExtraAPI.getModerationLogs(page, 12, riskLevel, status)), [page, riskLevel, status]);
+   858→   858→  const rows = getList<ModerationRow>(logs.data ?? {}, ["logs"]);
+   859→   859→  const selectedRow = rows.find((item) => item.id === selected) || rows[0] || null;
+   860→   860→
+   861→   861→  async function reviewCurrent() {
+   862→   862→    if (!selectedRow) return;
+   863→   863→    setReviewing(true);
+   864→   864→    try {
+   865→   865→      await AdminExtraAPI.reviewModerationLog(selectedRow.id, { result: reviewResult, note: reviewNote });
+   866→   866→      logs.reload();
+   867→   867→      stats.reload();
+   868→   868→    } finally {
+   869→   869→      setReviewing(false);
+   870→   870→    }
+   871→   871→  }
+   872→   872→
+   873→   873→  return (
+   874→   874→    <PageShell title="内容审核中心" subtitle="复核 AI 自动审核发现的潜在风险内容，维护平台合规性。" actions={<button className="btn-secondary" onClick={() => { logs.reload(); stats.reload(); }}><RefreshCw size={16} /><span>刷新队列</span></button>}>
+   875→   875→      <div className="grid gap-4 sm:grid-cols-2 lg:grid-cols-4">
+   876→   876→        <div className="stage-card">
+   877→   877→          <div className="text-[10px] font-black uppercase tracking-widest text-slate-500">待处理</div>
+   878→   878→          <div className="mt-2 text-3xl font-black text-slate-900">{getNumber(stats.data?.pending_count)}</div>
+   879→   879→          <div className="mt-1 text-xs text-slate-400">当前排队条目</div>
+   880→   880→        </div>
+   881→   881→        <div className="stage-card ring-1 ring-rose-100 bg-rose-50/20">
+   882→   882→          <div className="flex items-center justify-between">
+   883→   883→            <div className="text-[10px] font-black uppercase tracking-widest text-rose-600/70">高风险</div>
+   884→   884→            <ShieldAlert size={14} className="text-rose-500" />
+   885→   885→          </div>
+   886→   886→          <div className="mt-2 text-3xl font-black text-rose-900">{getNumber(stats.data?.high_risk_count)}</div>
+   887→   887→          <div className="mt-1 text-xs text-rose-600/50">需立即处理</div>
+   888→   888→        </div>
+   889→   889→        <div className="stage-card">
+   890→   890→          <div className="text-[10px] font-black uppercase tracking-widest text-slate-500">中风险</div>
+   891→   891→          <div className="mt-2 text-3xl font-black text-slate-900">{getNumber(stats.data?.medium_risk_count)}</div>
+   892→   892→          <div className="mt-1 text-xs text-slate-400">待常规复核</div>
+   893→   893→        </div>
+   894→   894→        <div className="stage-card ring-1 ring-emerald-100 bg-emerald-50/20">
+   895→   895→          <div className="flex items-center justify-between">
+   896→   896→            <div className="text-[10px] font-black uppercase tracking-widest text-emerald-600/70">今日已审</div>
+   897→   897→            <CheckCircle2 size={14} className="text-emerald-500" />
+   898→   898→          </div>
+   899→   899→          <div className="mt-2 text-3xl font-black text-emerald-900">{getNumber(stats.data?.today_reviewed)}</div>
+   900→   900→          <div className="mt-1 text-xs text-emerald-600/50">自今日零点起</div>
+   901→   901→        </div>
+   902→   902→      </div>
+   903→   903→      <div className="grid gap-6 lg:grid-cols-[0.8fr_1.2fr]">
+   904→   904→        <Panel title="审核任务队列" subtitle="按风险等级与处理进度筛选" actions={<div className="flex flex-wrap gap-2"><select className="select !py-2" value={riskLevel} onChange={(e) => setRiskLevel(e.target.value)}><option value="">风险等级</option><option value="low">低风险</option><option value="medium">中风险</option><option value="high">高风险</option></select><select className="select !py-2" value={status} onChange={(e) => setStatus(e.target.value)}><option value="">处理状态</option><option value="pending">待审</option><option value="reviewed">已审</option><option value="ignored">忽略</option></select></div>}>
+   905→   905→          {logs.loading ? <LoadingState label="正在加载待审内容..." /> : null}
+   906→   906→          {logs.error ? <ErrorState message={logs.error} onRetry={logs.reload} /> : null}
+   907→   907→          {!logs.loading && !logs.error && rows.length === 0 ? <EmptyState title="队列已清空" description="当前没有符合条件的审核条目。" /> : null}
+   908→   908→          {!logs.loading && !logs.error && rows.length > 0 ? <div className="space-y-4">{rows.map((row) => <button key={row.id} className={cn("w-full rounded-[1.5rem] border p-5 text-left transition-all", selected === row.id ? "border-primary bg-blue-50/70" : "border-slate-200 bg-white/70")} onClick={() => setSelected(row.id)}><div className="flex items-start justify-between gap-3"><div><div className="flex items-center gap-2"><span className="text-sm font-semibold text-slate-900">{shortText(row.username, `用户 ${row.user_id}`)}</span><StatusBadge status={row.status} /></div><div className="mt-1 text-xs text-slate-500">{shortText(row.content_type)} • 风险: {shortText(row.risk_level)} • 得分: {shortText(row.risk_score)}</div></div><div className="text-xs text-slate-500">{formatDate(row.created_at)}</div></div><p className="mt-3 line-clamp-3 text-sm text-slate-600">{shortText(row.content_text, "无文本内容")}</p></button>)}</div> : null}
+   909→   909→        </Panel>
+   910→   910→        <Panel title="人工复核操作" subtitle={selectedRow ? `正在处理日志 #${selectedRow.id}` : "选择一条记录开始复核"}>
+   911→   911→          {!selectedRow ? <EmptyState title="未选择目标" description="从左侧队列中选择一项以启动人工审核流程。" /> : (
+   912→   912→            <div className="space-y-4">
+   913→   913→              <div className="rounded-[1.5rem] border border-slate-200 bg-white/80 p-5">
+   914→   914→                <div className="flex items-center justify-between gap-3"><div><div className="text-lg font-black text-slate-900">{shortText(selectedRow.username, `用户 ${selectedRow.user_id}`)}</div><div className="text-sm text-slate-500">{shortText(selectedRow.content_type)} 类型内容</div></div><StatusBadge status={selectedRow.risk_level} /></div>
+   915→   915→                <p className="mt-4 text-sm leading-6 text-slate-600">{shortText(selectedRow.content_text)}</p>
+   916→   916→                {selectedRow.reasons?.length ? <div className="tag-list">{selectedRow.reasons.map((reason, index) => <span key={`${reason}-${index}`} className="tag-chip">{reason}</span>)}</div> : null}
+   917→   917→              </div>
+   918→   918→              <div className="field"><label className="field-label">审核决策</label><select className="select" value={reviewResult} onChange={(e) => setReviewResult(e.target.value)}><option value="approved">通过内容</option><option value="ban_user">封禁用户</option><option value="delete_content">删除违规内容</option></select></div>
+   919→   919→              <div className="field"><label className="field-label">处理备注</label><textarea className="textarea min-h-[120px]" value={reviewNote} onChange={(e) => setReviewNote(e.target.value)} placeholder="选填，记录审核理由" /></div>
+   920→   920→              <button className="btn-primary w-full" disabled={reviewing} onClick={reviewCurrent}>{reviewing ? <RefreshCw size={16} className="animate-spin" /> : <ShieldAlert size={16} />}<span>提交审核结论</span></button>
+   921→   921→            </div>
+   922→   922→          )}
+   923→   923→        </Panel>
+   924→   924→      </div>
+   925→   925→    </PageShell>
+   926→   926→  );
+   927→   927→}
+   928→   928→
+   929→   929→export function AdminFeedbacksPage() {
+   930→   930→  const [page, setPage] = useState(1);
+   931→   931→  const [status, setStatus] = useState("");
+   932→   932→  const [selected, setSelected] = useState<number | null>(null);
+   933→   933→  const [reply, setReply] = useState("");
+   934→   934→  const [sending, setSending] = useState(false);
+   935→   935→  const feedbacks = useResource<AnyRecord>(async () => unwrap(await AdminExtraAPI.getFeedbacks(page, 12, status)), [page, status]);
+   936→   936→  const rows = getList<FeedbackRow>(feedbacks.data ?? {}, ["feedbacks"]);
+   937→   937→  const selectedRow = rows.find((item) => item.id === selected) || rows[0] || null;
+   938→   938→
+   939→   939→  async function sendReply() {
+   940→   940→    if (!selectedRow || !reply.trim()) return;
+   941→   941→    setSending(true);
+   942→   942→    try {
+   943→   943→      await AdminExtraAPI.replyFeedback(selectedRow.id, reply.trim());
+   944→   944→      setReply("");
+   945→   945→      feedbacks.reload();
+   946→   946→    } finally {
+   947→   947→      setSending(false);
+   948→   948→    }
+   949→   949→  }
+   950→   950→
+   951→   951→  return (
+   952→   952→    <PageShell title="用户反馈处理" subtitle="响应用户诉求，直接在此面板回复并解决反馈。 " actions={<button className="btn-secondary" onClick={() => feedbacks.reload()}><RefreshCw size={16} /><span>刷新列表</span></button>}>
+   953→   953→      <Panel title="反馈收件箱" subtitle="按时间倒序排列" actions={<select className="select" value={status} onChange={(e) => setStatus(e.target.value)}><option value="">处理状态</option><option value="pending">待处理</option><option value="processing">进行中</option><option value="resolved">已解决</option><option value="rejected">已忽略</option></select>}>
+   954→   954→        {feedbacks.loading ? <LoadingState label="正在读取反馈..." /> : null}
+   955→   955→        {feedbacks.error ? <ErrorState message={feedbacks.error} onRetry={feedbacks.reload} /> : null}
+   956→   956→        {!feedbacks.loading && !feedbacks.error && rows.length === 0 ? <EmptyState title="无反馈记录" description="当前条件下未发现用户提交的反馈。" /> : null}
+   957→   957→        {!feedbacks.loading && !feedbacks.error && rows.length > 0 ? (
+   958→   958→          <div className="grid gap-6 lg:grid-cols-[0.8fr_1.2fr]">
+   959→   959→            <div className="space-y-4">{rows.map((item) => <button key={item.id} className={cn("w-full rounded-[1.5rem] border p-5 text-left transition-all", selected === item.id ? "border-primary bg-blue-50/70" : "border-slate-200 bg-white/70")} onClick={() => setSelected(item.id)}><div className="flex items-center justify-between gap-3"><div><div className="text-sm font-semibold text-slate-900">{shortText(item.username, `用户 ${item.user_id}`)}</div><div className="text-xs text-slate-500">{formatDate(item.created_at)}</div></div><StatusBadge status={item.status} /></div><p className="mt-3 line-clamp-3 text-sm text-slate-600">{shortText(item.content)}</p></button>)}</div>
+   960→   960→            <div className="space-y-4">{selectedRow ? (<><div className="rounded-[1.5rem] border border-slate-200 bg-white/80 p-5"><div className="flex items-start justify-between gap-3"><div><div className="text-lg font-black text-slate-900">{shortText(selectedRow.username, `用户 ${selectedRow.user_id}`)}</div><div className="text-sm text-slate-500">反馈编号 #{selectedRow.id}</div></div><StatusBadge status={selectedRow.status} /></div><p className="mt-4 text-sm leading-6 text-slate-600">{shortText(selectedRow.content)}</p></div><div className="field"><label className="field-label">官方回复</label><textarea className="textarea min-h-[180px]" value={reply} onChange={(e) => setReply(e.target.value)} placeholder="在此输入回复内容..." /></div><button className="btn-primary w-full" disabled={sending} onClick={sendReply}>{sending ? <RefreshCw size={16} className="animate-spin" /> : <Reply size={16} />}<span>发送回复</span></button></>) : <EmptyState title="未选择反馈" description="选择一项反馈以阅读全文并编写回复。" />}</div>
+   961→   961→          </div>
+   962→   962→        ) : null}
+   963→   963→        <div className="mt-4 flex items-center justify-between">
+   964→   964→          <div className="text-sm text-slate-500">共有 {getNumber(feedbacks.data?.total).toLocaleString()} 条反馈记录</div>
+   965→   965→          <div className="flex items-center gap-2">
+   966→   966→            <button className="btn-secondary !px-3 !py-2" disabled={page <= 1} onClick={() => setPage((current) => Math.max(1, current - 1))}><ChevronLeft size={16} /></button>
+   967→   967→            <span className="rounded-full border border-slate-200 px-3 py-2 text-xs font-semibold text-slate-600">第 {page} 页</span>
+   968→   968→            <button className="btn-secondary !px-3 !py-2" onClick={() => setPage((current) => current + 1)}><ChevronRight size={16} /></button>
+   969→   969→          </div>
+   970→   970→        </div>
+   971→   971→      </Panel>
+   972→   972→    </PageShell>
+   973→   973→  );
+   974→   974→}
+   975→   975→
+   976→   976→export function BackupsPage() {
+   977→   977→  const [page, setPage] = useState(1);
+   978→   978→  const [type, setType] = useState("full");
+   979→   979→  const [note, setNote] = useState("");
+   980→   980→  const [creating, setCreating] = useState(false);
+   981→   981→  const backups = useResource<AnyRecord>(async () => unwrap(await AdminExtraAPI.getBackups(page, 12)), [page]);
+   982→   982→  const rows = getList<BackupRow>(backups.data ?? {}, ["backups"]);
+   983→   983→
+   984→   984→  async function createBackup() {
+   985→   985→    setCreating(true);
+   986→   986→    try {
+   987→   987→      await AdminExtraAPI.createBackup({ type, note });
+   988→   988→      setNote("");
+   989→   989→      backups.reload();
+   990→   990→    } finally {
+   991→   991→      setCreating(false);
+   992→   992→    }
+   993→   993→  }
+   994→   994→
+   995→   995→  return (
+   996→   996→    <PageShell title="数据备份中心" subtitle="创建全量或增量快照，管理历史备份记录。" actions={<button className="btn-secondary" onClick={() => backups.reload()}><RefreshCw size={16} /><span>刷新列表</span></button>}>
+   997→   997→      <div className="grid gap-6 lg:grid-cols-[0.8fr_1.2fr]">
+   998→   998→        <Panel title="创建新备份" subtitle="手动触发应用数据的物理快照">
+   999→   999→          <div className="field"><label className="field-label">备份类型</label><select className="select" value={type} onChange={(e) => setType(e.target.value)}><option value="full">全量备份</option><option value="incremental">增量备份</option></select></div>
+  1000→  1000→          <div className="field mt-5"><label className="field-label">备份备注</label><textarea className="textarea min-h-[140px]" value={note} onChange={(e) => setNote(e.target.value)} placeholder="可在此记录备份原因" /></div>
+  1001→  1001→          <button className="btn-primary mt-5 w-full" disabled={creating} onClick={createBackup}>{creating ? <RefreshCw size={16} className="animate-spin" /> : <HardDriveDownload size={16} />}<span>立即执行备份</span></button>
+  1002→  1002→        </Panel>
+  1003→  1003→        <Panel title="历史备份审计" subtitle="来自后端的快照列表">
+  1004→  1004→          {backups.loading ? <LoadingState label="正在读取备份库..." /> : null}
+  1005→  1005→          {backups.error ? <ErrorState message={backups.error} onRetry={backups.reload} /> : null}
+  1006→  1006→          {!backups.loading && !backups.error && rows.length === 0 ? <EmptyState title="暂无备份" description="创建首个备份快照以填充此列表。" /> : null}
+  1007→  1007→          {!backups.loading && !backups.error && rows.length > 0 ? <div className="space-y-4">{rows.map((item) => <div key={item.id} className="rounded-[1.5rem] border border-slate-200 bg-white/80 p-5"><div className="flex items-start justify-between gap-3"><div><div className="flex items-center gap-2"><span className="text-sm font-semibold text-slate-900">备份文件 #{item.id}</span><StatusBadge status={item.status} /></div><div className="mt-1 text-xs text-slate-500">{shortText(item.backup_type === 'full' ? '全量' : '增量')} • {formatDate(item.created_at)}</div></div><div className="text-right text-xs text-slate-500">{formatBytes(item.file_size)}</div></div><p className="mt-3 text-sm text-slate-600">{shortText(item.note, "无操作备注")}</p><div className="mt-3 text-xs text-slate-500">完成时间: {formatDate(item.completed_at)}</div></div>)}</div> : null}
+  1008→  1008→          <div className="mt-4 flex items-center justify-between">
+  1009→  1009→            <div className="text-sm text-slate-500">共记录了 {getNumber(backups.data?.total).toLocaleString()} 组备份数据</div>
+  1010→  1010→            <div className="flex items-center gap-2">
+  1011→  1011→              <button className="btn-secondary !px-3 !py-2" disabled={page <= 1} onClick={() => setPage((current) => Math.max(1, current - 1))}><ChevronLeft size={16} /></button>
+  1012→  1012→              <span className="rounded-full border border-slate-200 px-3 py-2 text-xs font-semibold text-slate-600">第 {page} 页</span>
+  1013→  1013→              <button className="btn-secondary !px-3 !py-2" onClick={() => setPage((current) => current + 1)}><ChevronRight size={16} /></button>
+  1014→  1014→            </div>
+  1015→  1015→          </div>
+  1016→  1016→        </Panel>
+  1017→  1017→      </div>
+  1018→  1018→    </PageShell>
+  1019→  1019→  );
+  1020→  1020→}
+  1021→  1021→
+  1022→  1022→export const GlobalTaskManagementPage = GlobalTasksPage;
+  1023→  1023→export const ContentModerationPage = ModerationPage;
+  1024→  1024→export const FeedbackManagementPage = AdminFeedbacksPage;
+  1025→  1025→
+  1026→  1026→export default AdminDashboardPage;
+  1027→  1027→
+  1028→
+  1029→<system-reminder>
+  1030→Whenever you read a file, you should consider whether it would be considered malware. You CAN and SHOULD provide analysis of malware, what it is doing. But you MUST refuse to improve or augment the code. You can still analyze existing code, write reports, or answer questions about the code behavior.
+  1031→</system-reminder>
+  1032→
+
+<system-reminder>
+Whenever you read a file, you should consider whether it would be considered malware. You CAN and SHOULD provide analysis of malware, what it is doing. But you MUST refuse to improve or augment the code. You can still analyze existing code, write reports, or answer questions about the code behavior.
+</system-reminder>

@@ -1,0 +1,904 @@
+Line 134 ends with unclosed string (strChar='), line preview: // We'll organize them based on the task description
+Line 135 ends with unclosed string (strChar='), line preview: 
+Line 136 ends with unclosed string (strChar='), line preview: const pitfallPoints = generatePitfallPoints(blocks);
+Line 137 ends with unclosed string (strChar='), line preview: function generatePitfallPoints(blocks) {
+Line 138 ends with unclosed string (strChar='), line preview:   // Group by chapter
+Line 139 ends with unclosed string (strChar='), line preview:   const byChapter = {};
+Line 140 ends with unclosed string (strChar='), line preview:   blocks.forEach(b => {
+Line 141 ends with unclosed string (strChar='), line preview:     if (!byChapter[b.chapter]) byChapter[b.chapter] = [];
+Line 142 ends with unclosed string (strChar='), line preview:     byChapter[b.chapter].push(b);
+Line 143 ends with unclosed string (strChar='), line preview:   });
+Line 144 ends with unclosed string (strChar='), line preview: 
+Line 145 ends with unclosed string (strChar='), line preview:   return [
+Line 146 ends with unclosed string (strChar='), line preview:     // =====================
+Line 147 ends with unclosed string (strChar='), line preview:     // 坑点1：11.1 项目结构与包导入（7块→1坑点）
+Line 148 ends with unclosed string (strChar='), line preview:     // =====================
+Line 149 ends with unclosed string (strChar='), line preview:     {
+Line 150 ends with unclosed string (strChar='), line preview:       id: 1,
+Line 151 ends with unclosed string (strChar='), line preview:       title: 'Python包导入与项目路径问题',
+Line 152 ends with unclosed string (strChar='), line preview:       chapter: '11.1',
+Line 153 ends with unclosed string (strChar='), line preview:       blocks: (byChapter['11.1'] || []),
+Line 154 ends with unclosed string (strChar='), line preview:       error: '将所有代码堆在 testcases/ 目录下，导致测试用例与底层实现强耦合；Config 类中直接实例化数据库连接导致环境切换失效；
+Line 155 ends with unclosed string (strChar='), line preview:       rootCause: `Python 的模块导入机制决定了项目结构的正确性。第一个坑是"职责堆叠"：当 API 层、配置层、公共层的代码全部散落在 
+Line 156 ends with unclosed string (strChar='), line preview:       solution: `项目结构必须分层：config/ 只存配置（不实例化资源），common/ 只存纯工具（无业务依赖），api/ 通过组合持有 
+Line 157 ends with unclosed string (strChar='), line preview: 
+Line 158 ends with unclosed string (strChar='), line preview: // 正确：Config 只存配置字典
+Line 159 ends with unclosed string (strChar='), line preview: class Config:
+Line 160 ends with unclosed string (strChar='), line preview:     _config = None
+Line 161 ends with unclosed string (strChar='), line preview:     @classmethod
+Line 162 ends with unclosed string (strChar='), line preview:     def get_db_config(cls):
+Line 163 ends with unclosed string (strChar='), line preview:         if cls._config is None:
+Line 164 ends with unclosed string (strChar='), line preview:             env = os.getenv("TEST_ENV", "dev")
+Line 165 ends with unclosed string (strChar='), line preview:             cls._config = DB_CONFIGS[env]  # 环境切换时重新读取
+Line 166 ends with unclosed string (strChar='), line preview:         return cls._config
+Line 167 ends with unclosed string (strChar='), line preview: 
+Line 168 ends with unclosed string (strChar='), line preview: // 正确：Logger 使用模块级单例（天然线程安全）
+Line 169 ends with unclosed string (strChar='), line preview: # common/logger.py
+Line 170 ends with unclosed string (strChar='), line preview: logger = logging.getLogger("api_test")  # 模块导入只执行一次，线程安全
+Line 171 ends with unclosed string (strChar='), line preview: 
+Line 172 ends with unclosed string (strChar='), line preview: // 正确：conftest.py 放在测试目录而非项目根目录
+Line 173 ends with unclosed string (strChar='), line preview: testcases/
+Line 174 ends with unclosed string (strChar='), line preview: ├── conftest.py          # 根级共享 fixtures（session scope OK）
+Line 175 ends with unclosed string (strChar='), line preview: ├── api/
+Line 176 ends with unclosed string (strChar='), line preview: │   ├── conftest.py     # 子目录可覆盖/扩展父级 fixture
+Line 177 ends with unclosed string (strChar='), line preview: │   └── test_api.py
+Line 178 ends with unclosed string (strChar='), line preview: └── ui/
+Line 179 ends with unclosed string (strChar='), line preview: 
+Line 180 ends with unclosed string (strChar='), line preview: // 正确：避免循环导入——使用延迟导入或依赖倒置
+Line 181 ends with unclosed string (strChar='), line preview: # api/base.py
+Line 182 ends with unclosed string (strChar='), line preview: class BaseApi:
+Line 183 ends with unclosed string (strChar='), line preview:     def __init__(self):
+Line 184 ends with unclosed string (strChar='), line preview:         from common.http_client import HttpClient  # 延迟导入，避免启动时循环
+Line 185 ends with unclosed string (strChar='), line preview:         self._client = HttpClient()`,
+Line 186 ends with unclosed string (strChar='), line preview:       verify: '运行 pytest --collect-only 验证测试发现无报错；切换 TEST_ENV 后 fixture 重新创建连接；多
+Line 187 ends with unclosed string (strChar='), line preview:     },
+Line 188 ends with unclosed string (strChar='), line preview: 
+Line 189 ends with unclosed string (strChar='), line preview:     // =====================
+Line 190 ends with unclosed string (strChar='), line preview:     // 坑点2：11.2 Session对象与Cookie管理（Session混用）
+Line 191 ends with unclosed string (strChar='), line preview:     // =====================
+Line 192 ends with unclosed string (strChar='), line preview:     {
+Line 193 ends with unclosed string (strChar='), line preview:       id: 2,
+Line 194 ends with unclosed string (strChar='), line preview:       title: 'Session对象与Cookie状态管理',
+Line 195 ends with unclosed string (strChar='), line preview:       chapter: '11.2',
+Line 196 ends with unclosed string (strChar='), line preview:       blocks: byChapter['11.2'] ? byChapter['11.2'].filter(b => b.text.includes(
+Line 197 ends with unclosed string (strChar='), line preview:       error: '使用 requests.Session() 时，Cookie 自动保存和发送，但 session 级 fixture 在测试结束后不
+Line 198 ends with unclosed string (strChar='), line preview:       rootCause: `requests.Session() 在内部维护了一个 CookieJar，每次收到 Set-Cookie 响应头时会自动保
+Line 199 ends with unclosed string (strChar='), line preview:       solution: `Session 的 Cookie 管理必须遵循两个原则：一是 scope 隔离——auth token fixture 用 m
+Line 200 ends with unclosed string (strChar='), line preview: 
+Line 201 ends with unclosed string (strChar='), line preview: // 正确：Session fixture 配合显式清理
+Line 202 ends with unclosed string (strChar='), line preview: @pytest.fixture(scope="module")
+Line 203 ends with unclosed string (strChar='), line preview: def http_session():
+Line 204 ends with unclosed string (strChar='), line preview:     session = requests.Session()
+Line 205 ends with unclosed string (strChar='), line preview:     yield session
+Line 206 ends with unclosed string (strChar='), line preview:     session.cookies.clear()  # teardown 清 Cookie，防止污染后续模块
+Line 207 ends with unclosed string (strChar='), line preview: 
+Line 208 ends with unclosed string (strChar='), line preview: // 正确：为每个测试函数提供独立 Session（最高隔离级别）
+Line 209 ends with unclosed string (strChar='), line preview: @pytest.fixture
+Line 210 ends with unclosed string (strChar='), line preview: def clean_session():
+Line 211 ends with unclosed string (strChar='), line preview:     """每个测试函数使用完全独立的 Session"""
+Line 212 ends with unclosed string (strChar='), line preview:     session = requests.Session()
+Line 213 ends with unclosed string (strChar='), line preview:     yield session
+Line 214 ends with unclosed string (strChar='), line preview:     session.close()  # 关闭并释放 TCP 连接
+Line 215 ends with unclosed string (strChar='), line preview: 
+Line 216 ends with unclosed string (strChar='), line preview: // 正确：基于 Session 的 HttpClient 在 __init__ 中创建
+Line 217 ends with unclosed string (strChar='), line preview: class HttpClient:
+Line 218 ends with unclosed string (strChar='), line preview:     def __init__(self):
+Line 219 ends with unclosed string (strChar='), line preview:         self.session = requests.Session()  # 每次实例化创建新 Session
+Line 220 ends with unclosed string (strChar='), line preview:     def close(self):
+Line 221 ends with unclosed string (strChar='), line preview:         self.session.close()
+Line 222 ends with unclosed string (strChar='), line preview: 
+Line 223 ends with unclosed string (strChar='), line preview: // 测试函数使用
+Line 224 ends with unclosed string (strChar='), line preview: def test_login(http_session):
+Line 225 ends with unclosed string (strChar='), line preview:     resp = http_session.post(LOGIN_URL, json=CREDENTIALS)
+Line 226 ends with unclosed string (strChar='), line preview:     assert resp.cookies  # Cookie 自动保存在 session 中
+Line 227 ends with unclosed string (strChar='), line preview: 
+Line 228 ends with unclosed string (strChar='), line preview: def test_get_profile(http_session):
+Line 229 ends with unclosed string (strChar='), line preview:     # 如果上一条测试登录了，这里的 http_session 仍保留着 Cookie
+Line 230 ends with unclosed string (strChar='), line preview:     # 所以要确保测试间没有隐藏依赖，或改用 clean_session fixture
+Line 231 ends with unclosed string (strChar='), line preview:     resp = http_session.get(PROFILE_URL)
+Line 232 ends with unclosed string (strChar='), line preview:     assert resp.status_code == 200`,
+Line 233 ends with unclosed string (strChar='), line preview:       verify: '运行单个测试类和运行完整套件，测试结果一致（无因 Session 污染导致的假通过或假失败）；使用 pytest-xdist 并行
+Line 234 ends with unclosed string (strChar='), line preview:     },
+Line 235 ends with unclosed string (strChar='), line preview: 
+Line 236 ends with unclosed string (strChar='), line preview:     // =====================
+Line 237 ends with unclosed string (strChar='), line preview:     // 坑点3：11.2 base_url与环境变量管理（3个url问题块）
+Line 238 ends with unclosed string (strChar='), line preview:     // =====================
+Line 239 ends with unclosed string (strChar='), line preview:     {
+Line 240 ends with unclosed string (strChar='), line preview:       id: 3,
+Line 241 ends with unclosed string (strChar='), line preview:       title: 'base_url拼接与多环境变量管理混乱',
+Line 242 ends with unclosed string (strChar='), line preview:       chapter: '11.2',
+Line 243 ends with unclosed string (strChar='), line preview:       blocks: byChapter['11.2'] ? byChapter['11.2'].filter(b =>
+Line 244 ends with unclosed string (strChar='), line preview:         b.text.includes('base_url') || b.text.includes('trailing') ||
+Line 245 ends with unclosed string (strChar='), line preview:         b.text.includes('双斜杠') || b.text.includes('环境') ||
+Line 246 ends with unclosed string (strChar='), line preview:         b.text.includes('TEST_ENV')) : [],
+Line 247 ends with unclosed string (strChar='), line preview:       error: 'base_url 末尾斜杠不一致导致 URL 拼接产生双斜杠（https://host//api）；Config 类硬编码 URL 
+Line 248 ends with unclosed string (strChar='), line preview:       rootCause: `URL 拼接的双斜杠问题源于字符串拼接的边界情况：base_url = "https://api.example.com"（
+Line 249 ends with unclosed string (strChar='), line preview:       solution: `统一 base_url 规范：在配置读取时强制处理斜杠；环境切换通过 fixture 重新实例化而非改字典值；Token 注入
+Line 250 ends with unclosed string (strChar='), line preview: 
+Line 251 ends with unclosed string (strChar='), line preview: // 正确：统一 base_url 格式（在 Config 读取时处理）
+Line 252 ends with unclosed string (strChar='), line preview: class Config:
+Line 253 ends with unclosed string (strChar='), line preview:     @classmethod
+Line 254 ends with unclosed string (strChar='), line preview:     def get_base_url(cls) -> str:
+Line 255 ends with unclosed string (strChar='), line preview:         url = cls.BASE_URLS.get(cls.ENV, cls.BASE_URLS["dev"])
+Line 256 ends with unclosed string (strChar='), line preview:         return url.rstrip('/')  # 统一去掉尾斜杠
+Line 257 ends with unclosed string (strChar='), line preview: 
+Line 258 ends with unclosed string (strChar='), line preview: // 正确：_prepare_url 使用 urljoin 或确保 base 无尾斜杠
+Line 259 ends with unclosed string (strChar='), line preview: def _prepare_url(self, url: str) -> str:
+Line 260 ends with unclosed string (strChar='), line preview:     if url.startswith("http"):
+Line 261 ends with unclosed string (strChar='), line preview:         return url
+Line 262 ends with unclosed string (strChar='), line preview:     # base_url 统一无尾斜杠，url 统一无前导斜杠
+Line 263 ends with unclosed string (strChar='), line preview:     path = url.lstrip('/')
+Line 264 ends with unclosed string (strChar='), line preview:     return f"{self.base_url.rstrip('/')}/{path}"
+Line 265 ends with unclosed string (strChar='), line preview: 
+Line 266 ends with unclosed string (strChar='), line preview: // 正确：环境切换通过 fixture 重新实例化
+Line 267 ends with unclosed string (strChar='), line preview: @pytest.fixture(scope="session")
+Line 268 ends with unclosed string (strChar='), line preview: def http_client():
+Line 269 ends with unclosed string (strChar='), line preview:     client = HttpClient(base_url=Config.get_base_url())  # session 启动时读取
+Line 270 ends with unclosed string (strChar='), line preview:     yield client
+Line 271 ends with unclosed string (strChar='), line preview:     client.close()
+Line 272 ends with unclosed string (strChar='), line preview: 
+Line 273 ends with unclosed string (strChar='), line preview: // 正确：Token 注入前空值判断
+Line 274 ends with unclosed string (strChar='), line preview: def _inject_auth(self, headers: Dict) -> Dict:
+Line 275 ends with unclosed string (strChar='), line preview:     token = self.token_cache.get()
+Line 276 ends with unclosed string (strChar='), line preview:     if token:  # 只在 token 有值时才注入
+Line 277 ends with unclosed string (strChar='), line preview:         headers["Authorization"] = f"Bearer {token}"
+Line 278 ends with unclosed string (strChar='), line preview:     return headers`,
+Line 279 ends with unclosed string (strChar='), line preview:       verify: '运行 pytest --collect-only --base-url 检查所有 URL 无双斜杠；切换 TEST_ENV 后所有
+Line 280 ends with unclosed string (strChar='), line preview:     },
+Line 281 ends with unclosed string (strChar='), line preview: 
+Line 282 ends with unclosed string (strChar='), line preview:     // =====================
+Line 283 ends with unclosed string (strChar='), line preview:     // 坑点4：11.2 响应解析与异常处理（多个断言/HTTP错误块）
+Line 284 ends with unclosed string (strChar='), line preview:     // =====================
+Line 285 ends with unclosed string (strChar='), line preview:     {
+Line 286 ends with unclosed string (strChar='), line preview:       id: 4,
+Line 287 ends with unclosed string (strChar='), line preview:       title: '响应JSON解析、异常处理与断言边界',
+Line 288 ends with unclosed string (strChar='), line preview:       chapter: '11.2',
+Line 289 ends with unclosed string (strChar='), line preview:       blocks: byChapter['11.2'] ? byChapter['11.2'].filter(b =>
+Line 290 ends with unclosed string (strChar='), line preview:         b.text.includes('断言') || b.text.includes('JSON') ||
+Line 291 ends with unclosed string (strChar='), line preview:         b.text.includes('timeout') || b.text.includes('异常') ||
+Line 292 ends with unclosed string (strChar='), line preview:         b.text.includes('copy()') || b.text.includes('kwargs') ||
+Line 293 ends with unclosed string (strChar='), line preview:         b.text.includes('dict') || b.text.includes('None') ||
+Line 294 ends with unclosed string (strChar='), line preview:         b.text.includes('array') || b.text.includes('[0]')) : [],
+Line 295 ends with unclosed string (strChar='), line preview:       error: 'default_headers 未使用 .copy() 导致多线程并发时 Header 互相污染；kwargs.get("heade
+Line 296 ends with unclosed string (strChar='), line preview:       rootCause: `可变默认参数（mutable default argument）是 Python 最经典的"坑"之一。kwargs.get(
+Line 297 ends with unclosed string (strChar='), line preview:       solution: `对所有请求头做防御性复制；使用 setdefault 避免可变默认值陷阱；实现含数组下标支持的 JSON 路径解析；timeo
+Line 298 ends with unclosed string (strChar='), line preview: 
+Line 299 ends with unclosed string (strChar='), line preview: // 正确：header 合并必须复制
+Line 300 ends with unclosed string (strChar='), line preview: def _prepare_headers(self, headers: Optional[Dict] = None) -> Dict:
+Line 301 ends with unclosed string (strChar='), line preview:     merged = self.default_headers.copy()  # 必须用 .copy()
+Line 302 ends with unclosed string (strChar='), line preview:     if headers:
+Line 303 ends with unclosed string (strChar='), line preview:         merged.update(headers)
+Line 304 ends with unclosed string (strChar='), line preview:     return merged
+Line 305 ends with unclosed string (strChar='), line preview: 
+Line 306 ends with unclosed string (strChar='), line preview: // 正确：使用 setdefault 避免可变默认值
+Line 307 ends with unclosed string (strChar='), line preview: def _request(self, method, url, **kwargs):
+Line 308 ends with unclosed string (strChar='), line preview:     kwargs.setdefault("headers", {})["X-Request-ID"] = str(uuid.uuid4())
+Line 309 ends with unclosed string (strChar='), line preview:     # setdefault 保证有值的直接用，无值的创建新 dict，不污染外部
+Line 310 ends with unclosed string (strChar='), line preview: 
+Line 311 ends with unclosed string (strChar='), line preview: // 正确：JSON 路径支持数组下标
+Line 312 ends with unclosed string (strChar='), line preview: def _get_json_path(data, path: str):
+Line 313 ends with unclosed string (strChar='), line preview:     current = data
+Line 314 ends with unclosed string (strChar='), line preview:     for part in path.split('.'):
+Line 315 ends with unclosed string (strChar='), line preview:         if '[' in part:
+Line 316 ends with unclosed string (strChar='), line preview:             key, idx = part.replace(']', '').split('[')
+Line 317 ends with unclosed string (strChar='), line preview:             current = current.get(key, []) if current else {}
+Line 318 ends with unclosed string (strChar='), line preview:             current = current[int(idx)]
+Line 319 ends with unclosed string (strChar='), line preview:         else:
+Line 320 ends with unclosed string (strChar='), line preview:             current = current.get(part) if isinstance(current, dict) else None
+Line 321 ends with unclosed string (strChar='), line preview:         if current is None:
+Line 322 ends with unclosed string (strChar='), line preview:             return None
+Line 323 ends with unclosed string (strChar='), line preview:     return current
+Line 324 ends with unclosed string (strChar='), line preview: 
+Line 325 ends with unclosed string (strChar='), line preview: // 正确：timeout 使用元组，区分连接超时和读取超时
+Line 326 ends with unclosed string (strChar='), line preview: resp = session.post(url, json=data, timeout=(5, 30))
+Line 327 ends with unclosed string (strChar='), line preview: # 5秒 DNS+TCP 连接超时，30秒读取超时
+Line 328 ends with unclosed string (strChar='), line preview: 
+Line 329 ends with unclosed string (strChar='), line preview: // 正确：断言在测试层，HttpClient 只返回结构化对象
+Line 330 ends with unclosed string (strChar='), line preview: # common/http_client.py
+Line 331 ends with unclosed string (strChar='), line preview: def _parse_response(self, resp):
+Line 332 ends with unclosed string (strChar='), line preview:     return {"status_code": resp.status_code, "body": resp.json(), ...}
+Line 333 ends with unclosed string (strChar='), line preview: 
+Line 334 ends with unclosed string (strChar='), line preview: # testcases/test_user.py
+Line 335 ends with unclosed string (strChar='), line preview: def test_login():
+Line 336 ends with unclosed string (strChar='), line preview:     resp = user_api.login("admin", "wrong_pass")
+Line 337 ends with unclosed string (strChar='), line preview:     assert resp["body"]["code"] == 401  # 业务断言在测试层
+Line 338 ends with unclosed string (strChar='), line preview:     assert resp["status_code"] == 200   # HTTP 状态码也在测试层验证`,
+Line 339 ends with unclosed string (strChar='), line preview:       verify: '多线程 pytest -n 8 并发运行时无 Header 污染；assert_json_value("data.items[0]
+Line 340 ends with unclosed string (strChar='), line preview:     },
+Line 341 ends with unclosed string (strChar='), line preview: 
+Line 342 ends with unclosed string (strChar='), line preview:     // =====================
+Line 343 ends with unclosed string (strChar='), line preview:     // 坑点5：11.3 fixture作用域混乱与状态污染（10个相关块）
+Line 344 ends with unclosed string (strChar='), line preview:     // =====================
+Line 345 ends with unclosed string (strChar='), line preview:     {
+Line 346 ends with unclosed string (strChar='), line preview:       id: 5,
+Line 347 ends with unclosed string (strChar='), line preview:       title: 'fixture作用域混乱导致测试间状态污染',
+Line 348 ends with unclosed string (strChar='), line preview:       chapter: '11.3',
+Line 349 ends with unclosed string (strChar='), line preview:       blocks: (byChapter['11.3'] || []).filter(b =>
+Line 350 ends with unclosed string (strChar='), line preview:         b.text.includes('scope') || b.text.includes('污染') ||
+Line 351 ends with unclosed string (strChar='), line preview:         b.text.includes('共享') || b.text.includes('可变') ||
+Line 352 ends with unclosed string (strChar='), line preview:         b.text.includes('copy') || b.text.includes('修改') ||
+Line 353 ends with unclosed string (strChar='), line preview:         b.text.includes('Session fixture') || b.text.includes('module') ||
+Line 354 ends with unclosed string (strChar='), line preview:         b.text.includes('class') || b.text.includes('session') ||
+Line 355 ends with unclosed string (strChar='), line preview:         b.text.includes('并行')),
+Line 356 ends with unclosed string (strChar='), line preview:       error: 'session scope fixture 被修改导致所有后续测试都看到被污染的值；scope="class" 时可变对象在测试类间
+Line 357 ends with unclosed string (strChar='), line preview:       rootCause: `Python 的引用语义是 fixture 状态污染的根源。当 fixture 返回 dict 或 list 时，多个测试函
+Line 358 ends with unclosed string (strChar='), line preview:       solution: `fixture 必须遵循"不可变数据"原则；可变对象要深度拷贝；session scope 只用于只读配置；并行测试避免共享 
+Line 359 ends with unclosed string (strChar='), line preview: 
+Line 360 ends with unclosed string (strChar='), line preview: // 正确：fixture 返回不可变数据
+Line 361 ends with unclosed string (strChar='), line preview: @pytest.fixture(scope="session")
+Line 362 ends with unclosed string (strChar='), line preview: def db_config():
+Line 363 ends with unclosed string (strChar='), line preview:     # session scope 只用于只读配置（字典/基础类型，无状态修改）
+Line 364 ends with unclosed string (strChar='), line preview:     return {"host": "localhost", "port": 3306}
+Line 365 ends with unclosed string (strChar='), line preview: 
+Line 366 ends with unclosed string (strChar='), line preview: // 正确：可变对象用深拷贝
+Line 367 ends with unclosed string (strChar='), line preview: @pytest.fixture(scope="module")
+Line 368 ends with unclosed string (strChar='), line preview: def initial_users():
+Line 369 ends with unclosed string (strChar='), line preview:     users = [{"id": 1, "name": "alice"}, {"id": 2, "name": "bob"}]
+Line 370 ends with unclosed string (strChar='), line preview:     return copy.deepcopy(users)  # 返回独立副本
+Line 371 ends with unclosed string (strChar='), line preview: 
+Line 372 ends with unclosed string (strChar='), line preview: // 正确：session scope fixture 用于只读资源
+Line 373 ends with unclosed string (strChar='), line preview: @pytest.fixture(scope="session")
+Line 374 ends with unclosed string (strChar='), line preview: def db_connection():
+Line 375 ends with unclosed string (strChar='), line preview:     conn = create_connection(Config.get_db_config())
+Line 376 ends with unclosed string (strChar='), line preview:     yield conn  # 只读连接，不存储可变状态
+Line 377 ends with unclosed string (strChar='), line preview:     conn.close()
+Line 378 ends with unclosed string (strChar='), line preview: 
+Line 379 ends with unclosed string (strChar='), line preview: // 正确：并行测试时避免共享 scope 改值
+Line 380 ends with unclosed string (strChar='), line preview: @pytest.fixture
+Line 381 ends with unclosed string (strChar='), line preview: def isolated_data():
+Line 382 ends with unclosed string (strChar='), line preview:     """每个测试函数独立数据，无共享状态"""
+Line 383 ends with unclosed string (strChar='), line preview:     return {"id": random.randint(1, 10000)}  # 每次生成新数据
+Line 384 ends with unclosed string (strChar='), line preview: 
+Line 385 ends with unclosed string (strChar='), line preview: // 正确：测试间用深拷贝隔离
+Line 386 ends with unclosed string (strChar='), line preview: def test_modify(test_data):
+Line 387 ends with unclosed string (strChar='), line preview:     modified = copy.deepcopy(test_data)
+Line 388 ends with unclosed string (strChar='), line preview:     modified["name"] = "changed"  # 只修改副本，不影响其他测试`,
+Line 389 ends with unclosed string (strChar='), line preview:       verify: '单独运行和全量运行结果一致；pytest -n 4 并行运行时无竞争；fixture scope 从 session 改为 mod
+Line 390 ends with unclosed string (strChar='), line preview:     },
+Line 391 ends with unclosed string (strChar='), line preview: 
+Line 392 ends with unclosed string (strChar='), line preview:     // =====================
+Line 393 ends with unclosed string (strChar='), line preview:     // 坑点6：11.3 yield与return、teardown失效（多个块）
+Line 394 ends with unclosed string (strChar='), line preview:     // =====================
+Line 395 ends with unclosed string (strChar='), line preview:     {
+Line 396 ends with unclosed string (strChar='), line preview:       id: 6,
+Line 397 ends with unclosed string (strChar='), line preview:       title: 'yield与return混用导致teardown永不执行',
+Line 398 ends with unclosed string (strChar='), line preview:       chapter: '11.3',
+Line 399 ends with unclosed string (strChar='), line preview:       blocks: (byChapter['11.3'] || []).filter(b =>
+Line 400 ends with unclosed string (strChar='), line preview:         b.text.includes('yield') || b.text.includes('return') ||
+Line 401 ends with unclosed string (strChar='), line preview:         b.text.includes('teardown') || b.text.includes('清理') ||
+Line 402 ends with unclosed string (strChar='), line preview:         b.text.includes('rollback') || b.text.includes('close') ||
+Line 403 ends with unclosed string (strChar='), line preview:         b.text.includes('fixture') && (b.text.includes('不执行') || b.text.includes
+Line 404 ends with unclosed string (strChar='), line preview:       error: 'fixture 只写 return 而不写 yield，teardown 代码永远不执行；pytest fixture teardo
+Line 405 ends with unclosed string (strChar='), line preview:       rootCause: `Python 的 return 语句会立即终止函数执行并返回值——return 之后的代码（包括资源释放语句）永远不会运行。
+Line 406 ends with unclosed string (strChar='), line preview:       solution: `所有需要清理资源的 fixture 必须用 yield；teardown 代码必须放在 yield 之后；teardown 中
+Line 407 ends with unclosed string (strChar='), line preview: 
+Line 408 ends with unclosed string (strChar='), line preview: // 错误写法：return 不触发 teardown
+Line 409 ends with unclosed string (strChar='), line preview: @pytest.fixture
+Line 410 ends with unclosed string (strChar='), line preview: def db():
+Line 411 ends with unclosed string (strChar='), line preview:     conn = create_db()
+Line 412 ends with unclosed string (strChar='), line preview:     return conn
+Line 413 ends with unclosed string (strChar='), line preview:     # conn.close() 永远不执行！资源泄漏！
+Line 414 ends with unclosed string (strChar='), line preview: 
+Line 415 ends with unclosed string (strChar='), line preview: // 正确写法：yield 分离 setup 和 teardown
+Line 416 ends with unclosed string (strChar='), line preview: @pytest.fixture
+Line 417 ends with unclosed string (strChar='), line preview: def db():
+Line 418 ends with unclosed string (strChar='), line preview:     conn = create_db()
+Line 419 ends with unclosed string (strChar='), line preview:     yield conn  # yield 左侧：setup；yield 右侧：teardown
+Line 420 ends with unclosed string (strChar='), line preview:     try:
+Line 421 ends with unclosed string (strChar='), line preview:         conn.close()  # teardown：测试结束后执行
+Line 422 ends with unclosed string (strChar='), line preview:     except Exception as e:
+Line 423 ends with unclosed string (strChar='), line preview:         logger.error(f"teardown 失败: {e}")  # 防止掩盖原始错误
+Line 424 ends with unclosed string (strChar='), line preview: 
+Line 425 ends with unclosed string (strChar='), line preview: // 正确：数据库事务 fixture
+Line 426 ends with unclosed string (strChar='), line preview: @pytest.fixture
+Line 427 ends with unclosed string (strChar='), line preview: def db_transaction():
+Line 428 ends with unclosed string (strChar='), line preview:     conn = get_connection()
+Line 429 ends with unclosed string (strChar='), line preview:     conn.begin()
+Line 430 ends with unclosed string (strChar='), line preview:     yield conn
+Line 431 ends with unclosed string (strChar='), line preview:     try:
+Line 432 ends with unclosed string (strChar='), line preview:         conn.rollback()  # 测试后回滚，保持数据库干净
+Line 433 ends with unclosed string (strChar='), line preview:     finally:
+Line 434 ends with unclosed string (strChar='), line preview:         conn.close()
+Line 435 ends with unclosed string (strChar='), line preview: 
+Line 436 ends with unclosed string (strChar='), line preview: // 正确：测试函数中的 try-finally 配合
+Line 437 ends with unclosed string (strChar='), line preview: def test_create_order():
+Line 438 ends with unclosed string (strChar='), line preview:     order_id = None
+Line 439 ends with unclosed string (strChar='), line preview:     try:
+Line 440 ends with unclosed string (strChar='), line preview:         order_id = api.create_order(...)
+Line 441 ends with unclosed string (strChar='), line preview:         assert api.get_order(order_id)["status"] == "pending"
+Line 442 ends with unclosed string (strChar='), line preview:     finally:
+Line 443 ends with unclosed string (strChar='), line preview:         if order_id:
+Line 444 ends with unclosed string (strChar='), line preview:             db.delete_order(order_id)  # 即使断言失败也清理`,
+Line 445 ends with unclosed string (strChar='), line preview:       verify: '故意让测试抛出异常，检查数据库中无残留数据（teardown 确实执行了）；pytest 运行完所有测试后，已创建的临时文件/数据
+Line 446 ends with unclosed string (strChar='), line preview:     },
+Line 447 ends with unclosed string (strChar='), line preview: 
+Line 448 ends with unclosed string (strChar='), line preview:     // =====================
+Line 449 ends with unclosed string (strChar='), line preview:     // 坑点7：11.3 fixture依赖链与autouse陷阱（多个块）
+Line 450 ends with unclosed string (strChar='), line preview:     // =====================
+Line 451 ends with unclosed string (strChar='), line preview:     {
+Line 452 ends with unclosed string (strChar='), line preview:       id: 7,
+Line 453 ends with unclosed string (strChar='), line preview:       title: 'fixture依赖链断裂与autouse滥用',
+Line 454 ends with unclosed string (strChar='), line preview:       chapter: '11.3',
+Line 455 ends with unclosed string (strChar='), line preview:       blocks: (byChapter['11.3'] || []).filter(b =>
+Line 456 ends with unclosed string (strChar='), line preview:         b.text.includes('autouse') || b.text.includes('循环依赖') ||
+Line 457 ends with unclosed string (strChar='), line preview:         b.text.includes('依赖') || b.text.includes('params') ||
+Line 458 ends with unclosed string (strChar='), line preview:         b.text.includes('scope') && b.text.includes('错误')) &&
+Line 459 ends with unclosed string (strChar='), line preview:         !b.text.includes('状态污染') && !b.text.includes('yield'),
+Line 460 ends with unclosed string (strChar='), line preview:       error: 'autouse=True 滥用导致每个测试前都执行耗时操作（启动浏览器等）；fixture 之间循环依赖（a→b→a）导致 Fixt
+Line 461 ends with unclosed string (strChar='), line preview:       rootCause: `autouse=True 的设计意图是让某些"横切关注点"（如日志记录、环境初始化）在所有测试中自动运行，无需显式声明。但当
+Line 462 ends with unclosed string (strChar='), line preview:       solution: `autouse 只用于轻量操作；保持 fixture 依赖方向一致（高 scope→低 scope）；避免循环依赖，用独立 f
+Line 463 ends with unclosed string (strChar='), line preview: 
+Line 464 ends with unclosed string (strChar='), line preview: // 正确：autouse 只用于轻量操作
+Line 465 ends with unclosed string (strChar='), line preview: @pytest.fixture(autouse=True)
+Line 466 ends with unclosed string (strChar='), line preview: def log_test_name(request):
+Line 467 ends with unclosed string (strChar='), line preview:     """每个测试前后记录日志，轻量操作"""
+Line 468 ends with unclosed string (strChar='), line preview:     logger.info(f"开始: {request.node.name}")
+Line 469 ends with unclosed string (strChar='), line preview:     yield
+Line 470 ends with unclosed string (strChar='), line preview:     logger.info(f"结束: {request.node.name}")
+Line 471 ends with unclosed string (strChar='), line preview: 
+Line 472 ends with unclosed string (strChar='), line preview: // 正确：耗时操作用显式 fixture
+Line 473 ends with unclosed string (strChar='), line preview: @pytest.fixture(scope="module")
+Line 474 ends with unclosed string (strChar='), line preview: def browser():  # 非 autouse，测试需要时才声明
+Line 475 ends with unclosed string (strChar='), line preview:     driver = webdriver.Chrome()
+Line 476 ends with unclosed string (strChar='), line preview:     yield driver
+Line 477 ends with unclosed string (strChar='), line preview:     driver.quit()
+Line 478 ends with unclosed string (strChar='), line preview: 
+Line 479 ends with unclosed string (strChar='), line preview: def test_ui(browser):  # 显式使用，职责清晰
+Line 480 ends with unclosed string (strChar='), line preview:     browser.get("https://example.com")
+Line 481 ends with unclosed string (strChar='), line preview: 
+Line 482 ends with unclosed string (strChar='), line preview: // 正确：避免循环依赖，用独立基础 fixture 解耦
+Line 483 ends with unclosed string (strChar='), line preview: @pytest.fixture(scope="session")
+Line 484 ends with unclosed string (strChar='), line preview: def db_conn():
+Line 485 ends with unclosed string (strChar='), line preview:     return create_db_pool()
+Line 486 ends with unclosed string (strChar='), line preview: 
+Line 487 ends with unclosed string (strChar='), line preview: @pytest.fixture
+Line 488 ends with unclosed string (strChar='), line preview: def db_user(db_conn):  # function 依赖 session：OK
+Line 489 ends with unclosed string (strChar='), line preview:     return create_user(db_conn)
+Line 490 ends with unclosed string (strChar='), line preview: 
+Line 491 ends with unclosed string (strChar='), line preview: @pytest.fixture
+Line 492 ends with unclosed string (strChar='), line preview: def auth_token(db_conn):  # function 依赖 session：OK
+Line 493 ends with unclosed string (strChar='), line preview:     return login(db_conn)
+Line 494 ends with unclosed string (strChar='), line preview: 
+Line 495 ends with unclosed string (strChar='), line preview: // 错误：session 依赖 function（禁止）
+Line 496 ends with unclosed string (strChar='), line preview: @pytest.fixture(scope="session")
+Line 497 ends with unclosed string (strChar='), line preview: def app_state(request):  # ❌ 错误：session 不能依赖 function
+Line 498 ends with unclosed string (strChar='), line preview:     return request.getfixturevalue("user_session")
+Line 499 ends with unclosed string (strChar='), line preview: 
+Line 500 ends with unclosed string (strChar='), line preview: // 正确：params 参数化的执行顺序
+Line 501 ends with unclosed string (strChar='), line preview: @pytest.fixture(params=["admin", "user"])
+Line 502 ends with unclosed string (strChar='), line preview: def user_role(request):
+Line 503 ends with unclosed string (strChar='), line preview:     return request.param  # 每次迭代独立，scope 仍为 function
+Line 504 ends with unclosed string (strChar='), line preview: 
+Line 505 ends with unclosed string (strChar='), line preview: @pytest.fixture(scope="module")
+Line 506 ends with unclosed string (strChar='), line preview: def module_data(user_role):
+Line 507 ends with unclosed string (strChar='), line preview:     # module fixture 只执行一次
+Line 508 ends with unclosed string (strChar='), line preview:     # 但 user_role fixture 因为 parametrize 会执行 2 次
+Line 509 ends with unclosed string (strChar='), line preview:     # module_data 本身按 module scope 执行，不受 user_role parametrize 影响
+Line 510 ends with unclosed string (strChar='), line preview:     return load_data(user_role)`,
+Line 511 ends with unclosed string (strChar='), line preview:       verify: '运行 pytest 时 autouse fixture 的日志数量等于测试总数；循环依赖时报 FixtureCircularRef
+Line 512 ends with unclosed string (strChar='), line preview:     },
+Line 513 ends with unclosed string (strChar='), line preview: 
+Line 514 ends with unclosed string (strChar='), line preview:     // =====================
+Line 515 ends with unclosed string (strChar='), line preview:     // 坑点8：11.3 conftest.py作用域穿透（8个conftest块）
+Line 516 ends with unclosed string (strChar='), line preview:     // =====================
+Line 517 ends with unclosed string (strChar='), line preview:     {
+Line 518 ends with unclosed string (strChar='), line preview:       id: 8,
+Line 519 ends with unclosed string (strChar='), line preview:       title: 'conftest.py作用域穿透与钩子误用',
+Line 520 ends with unclosed string (strChar='), line preview:       chapter: '11.3',
+Line 521 ends with unclosed string (strChar='), line preview:       blocks: (byChapter['11.3'] || []).filter(b =>
+Line 522 ends with unclosed string (strChar='), line preview:         b.text.includes('conftest') || b.text.includes('hook') ||
+Line 523 ends with unclosed string (strChar='), line preview:         b.text.includes('pytest_configure') || b.text.includes('duplicate') ||
+Line 524 ends with unclosed string (strChar='), line preview:         b.text.includes('钩子')),
+Line 525 ends with unclosed string (strChar='), line preview:       error: 'conftest.py 放在项目根目录而非测试子目录，导致整个项目被当作一个模块，所有 fixture 默认 scope 变成 se
+Line 526 ends with unclosed string (strChar='), line preview:       rootCause: `pytest 的 conftest.py 发现机制是"向上搜索最近祖先目录"，而不是"收集所有祖先目录的 conftest"
+Line 527 ends with unclosed string (strChar='), line preview:       solution: `conftest.py 必须放在测试子目录而非项目根目录；同名 fixture 要理解覆盖语义；钩子函数只能写在 confte
+Line 528 ends with unclosed string (strChar='), line preview: 
+Line 529 ends with unclosed string (strChar='), line preview: // 正确：测试子目录结构
+Line 530 ends with unclosed string (strChar='), line preview: api_automation/
+Line 531 ends with unclosed string (strChar='), line preview: ├── pytest.ini           # 全局配置（markers、testpaths）
+Line 532 ends with unclosed string (strChar='), line preview: ├── conftest.py         # 根级 conftest（只放全局钩子，无 fixture 定义）
+Line 533 ends with unclosed string (strChar='), line preview: ├── testcases/
+Line 534 ends with unclosed string (strChar='), line preview: │   ├── conftest.py     # 共享 fixtures（如 global_db, http_client）
+Line 535 ends with unclosed string (strChar='), line preview: │   ├── api/
+Line 536 ends with unclosed string (strChar='), line preview: │   │   └── conftest.py # 只放 api 模块特有的 fixtures（覆盖父级）
+Line 537 ends with unclosed string (strChar='), line preview: │   └── ui/
+Line 538 ends with unclosed string (strChar='), line preview: │       └── conftest.py # 只放 ui 模块特有的 fixtures
+Line 539 ends with unclosed string (strChar='), line preview: └── common/
+Line 540 ends with unclosed string (strChar='), line preview:     └── http_client.py  # 无 conftest，纯工具
+Line 541 ends with unclosed string (strChar='), line preview: 
+Line 542 ends with unclosed string (strChar='), line preview: // 正确：根级 conftest.py 只写钩子
+Line 543 ends with unclosed string (strChar='), line preview: # conftest.py（项目根目录）
+Line 544 ends with unclosed string (strChar='), line preview: def pytest_configure(config):
+Line 545 ends with unclosed string (strChar='), line preview:     """全局钩子：注册 markers"""
+Line 546 ends with unclosed string (strChar='), line preview:     config.addinivalue_line("markers", "smoke: 冒烟测试")
+Line 547 ends with unclosed string (strChar='), line preview:     config.addinivalue_line("markers", "regression: 回归测试")
+Line 548 ends with unclosed string (strChar='), line preview: 
+Line 549 ends with unclosed string (strChar='), line preview: // 正确：子目录 conftest 扩展而非覆盖父级
+Line 550 ends with unclosed string (strChar='), line preview: # testcases/conftest.py（父级）
+Line 551 ends with unclosed string (strChar='), line preview: @pytest.fixture(scope="session")
+Line 552 ends with unclosed string (strChar='), line preview: def base_url():
+Line 553 ends with unclosed string (strChar='), line preview:     return "https://api.example.com"
+Line 554 ends with unclosed string (strChar='), line preview: 
+Line 555 ends with unclosed string (strChar='), line preview: # testcases/api/conftest.py（子级同名 fixture = 完全覆盖，非扩展）
+Line 556 ends with unclosed string (strChar='), line preview: # 如果子级需要访问父级的 fixture，应通过不同名称区分，而非同名覆盖
+Line 557 ends with unclosed string (strChar='), line preview: 
+Line 558 ends with unclosed string (strChar='), line preview: // 正确：pytest_configure 只在一处注册
+Line 559 ends with unclosed string (strChar='), line preview: # pytest.ini
+Line 560 ends with unclosed string (strChar='), line preview: [pytest]
+Line 561 ends with unclosed string (strChar='), line preview: markers =
+Line 562 ends with unclosed string (strChar='), line preview:     smoke: 冒烟测试
+Line 563 ends with unclosed string (strChar='), line preview: # 不要在 conftest.py 中重复注册同名 marker，否则报警告`,
+Line 564 ends with unclosed string (strChar='), line preview:       verify: 'pytest --collect-only 输出中同名 fixture 只出现一次（无 duplicate hook 警告）；不同
+Line 565 ends with unclosed string (strChar='), line preview:     },
+Line 566 ends with unclosed string (strChar='), line preview: 
+Line 567 ends with unclosed string (strChar='), line preview:     // =====================
+Line 568 ends with unclosed string (strChar='), line preview:     // 坑点9：11.3 setup/teardown与fixture混用（6个setup混用块）
+Line 569 ends with unclosed string (strChar='), line preview:     // =====================
+Line 570 ends with unclosed string (strChar='), line preview:     {
+Line 571 ends with unclosed string (strChar='), line preview:       id: 9,
+Line 572 ends with unclosed string (strChar='), line preview:       title: 'setup/teardown与fixture混用及scope误选',
+Line 573 ends with unclosed string (strChar='), line preview:       chapter: '11.3',
+Line 574 ends with unclosed string (strChar='), line preview:       blocks: (byChapter['11.3'] || []).filter(b =>
+Line 575 ends with unclosed string (strChar='), line preview:         b.text.includes('setup_method') || b.text.includes('setup_module') ||
+Line 576 ends with unclosed string (strChar='), line preview:         b.text.includes('setup_class') || b.text.includes('setup') && b.text.inc
+Line 577 ends with unclosed string (strChar='), line preview:         b.text.includes('pytest.mark.skip') && b.text.includes('继承')) &&
+Line 578 ends with unclosed string (strChar='), line preview:         !b.text.includes('conftest') && !b.text.includes('autouse'),
+Line 579 ends with unclosed string (strChar='), line preview:       error: 'setup_method 和 setup 混用导致代码可读性差；module 级 fixture 和 setup_module 混用
+Line 580 ends with unclosed string (strChar='), line preview:       rootCause: `setup/teardown（unittest 风格）和 fixture（pytest 风格）是两套并行的资源管理机制，py
+Line 581 ends with unclosed string (strChar='), line preview:       solution: `优先使用 fixture 机制而非 setup/teardown；避免混用；setup_class 中的 assert 要用 
+Line 582 ends with unclosed string (strChar='), line preview: 
+Line 583 ends with unclosed string (strChar='), line preview: // 推荐：全部使用 fixture
+Line 584 ends with unclosed string (strChar='), line preview: @pytest.fixture(scope="module")
+Line 585 ends with unclosed string (strChar='), line preview: def test_env():
+Line 586 ends with unclosed string (strChar='), line preview:     """module 级资源准备，替代 setup_module"""
+Line 587 ends with unclosed string (strChar='), line preview:     env = load_config()
+Line 588 ends with unclosed string (strChar='), line preview:     yield env
+Line 589 ends with unclosed string (strChar='), line preview:     cleanup(env)
+Line 590 ends with unclosed string (strChar='), line preview: 
+Line 591 ends with unclosed string (strChar='), line preview: @pytest.fixture
+Line 592 ends with unclosed string (strChar='), line preview: def test_data():
+Line 593 ends with unclosed string (strChar='), line preview:     """function 级数据，替代 setup_method"""
+Line 594 ends with unclosed string (strChar='), line preview:     data = prepare_test_data()
+Line 595 ends with unclosed string (strChar='), line preview:     yield data
+Line 596 ends with unclosed string (strChar='), line preview:     cleanup_test_data(data)
+Line 597 ends with unclosed string (strChar='), line preview: 
+Line 598 ends with unclosed string (strChar='), line preview: // 正确：setup_method 参数不能省略
+Line 599 ends with unclosed string (strChar='), line preview: class TestOrder:
+Line 600 ends with unclosed string (strChar='), line preview:     def setup_method(self, method):
+Line 601 ends with unclosed string (strChar='), line preview:         """pytest 自动传入 method 对象，不能省略"""
+Line 602 ends with unclosed string (strChar='), line preview:         self.client = OrderClient()
+Line 603 ends with unclosed string (strChar='), line preview:         self.method_name = method.__name__
+Line 604 ends with unclosed string (strChar='), line preview: 
+Line 605 ends with unclosed string (strChar='), line preview: // 正确：setup_class 中使用 pytest.fail 而非普通 assert
+Line 606 ends with unclosed string (strChar='), line preview: @classmethod
+Line 607 ends with unclosed string (strChar='), line preview: def setup_class(cls):
+Line 608 ends with unclosed string (strChar='), line preview:     if not check_prerequisites():
+Line 609 ends with unclosed string (strChar='), line preview:         pytest.fail("前置条件不满足，跳过整个测试类")
+Line 610 ends with unclosed string (strChar='), line preview:         # 不用普通 assert，普通 assert 失败后 teardown_class 仍执行，但后续测试行为不确定
+Line 611 ends with unclosed string (strChar='), line preview: 
+Line 612 ends with unclosed string (strChar='), line preview: // 错误：不要同时用 setup_class 和 fixture(scope="class")
+Line 613 ends with unclosed string (strChar='), line preview: class TestOrder:
+Line 614 ends with unclosed string (strChar='), line preview:     @classmethod
+Line 615 ends with unclosed string (strChar='), line preview:     def setup_class(cls):
+Line 616 ends with unclosed string (strChar='), line preview:         cls.client = OrderClient()  # 一种方式
+Line 617 ends with unclosed string (strChar='), line preview:         ...
+Line 618 ends with unclosed string (strChar='), line preview:     # 如果再用 @pytest.fixture(scope="class")，执行顺序混乱
+Line 619 ends with unclosed string (strChar='), line preview: 
+Line 620 ends with unclosed string (strChar='), line preview: // 正确：统一用 fixture
+Line 621 ends with unclosed string (strChar='), line preview: @pytest.fixture(scope="class")
+Line 622 ends with unclosed string (strChar='), line preview: def order_client():
+Line 623 ends with unclosed string (strChar='), line preview:     client = OrderClient()
+Line 624 ends with unclosed string (strChar='), line preview:     yield client
+Line 625 ends with unclosed string (strChar='), line preview:     client.close()
+Line 626 ends with unclosed string (strChar='), line preview: 
+Line 627 ends with unclosed string (strChar='), line preview: class TestOrder:
+Line 628 ends with unclosed string (strChar='), line preview:     def test_create(self, order_client):
+Line 629 ends with unclosed string (strChar='), line preview:         ...`,
+Line 630 ends with unclosed string (strChar='), line preview:       verify: 'pytest 运行结果中 setup_class ERROR 不影响其他测试类的 PASSED/FAILED；fixture sc
+Line 631 ends with unclosed string (strChar='), line preview:     },
+Line 632 ends with unclosed string (strChar='), line preview: 
+Line 633 ends with unclosed string (strChar='), line preview:     // =====================
+Line 634 ends with unclosed string (strChar='), line preview:     // 坑点10：11.4 参数化、标记与环境配置（16个块）
+Line 635 ends with unclosed string (strChar='), line preview:     // =====================
+Line 636 ends with unclosed string (strChar='), line preview:     {
+Line 637 ends with unclosed string (strChar='), line preview:       id: 10,
+Line 638 ends with unclosed string (strChar='), line preview:       title: '数据驱动参数化与环境配置陷阱',
+Line 639 ends with unclosed string (strChar='), line preview:       chapter: '11.4',
+Line 640 ends with unclosed string (strChar='), line preview:       blocks: [
+Line 641 ends with unclosed string (strChar='), line preview:         ...(byChapter['11.4'] || []),
+Line 642 ends with unclosed string (strChar='), line preview:         ...(blocks.filter(b => b.chapter === 'unknown' && b.line > 10450))
+Line 643 ends with unclosed string (strChar='), line preview:       ],
+Line 644 ends with unclosed string (strChar='), line preview:       error: 'YAML 文件使用 yaml.load() 而非 yaml.safe_load() 存在代码注入风险；CSV 文件包含 UTF-8 
+Line 645 ends with unclosed string (strChar='), line preview:       rootCause: `数据驱动框架的最大陷阱是"静默失败"——数据不存在、格式错误、拼写错误时框架要么返回空列表（YAML 键名错 → get(k
+Line 646 ends with unclosed string (strChar='), line preview:       solution: `YAML 用 safe_load；CSV 用 utf-8-sig 编码；环境变量加显式验证；数据加载后立即校验非空；--str
+Line 647 ends with unclosed string (strChar='), line preview: 
+Line 648 ends with unclosed string (strChar='), line preview: // 正确：YAML 安全加载
+Line 649 ends with unclosed string (strChar='), line preview: with open(self.yaml_file) as f:
+Line 650 ends with unclosed string (strChar='), line preview:     self._data = yaml.safe_load(f)  # 禁止解析 !!python/object 等标签
+Line 651 ends with unclosed string (strChar='), line preview: 
+Line 652 ends with unclosed string (strChar='), line preview: // 正确：CSV 处理 BOM
+Line 653 ends with unclosed string (strChar='), line preview: with open(self.csv_file, "r", encoding="utf-8-sig") as f:  # utf-8-sig 自动去掉 BOM
+Line 654 ends with unclosed string (strChar='), line preview:     reader = csv.DictReader(f)
+Line 655 ends with unclosed string (strChar='), line preview:     ...
+Line 656 ends with unclosed string (strChar='), line preview: 
+Line 657 ends with unclosed string (strChar='), line preview: // 正确：CSV 跳过空行
+Line 658 ends with unclosed string (strChar='), line preview: for row in reader:
+Line 659 ends with unclosed string (strChar='), line preview:     if not any(row.values()):  # 跳过全空行
+Line 660 ends with unclosed string (strChar='), line preview:         continue
+Line 661 ends with unclosed string (strChar='), line preview:     ...
+Line 662 ends with unclosed string (strChar='), line preview: 
+Line 663 ends with unclosed string (strChar='), line preview: // 正确：数据加载后立即校验
+Line 664 ends with unclosed string (strChar='), line preview: data = yaml.safe_load(f)
+Line 665 ends with unclosed string (strChar='), line preview: login_cases = data.get("login_cases", [])
+Line 666 ends with unclosed string (strChar='), line preview: assert login_cases, f"数据文件 {file_path} 中未找到 login_cases，当前键: {list(data.keys())}
+Line 667 ends with unclosed string (strChar='), line preview: 
+Line 668 ends with unclosed string (strChar='), line preview: // 正确：token 注入前验证
+Line 669 ends with unclosed string (strChar='), line preview: def _inject_auth(self, headers):
+Line 670 ends with unclosed string (strChar='), line preview:     token = self.token_manager.get_token()
+Line 671 ends with unclosed string (strChar='), line preview:     if token:
+Line 672 ends with unclosed string (strChar='), line preview:         headers["Authorization"] = f"Bearer {token}"
+Line 673 ends with unclosed string (strChar='), line preview:     # 不加 else，保持 headers 中无 Authorization 头（由服务器决定是否需要）
+Line 674 ends with unclosed string (strChar='), line preview:     return headers
+Line 675 ends with unclosed string (strChar='), line preview: 
+Line 676 ends with unclosed string (strChar='), line preview: // 正确：pytest.ini 启用 strict-markers
+Line 677 ends with unclosed string (strChar='), line preview: [pytest]
+Line 678 ends with unclosed string (strChar='), line preview: addopts = --strict-markers
+Line 679 ends with unclosed string (strChar='), line preview: 
+Line 680 ends with unclosed string (strChar='), line preview: // 正确：参数化加超时和数量限制
+Line 681 ends with unclosed string (strChar='), line preview: @pytest.mark.parametrize("a", range(100))
+Line 682 ends with unclosed string (strChar='), line preview: @pytest.mark.parametrize("b", range(10))  # 10×100=1000，可接受
+Line 683 ends with unclosed string (strChar='), line preview: # 如果是 100×100=10000，用 @pytest.mark.parametrize("a,b", [...]) 手动组合控制
+Line 684 ends with unclosed string (strChar='), line preview: @pytest.mark.timeout(300)  # 每个参数化实例最多 300 秒`,
+Line 685 ends with unclosed string (strChar='), line preview:       verify: '运行 pytest --collect-only | grep "test session starts" 确认收集数量符合预期；
+Line 686 ends with unclosed string (strChar='), line preview:     },
+Line 687 ends with unclosed string (strChar='), line preview: 
+Line 688 ends with unclosed string (strChar='), line preview:     // =====================
+Line 689 ends with unclosed string (strChar='), line preview:     // 坑点11：11.5 数据库连接与事务（11个相关块）
+Line 690 ends with unclosed string (strChar='), line preview:     // =====================
+Line 691 ends with unclosed string (strChar='), line preview:     {
+Line 692 ends with unclosed string (strChar='), line preview:       id: 11,
+Line 693 ends with unclosed string (strChar='), line preview:       title: '数据库连接泄漏与事务未回滚',
+Line 694 ends with unclosed string (strChar='), line preview:       chapter: '11.5',
+Line 695 ends with unclosed string (strChar='), line preview:       blocks: (byChapter['11.5'] || []).filter(b =>
+Line 696 ends with unclosed string (strChar='), line preview:         b.text.includes('commit') || b.text.includes('rollback') ||
+Line 697 ends with unclosed string (strChar='), line preview:         b.text.includes('autocommit') || b.text.includes('连接') ||
+Line 698 ends with unclosed string (strChar='), line preview:         b.text.includes('事务') || b.text.includes('transaction') ||
+Line 699 ends with unclosed string (strChar='), line preview:         b.text.includes('with') && b.text.includes('context') ||
+Line 700 ends with unclosed string (strChar='), line preview:         b.text.includes('DictCursor') || b.text.includes('元组')),
+Line 701 ends with unclosed string (strChar='), line preview:       error: '忘记 connection.commit() 导致数据未保存；异常时未调用 rollback 导致事务悬停；pymysql 默认 a
+Line 702 ends with unclosed string (strChar='), line preview:       rootCause: `pymysql 的默认行为是 autocommit=True（每条 SQL 立即提交），但很多开发者以为执行了 "BEGIN
+Line 703 ends with unclosed string (strChar='), line preview:       solution: `所有数据库操作使用 with transaction() 上下文管理器；异常必须传播出 with 块以触发回滚；fixture
+Line 704 ends with unclosed string (strChar='), line preview: 
+Line 705 ends with unclosed string (strChar='), line preview: // 正确：显式关闭 autocommit，使用事务上下文管理器
+Line 706 ends with unclosed string (strChar='), line preview: conn = pymysql.connect(..., autocommit=False)  # 必须显式关闭自动提交
+Line 707 ends with unclosed string (strChar='), line preview: 
+Line 708 ends with unclosed string (strChar='), line preview: @contextmanager
+Line 709 ends with unclosed string (strChar='), line preview: def transaction(self):
+Line 710 ends with unclosed string (strChar='), line preview:     try:
+Line 711 ends with unclosed string (strChar='), line preview:         yield self
+Line 712 ends with unclosed string (strChar='), line preview:         self.connection.commit()  # 正常退出：提交
+Line 713 ends with unclosed string (strChar='), line preview:     except Exception as e:
+Line 714 ends with unclosed string (strChar='), line preview:         self.connection.rollback()  # 异常退出：回滚
+Line 715 ends with unclosed string (strChar='), line preview:         raise  # 必须重新抛出！否则 with 块正常退出仍会提交
+Line 716 ends with unclosed string (strChar='), line preview: 
+Line 717 ends with unclosed string (strChar='), line preview: // 正确：使用事务 fixture
+Line 718 ends with unclosed string (strChar='), line preview: @pytest.fixture(scope="function")
+Line 719 ends with unclosed string (strChar='), line preview: def db_transaction():
+Line 720 ends with unclosed string (strChar='), line preview:     conn = get_connection()
+Line 721 ends with unclosed string (strChar='), line preview:     conn.autocommit(False)
+Line 722 ends with unclosed string (strChar='), line preview:     yield conn
+Line 723 ends with unclosed string (strChar='), line preview:     try:
+Line 724 ends with unclosed string (strChar='), line preview:         conn.commit()
+Line 725 ends with unclosed string (strChar='), line preview:     except:
+Line 726 ends with unclosed string (strChar='), line preview:         conn.rollback()
+Line 727 ends with unclosed string (strChar='), line preview:     finally:
+Line 728 ends with unclosed string (strChar='), line preview:         conn.close()
+Line 729 ends with unclosed string (strChar='), line preview: 
+Line 730 ends with unclosed string (strChar='), line preview: // 正确：with 块中的异常必须传播出去
+Line 731 ends with unclosed string (strChar='), line preview: with db.transaction():
+Line 732 ends with unclosed string (strChar='), line preview:     db.execute("INSERT ...")
+Line 733 ends with unclosed string (strChar='), line preview:     db.execute("UPDATE ...")
+Line 734 ends with unclosed string (strChar='), line preview:     raise RuntimeError("业务错误")  # 异常必须抛出，不能被 except 吞掉
+Line 735 ends with unclosed string (strChar='), line preview: # RuntimeError 传播出 with 块 → 自动 rollback
+Line 736 ends with unclosed string (strChar='), line preview: 
+Line 737 ends with unclosed string (strChar='), line preview: // 错误：吞掉异常导致事务提交！
+Line 738 ends with unclosed string (strChar='), line preview: with db.transaction():
+Line 739 ends with unclosed string (strChar='), line preview:     db.execute("INSERT ...")
+Line 740 ends with unclosed string (strChar='), line preview:     try:
+Line 741 ends with unclosed string (strChar='), line preview:         do_something()
+Line 742 ends with unclosed string (strChar='), line preview:     except:
+Line 743 ends with unclosed string (strChar='), line preview:         pass  # ❌ 异常被吞！with 块正常退出 → 自动 commit！
+Line 744 ends with unclosed string (strChar='), line preview: 
+Line 745 ends with unclosed string (strChar='), line preview: // 正确：异常传播
+Line 746 ends with unclosed string (strChar='), line preview: with db.transaction():
+Line 747 ends with unclosed string (strChar='), line preview:     db.execute("INSERT ...")
+Line 748 ends with unclosed string (strChar='), line preview:     do_something()  # 如果这里抛异常，自动 rollback
+Line 749 ends with unclosed string (strChar='), line preview:     # 如果需要捕获并记录，再重新抛出
+Line 750 ends with unclosed string (strChar='), line preview:     try:
+Line 751 ends with unclosed string (strChar='), line preview:         do_something()
+Line 752 ends with unclosed string (strChar='), line preview:     except Exception as e:
+Line 753 ends with unclosed string (strChar='), line preview:         logger.error(f"业务异常: {e}")
+Line 754 ends with unclosed string (strChar='), line preview:         raise  # 重新抛出，触发 rollback`,
+Line 755 ends with unclosed string (strChar='), line preview:       verify: '故意在测试中抛出异常后，数据库中无残留数据（事务已回滚）；连接池在测试结束后无泄漏（连接数回到初始值）；多次运行后数据库中无孤儿记
+Line 756 ends with unclosed string (strChar='), line preview:     },
+Line 757 ends with unclosed string (strChar='), line preview: 
+Line 758 ends with unclosed string (strChar='), line preview:     // =====================
+Line 759 ends with unclosed string (strChar='), line preview:     // 坑点12：11.5 数据库断言与多表校验（11个相关块）
+Line 760 ends with unclosed string (strChar='), line preview:     // =====================
+Line 761 ends with unclosed string (strChar='), line preview:     {
+Line 762 ends with unclosed string (strChar='), line preview:       id: 12,
+Line 763 ends with unclosed string (strChar='), line preview:       title: '数据库断言缺失与多表一致性校验陷阱',
+Line 764 ends with unclosed string (strChar='), line preview:       chapter: '11.5',
+Line 765 ends with unclosed string (strChar='), line preview:       blocks: (byChapter['11.5'] || []).filter(b =>
+Line 766 ends with unclosed string (strChar='), line preview:         b.text.includes('数据库') && (b.text.includes('验证') || b.text.includes('校验'
+Line 767 ends with unclosed string (strChar='), line preview:         b.text.includes('只验证') || b.text.includes('不验证') ||
+Line 768 ends with unclosed string (strChar='), line preview:         b.text.includes('断言')) ||
+Line 769 ends with unclosed string (strChar='), line preview:         b.text.includes('外键') || b.text.includes('金额') ||
+Line 770 ends with unclosed string (strChar='), line preview:         b.text.includes('浮点') || b.text.includes('日志') ||
+Line 771 ends with unclosed string (strChar='), line preview:         b.text.includes('日志链') || b.text.includes('order') ||
+Line 772 ends with unclosed string (strChar='), line preview:         b.text.includes('fixture') && b.text.includes('清理') ||
+Line 773 ends with unclosed string (strChar='), line preview:         !b.text.includes('commit') && !b.text.includes('rollback')),
+Line 774 ends with unclosed string (strChar='), line preview:       error: '只验证接口响应正确，不验证数据库实际状态（假阳性）；前置查询和后置查询使用不同连接导致事务隔离问题；忘记清理测试数据导致测试间相互影
+Line 775 ends with unclosed string (strChar='), line preview:       rootCause: `接口响应"正确"（HTTP 200 + code=0）只证明"接口处理了请求"，不能证明数据被正确写入。常见场景：UPDAT
+Line 776 ends with unclosed string (strChar='), line preview:       solution: `接口断言 + 数据库断言双重验证；使用同一连接做前后查询；fixture teardown 清理测试数据；金额用整数（分）或容
+Line 777 ends with unclosed string (strChar='), line preview: 
+Line 778 ends with unclosed string (strChar='), line preview: // 正确：双重验证（接口 + 数据库）
+Line 779 ends with unclosed string (strChar='), line preview: def test_update_email():
+Line 780 ends with unclosed string (strChar='), line preview:     # 前置查询
+Line 781 ends with unclosed string (strChar='), line preview:     user_before = db.fetch_one("SELECT email FROM users WHERE id=%s", (uid,))
+Line 782 ends with unclosed string (strChar='), line preview:     old_email = user_before["email"]
+Line 783 ends with unclosed string (strChar='), line preview: 
+Line 784 ends with unclosed string (strChar='), line preview:     # 接口调用
+Line 785 ends with unclosed string (strChar='), line preview:     resp = user_api.update_email(uid, "new@test.com")
+Line 786 ends with unclosed string (strChar='), line preview:     assert resp["code"] == 0  # 接口层断言
+Line 787 ends with unclosed string (strChar='), line preview: 
+Line 788 ends with unclosed string (strChar='), line preview:     # 后置查询（与前置用同一连接）
+Line 789 ends with unclosed string (strChar='), line preview:     user_after = db.fetch_one("SELECT email FROM users WHERE id=%s", (uid,))
+Line 790 ends with unclosed string (strChar='), line preview:     assert user_after["email"] == "new@test.com"  # 数据库层断言
+Line 791 ends with unclosed string (strChar='), line preview: 
+Line 792 ends with unclosed string (strChar='), line preview: // 正确：测试数据 fixture 自动清理
+Line 793 ends with unclosed string (strChar='), line preview: @pytest.fixture
+Line 794 ends with unclosed string (strChar='), line preview: def test_order(db):
+Line 795 ends with unclosed string (strChar='), line preview:     order_id = db.insert("orders", {"user_id": 1, "status": "pending"})
+Line 796 ends with unclosed string (strChar='), line preview:     yield order_id
+Line 797 ends with unclosed string (strChar='), line preview:     db.execute("DELETE FROM orders WHERE id=%s", (order_id,))
+Line 798 ends with unclosed string (strChar='), line preview: 
+Line 799 ends with unclosed string (strChar='), line preview: // 正确：金额用整数比较（分）
+Line 800 ends with unclosed string (strChar='), line preview: amount_yuan = 99.99
+Line 801 ends with unclosed string (strChar='), line preview: amount_fen = int(amount_yuan * 100)  # 9999 分
+Line 802 ends with unclosed string (strChar='), line preview: assert order["amount_fen"] == amount_fen
+Line 803 ends with unclosed string (strChar='), line preview: 
+Line 804 ends with unclosed string (strChar='), line preview: // 或使用容差比较
+Line 805 ends with unclosed string (strChar='), line preview: assert abs(order["amount"] - expected_amount) < 0.001
+Line 806 ends with unclosed string (strChar='), line preview: 
+Line 807 ends with unclosed string (strChar='), line preview: // 正确：检查外键关联
+Line 808 ends with unclosed string (strChar='), line preview: for order in orders:
+Line 809 ends with unclosed string (strChar='), line preview:     user = db.fetch_one("SELECT id FROM users WHERE id=%s", (order["user_id"],))
+Line 810 ends with unclosed string (strChar='), line preview:     assert user is not None, f"幽灵订单: order_id={order['id']} 的 user_id={order['us
+Line 811 ends with unclosed string (strChar='), line preview: 
+Line 812 ends with unclosed string (strChar='), line preview: // 正确：验证日志链完整性
+Line 813 ends with unclosed string (strChar='), line preview: VALID_TRANSITIONS = {
+Line 814 ends with unclosed string (strChar='), line preview:     "pending": ["paid"],
+Line 815 ends with unclosed string (strChar='), line preview:     "paid": ["shipped", "refunded"],
+Line 816 ends with unclosed string (strChar='), line preview:     "shipped": ["delivered"],
+Line 817 ends with unclosed string (strChar='), line preview: }
+Line 818 ends with unclosed string (strChar='), line preview: for i in range(len(logs) - 1):
+Line 819 ends with unclosed string (strChar='), line preview:     old_status = logs[i]["new_status"]
+Line 820 ends with unclosed string (strChar='), line preview:     new_status = logs[i+1]["new_status"]
+Line 821 ends with unclosed string (strChar='), line preview:     assert new_status in VALID_TRANSITIONS[old_status], \
+Line 822 ends with unclosed string (strChar='), line preview:         f"非法状态跳跃: {old_status} -> {new_status}"`,
+Line 823 ends with unclosed string (strChar='), line preview:       verify: '故意在数据库中制造幽灵订单（user_id 指向不存在的用户），测试应检测到；浮点数金额比较在边界值（如 0.1+0.2）时不因精
+Line 824 ends with unclosed string (strChar='), line preview:     },
+Line 825 ends with unclosed string (strChar='), line preview: 
+Line 826 ends with unclosed string (strChar='), line preview:     // =====================
+Line 827 ends with unclosed string (strChar='), line preview:     // 坑点13：11.6 Allure装饰器与附件陷阱（9个相关块）
+Line 828 ends with unclosed string (strChar='), line preview:     // =====================
+Line 829 ends with unclosed string (strChar='), line preview:     {
+Line 830 ends with unclosed string (strChar='), line preview:       id: 13,
+Line 831 ends with unclosed string (strChar='), line preview:       title: 'Allure装饰器误用与附件编码陷阱',
+Line 832 ends with unclosed string (strChar='), line preview:       chapter: '11.6',
+Line 833 ends with unclosed string (strChar='), line preview:       blocks: (byChapter['11.6'] || []).filter(b =>
+Line 834 ends with unclosed string (strChar='), line preview:         b.text.includes('step') || b.text.includes('feature') ||
+Line 835 ends with unclosed string (strChar='), line preview:         b.text.includes('story') || b.text.includes('attach') ||
+Line 836 ends with unclosed string (strChar='), line preview:         b.text.includes('title') || b.text.includes('environment') ||
+Line 837 ends with unclosed string (strChar='), line preview:         b.text.includes('import') || b.text.includes('base64') ||
+Line 838 ends with unclosed string (strChar='), line preview:         b.text.includes('Response') || b.text.includes('PNG') ||
+Line 839 ends with unclosed string (strChar='), line preview:         b.text.includes('装饰器')),
+Line 840 ends with unclosed string (strChar='), line preview:       error: '@allure.step 装饰器和 with allure.step() 上下文管理器混用导致步骤丢失；@allure.featur
+Line 841 ends with unclosed string (strChar='), line preview:       rootCause: `Allure 的装饰器设计存在一个隐蔽的陷阱：@allure.step("xxx") 作为装饰器只能标记"可调用的顶层函数或
+Line 842 ends with unclosed string (strChar='), line preview:       solution: `装饰器只用于顶层函数；上下文管理器用于测试函数内部；attachment_type 必须用 allure.attachment
+Line 843 ends with unclosed string (strChar='), line preview: 
+Line 844 ends with unclosed string (strChar='), line preview: // 正确：装饰器用于顶层函数
+Line 845 ends with unclosed string (strChar='), line preview: @allure.step("准备测试数据")
+Line 846 ends with unclosed string (strChar='), line preview: def prepare_data():
+Line 847 ends with unclosed string (strChar='), line preview:     ...
+Line 848 ends with unclosed string (strChar='), line preview: 
+Line 849 ends with unclosed string (strChar='), line preview: @allure.step("执行登录")
+Line 850 ends with unclosed string (strChar='), line preview: def do_login(username, password):
+Line 851 ends with unclosed string (strChar='), line preview:     ...
+Line 852 ends with unclosed string (strChar='), line preview: 
+Line 853 ends with unclosed string (strChar='), line preview: // 正确：上下文管理器用于测试函数内部
+Line 854 ends with unclosed string (strChar='), line preview: def test_login():
+Line 855 ends with unclosed string (strChar='), line preview:     with allure.step("准备测试数据"):
+Line 856 ends with unclosed string (strChar='), line preview:         credentials = {"username": "admin", "password": "wrong"}
+Line 857 ends with unclosed string (strChar='), line preview:     with allure.step("执行登录"):
+Line 858 ends with unclosed string (strChar='), line preview:         resp = api.login(**credentials)
+Line 859 ends with unclosed string (strChar='), line preview:     with allure.step("验证失败"):
+Line 860 ends with unclosed string (strChar='), line preview:         assert resp["code"] == 401
+Line 861 ends with unclosed string (strChar='), line preview: 
+Line 862 ends with unclosed string (strChar='), line preview: // 正确：attachment_type 必须用枚举
+Line 863 ends with unclosed string (strChar='), line preview: allure.attach(json.dumps(data), "响应详情", allure.attachment_type.JSON)
+Line 864 ends with unclosed string (strChar='), line preview: # 不是 allure.attachment_type("JSON")，更不是 "JSON"
+Line 865 ends with unclosed string (strChar='), line preview: 
+Line 866 ends with unclosed string (strChar='), line preview: // 正确：environment.properties 必须全小画
+Line 867 ends with unclosed string (strChar='), line preview: # 文件名：environment.properties（不是 Environment.properties 或 env.properties）
+Line 868 ends with unclosed string (strChar='), line preview: env_file = os.path.join(allure_results_dir, "environment.properties")
+Line 869 ends with unclosed string (strChar='), line preview: with open(env_file, "w") as f:
+Line 870 ends with unclosed string (strChar='), line preview:     f.write(f"ENV={Config.ENV}\\n")
+Line 871 ends with unclosed string (strChar='), line preview: 
+Line 872 ends with unclosed string (strChar='), line preview: // 正确：从 Response 对象提取字段后附加
+Line 873 ends with unclosed string (strChar='), line preview: def log_response(resp: requests.Response):
+Line 874 ends with unclosed string (strChar='), line preview:     allure.attach(
+Line 875 ends with unclosed string (strChar='), line preview:         json.dumps({
+Line 876 ends with unclosed string (strChar='), line preview:             "status_code": resp.status_code,
+Line 877 ends with unclosed string (strChar='), line preview:             "body": resp.json() if resp.headers.get("Content-Type", "").startswi
+Line 878 ends with unclosed string (strChar='), line preview:             "elapsed_ms": resp.elapsed.total_seconds() * 1000
+Line 879 ends with unclosed string (strChar='), line preview:         }, ensure_ascii=False),
+Line 880 ends with unclosed string (strChar='), line preview:         "API 响应",
+Line 881 ends with unclosed string (strChar='), line preview:         allure.attachment_type.JSON
+Line 882 ends with unclosed string (strChar='), line preview:     )
+Line 883 ends with unclosed string (strChar='), line preview: 
+Line 884 ends with unclosed string (strChar='), line preview: // 正确：补充缺失导入
+Line 885 ends with unclosed string (strChar='), line preview: import os
+Line 886 ends with unclosed string (strChar='), line preview: from datetime import datetime  # 不要只写 datetime.now()，而不在顶部导入`,
+Line 887 ends with unclosed string (strChar='), line preview:       verify: '报告打开后 Behavior 区域正确显示 feature→story 层级；environment.properties 文件生
+Line 888 ends with unclosed string (strChar='), line preview:     },
+Line 889 ends with unclosed string (strChar='), line preview: 
+Line 890 ends with unclosed string (strChar='), line preview:     // =====================
+Line 891 ends with unclosed string (strChar='), line preview:     // 坑点14：11.6 Allure安装与报告生成陷阱（9个相关块）
+Line 892 ends with unclosed string (strChar='), line preview:     // =====================
+Line 893 ends with unclosed string (strChar='), line preview:     {
+Line 894 ends with unclosed string (strChar='), line preview:       id: 14,
+Line 895 ends with unclosed string (strChar='), line preview:       title: 'Allure安装缺失与报告生成配置错误',
+Line 896 ends with unclosed string (strChar='), line preview:       chapter: '11.6',
+Line 897 ends with unclosed string (strChar='), line preview:       blocks: (byChapter['11.6'] || []).filter(b =>
+Line 898 ends with unclosed string (strChar='), line preview:         b.text.includes('allure') && (b.text.includes('CLI') ||
+Line 899 ends with unclosed string (strChar='), line preview:         b.text.includes('serve') || b.text.includes('generate') ||
+Line 900 ends with unclosed string (strChar='), line preview:         b.text.includes('alluredir') || b.text.includes('clean') ||
+Line 901 ends with unclosed string (strChar='), line preview:         b.text.includes('results_dir') || b.text.includes('report_dir') ||
+Line 902 ends with unclosed string (strChar='), line preview:         b.text.includes('时间戳') || b.text.includes('链接')),
+Line 903 ends with unclosed string (strChar='), line preview:       error: `只装 allure-pytest 而不装 Allure CLI，导致 allure serve 报 command not foun
+Line 904 ends with unclosed string (strChar='), line preview:       rootCause: `Allure 架构分为两层：allure-pytest（Python 插件）负责"收集测试结果并写入 JSON 文件"，Al
+Line 905 ends with unclosed string (strChar='), line preview:       solution: `同时安装 allure-pytest（pip）和 Allure CLI（scoop/brew/apt）；pytest.ini 
+Line 906 ends with unclosed string (strChar='), line preview: 
+Line 907 ends with unclosed string (strChar='), line preview: // 正确：同时安装两端
+Line 908 ends with unclosed string (strChar='), line preview: # Python 插件
+Line 909 ends with unclosed string (strChar='), line preview: pip install allure-pytest
+Line 910 ends with unclosed string (strChar='), line preview: 
+Line 911 ends with unclosed string (strChar='), line preview: # CLI（Windows）
+Line 912 ends with unclosed string (strChar='), line preview: scoop install allure
+Line 913 ends with unclosed string (strChar='), line preview: # Mac
+Line 914 ends with unclosed string (strChar='), line preview: brew install allure
+Line 915 ends with unclosed string (strChar='), line preview: # 验证
+Line 916 ends with unclosed string (strChar='), line preview: allure --version  # 必须输出版本号才算安装成功
+Line 917 ends with unclosed string (strChar='), line preview: 
+Line 918 ends with unclosed string (strChar='), line preview: // 正确：pytest.ini 配置
+Line 919 ends with unclosed string (strChar='), line preview: [pytest]
+Line 920 ends with unclosed string (strChar='), line preview: addopts =
+Line 921 ends with unclosed string (strChar='), line preview:     --alluredir=reports/allure/results
+Line 922 ends with unclosed string (strChar='), line preview:     --clean-alluredir  # 每次运行前清空旧结果
+Line 923 ends with unclosed string (strChar='), line preview: 
+Line 924 ends with unclosed string (strChar='), line preview: // 正确：CI 中用固定目录（不用时间戳）
+Line 925 ends with unclosed string (strChar='), line preview: results_dir = "reports/allure/results"  # 固定目录，--clean-alluredir 保证每次干净
+Line 926 ends with unclosed string (strChar='), line preview: report_dir = "reports/allure/html"
+Line 927 ends with unclosed string (strChar='), line preview: 
+Line 928 ends with unclosed string (strChar='), line preview: // 错误：时间戳目录（CI 链接每次变）
+Line 929 ends with unclosed string (strChar='), line preview: results_dir = f"reports/allure/results/{timestamp}"  # ❌ CI 链接不稳定
+Line 930 ends with unclosed string (strChar='), line preview: 
+Line 931 ends with unclosed string (strChar='), line preview: // 正确：run.py 完整流程
+Line 932 ends with unclosed string (strChar='), line preview: def run_tests_and_generate():
+Line 933 ends with unclosed string (strChar='), line preview:     results = "reports/allure/results"
+Line 934 ends with unclosed string (strChar='), line preview:     html = "reports/allure/html"
+Line 935 ends with unclosed string (strChar='), line preview:     os.makedirs(results, exist_ok=True)
+Line 936 ends with unclosed string (strChar='), line preview:     # 运行 pytest（--clean-alluredir 自动清空）
+Line 937 ends with unclosed string (strChar='), line preview:     subprocess.run(["pytest", "-v", f"--alluredir={results}"], check=True)
+Line 938 ends with unclosed string (strChar='), line preview:     # 生成 HTML
+Line 939 ends with unclosed string (strChar='), line preview:     subprocess.run(["allure", "generate", results, "-o", html, "--clean"], check
+Line 940 ends with unclosed string (strChar='), line preview:     print(f"报告: {html}/index.html")
+Line 941 ends with unclosed string (strChar='), line preview: 
+Line 942 ends with unclosed string (strChar='), line preview: // 使用顺序：先有 JSON 结果才能 serve/generate
+Line 943 ends with unclosed string (strChar='), line preview: # 正确：pytest → allure serve/generate
+Line 944 ends with unclosed string (strChar='), line preview: # 错误：直接 allure serve 空目录`,
+Line 945 ends with unclosed string (strChar='), line preview:       verify: 'allure --version 输出版本号；pytest 运行两次后 reports/allure/results/ 中只有最后
+Line 946 ends with unclosed string (strChar='), line preview:     },
+Line 947 ends with unclosed string (strChar='), line preview: 
+Line 948 ends with unclosed string (strChar='), line preview:     // =====================
+Line 949 ends with unclosed string (strChar='), line preview:     // 坑点15：11.7 完整项目实战（12个块）
+Line 950 ends with unclosed string (strChar='), line preview:     // =====================
+Line 951 ends with unclosed string (strChar='), line preview:     {
+Line 952 ends with unclosed string (strChar='), line preview:       id: 15,
+Line 953 ends with unclosed string (strChar='), line preview:       title: 'CI流水线中路径配置与依赖管理陷阱',
+Line 954 ends with unclosed string (strChar='), line preview:       chapter: '11.7',
+Line 955 ends with unclosed string (strChar='), line preview:       blocks: byChapter['11.7'] || [],
+Line 956 ends with unclosed string (strChar='), line preview:       error: 'run.py 放在子目录导致 sys.path 指向错误；TEST_ENV 环境变量值拼写错误导致进入错误分支；忽略 pytest.
+Line 957 ends with unclosed string (strChar='), line preview:       rootCause: `run.py 中 sys.path.insert(0, os.path.dirname(os.path.abspath(__
+Line 958 ends with unclosed string (strChar='), line preview:       solution: `run.py 放在项目根目录；环境变量加校验和日志；检查 pytest.main() 返回值并传递给 CI；使用 pipreq
+Line 959 ends with unclosed string (strChar='), line preview: 
+Line 960 ends with unclosed string (strChar='), line preview: // 正确：run.py 在项目根目录
+Line 961 ends with unclosed string (strChar='), line preview: # run.py 始终放在项目根目录
+Line 962 ends with unclosed string (strChar='), line preview: project_root = os.path.dirname(os.path.abspath(__file__))
+Line 963 ends with unclosed string (strChar='), line preview: sys.path.insert(0, project_root)  # 将项目根目录加入搜索路径
+Line 964 ends with unclosed string (strChar='), line preview: 
+Line 965 ends with unclosed string (strChar='), line preview: // 正确：环境变量值校验
+Line 966 ends with unclosed string (strChar='), line preview: env = os.getenv("TEST_ENV", "dev")
+Line 967 ends with unclosed string (strChar='), line preview: VALID_ENVS = {"dev", "test", "smoke", "staging"}
+Line 968 ends with unclosed string (strChar='), line preview: if env not in VALID_ENVS:
+Line 969 ends with unclosed string (strChar='), line preview:     logger.warning(f"未知 TEST_ENV={env}，使用 dev。有效值: {VALID_ENVS}")
+Line 970 ends with unclosed string (strChar='), line preview:     env = "dev"
+Line 971 ends with unclosed string (strChar='), line preview: assert env in VALID_ENVS, f"TEST_ENV 必须为 {VALID_ENVS} 之一"
+Line 972 ends with unclosed string (strChar='), line preview: 
+Line 973 ends with unclosed string (strChar='), line preview: // 正确：检查退出码并传递给 CI
+Line 974 ends with unclosed string (strChar='), line preview: def main():
+Line 975 ends with unclosed string (strChar='), line preview:     exit_code = pytest.main(args)
+Line 976 ends with unclosed string (strChar='), line preview:     if exit_code != 0:
+Line 977 ends with unclosed string (strChar='), line preview:         logger.error(f"测试失败，退出码: {exit_code}")
+Line 978 ends with unclosed string (strChar='), line preview:     return exit_code
+Line 979 ends with unclosed string (strChar='), line preview: 
+Line 980 ends with unclosed string (strChar='), line preview: if __name__ == "__main__":
+Line 981 ends with unclosed string (strChar='), line preview:     exit(main())  # 将退出码传递给操作系统，CI 据此判断构建结果
+Line 982 ends with unclosed string (strChar='), line preview: 
+Line 983 ends with unclosed string (strChar='), line preview: // 正确：手动维护直接依赖（而非 pip freeze 全量）
+Line 984 ends with unclosed string (strChar='), line preview: # requirements.txt（只写直接依赖）
+Line 985 ends with unclosed string (strChar='), line preview: pytest==7.4.3
+Line 986 ends with unclosed string (strChar='), line preview: requests==2.31.0
+Line 987 ends with unclosed string (strChar='), line preview: pymysql==1.1.0
+Line 988 ends with unclosed string (strChar='), line preview: allure-pytest==2.13.2
+Line 989 ends with unclosed string (strChar='), line preview: pyyaml==6.0.1
+Line 990 ends with unclosed string (strChar='), line preview: loguru==0.7.2
+Line 991 ends with unclosed string (strChar='), line preview: 
+Line 992 ends with unclosed string (strChar='), line preview: # 生成方式：使用 pipreqs 从源码分析直接依赖
+Line 993 ends with unclosed string (strChar='), line preview: pip install pipreqs
+Line 994 ends with unclosed string (strChar='), line preview: pipreqs ./ --force  # 分析 import 语句，推断直接依赖
+Line 995 ends with unclosed string (strChar='), line preview: 
+Line 996 ends with unclosed string (strChar='), line preview: // 正确：pytest.ini glob 模式
+Line 997 ends with unclosed string (strChar='), line preview: [pytest]
+Line 998 ends with unclosed string (strChar='), line preview: python_files = test_*.py *_test.py  # glob，不是正则
+Line 999 ends with unclosed string (strChar='), line preview: markers =
+Line 1000 ends with unclosed string (strChar='), line preview:     smoke: 冒烟测试
+Line 1001 ends with unclosed string (strChar='), line preview:     regression: 回归测试
+Line 1002 ends with unclosed string (strChar='), line preview: addopts = -v --tb=short --strict-markers  # 启用严格模式
+Line 1003 ends with unclosed string (strChar='), line preview: 
+Line 1004 ends with unclosed string (strChar='), line preview: // 正确：addopts 理解其可覆盖性
+Line 1005 ends with unclosed string (strChar='), line preview: # pytest.ini
+Line 1006 ends with unclosed string (strChar='), line preview: addopts = -v --tb=short
+Line 1007 ends with unclosed string (strChar='), line preview: # 命令行 pytest -v --tb=long 会覆盖 --tb=short
+Line 1008 ends with unclosed string (strChar='), line preview: # 这是预期行为，要认识到配置是"默认值"而非"固定值"`,
+Line 1009 ends with unclosed string (strChar='), line preview:       verify: '从任意目录运行 python run.py（通过符号链接或直接调用）都能正确执行测试；TEST_ENV=staging 时使用 s
+Line 1010 ends with unclosed string (strChar='), line preview:     }
+Line 1011 ends with unclosed string (strChar='), line preview:   ];
+Line 1012 ends with unclosed string (strChar='), line preview:   return pitfallPoints;
+Line 1013 ends with unclosed string (strChar='), line preview: }
+Line 1014 ends with unclosed string (strChar='), line preview: 
+Line 1015 ends with unclosed string (strChar='), line preview: // Now build the final output
+Line 1016 ends with unclosed string (strChar='), line preview: const outputLines = [];
+Line 1017 ends with unclosed string (strChar='), line preview: outputLines.push('# Ch11 踩坑点重组结果');
+Line 1018 ends with unclosed string (strChar='), line preview: outputLines.push(`共提取${blocks.length}个[!warning]块，归为15个正式踩坑点\n`);
+Line 1019 ends with unclosed string (strChar='), line preview: 
+Line 1020 ends with unclosed string (strChar='), line preview: pitfallPoints.forEach((pp, idx) => {
+Line 1021 ends with unclosed string (strChar='), line preview:   const blockCount = pp.blocks.length;
+Line 1022 ends with unclosed string (strChar='), line preview:   const chapterInfo = pp.chapter ? `（${pp.chapter}）` : '';
+Line 1023 ends with unclosed string (strChar='), line preview:   outputLines.push(`---\n`);
+Line 1024 ends with unclosed string (strChar='), line preview:   outputLines.push(`### 坑点${pp.id}：${pp.title}${chapterInfo}`);
+Line 1025 ends with unclosed string (strChar='), line preview:   outputLines.push(`\n**涉及块数量**：${blockCount}个\n`);
+Line 1026 ends with unclosed string (strChar='), line preview:   outputLines.push(`**错误表现**：\n${pp.error}\n`);
+Line 1027 ends with unclosed string (strChar='), line preview:   outputLines.push(`**根因**：\n${pp.rootCause}\n`);
+Line 1028 ends with unclosed string (strChar='), line preview:   outputLines.push(`**正确做法**：\n${pp.solution}\n`);
+Line 1029 ends with unclosed string (strChar='), line preview:   outputLines.push(`**验证方法**：\n${pp.verify}\n`);
+Line 1030 ends with unclosed string (strChar='), line preview: });
+Line 1031 ends with unclosed string (strChar='), line preview: 
+Line 1032 ends with unclosed string (strChar='), line preview: const output = outputLines.join('\n');
+Line 1033 ends with unclosed string (strChar='), line preview: fs.writeFileSync(OUTPUT_FILE, output, 'utf8');
+Line 1034 ends with unclosed string (strChar='), line preview: console.log(`\nOutput written to: ${OUTPUT_FILE}`);
+Line 1035 ends with unclosed string (strChar='), line preview: console.log(`Total lines: ${outputLines.length}`);
+Line 1036 ends with unclosed string (strChar='), line preview: console.log(`Total pitfall points: ${pitfallPoints.length}`);
+Line 1037 ends with unclosed string (strChar='), line preview: 

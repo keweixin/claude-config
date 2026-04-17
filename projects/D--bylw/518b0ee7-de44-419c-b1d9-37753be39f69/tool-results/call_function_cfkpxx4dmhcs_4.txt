@@ -1,0 +1,937 @@
+     1→import React, { useState, useEffect, useCallback, createContext, useContext } from 'react';
+     2→import {
+     3→  BarChart3, Database, LayoutDashboard, PlayCircle, Settings, Bell, User, LogOut,
+     4→  ChevronRight, Plus, Search, CheckCircle2, Clock, AlertCircle, FileText, Users,
+     5→  Shield, Activity, Cpu, Server, Trash2, Edit3, Filter, Download, RefreshCw, Moon,
+     6→  Sun, MessageSquare, Layers, Zap, Eye, ArrowRight, MoreVertical, X, Menu, Play,
+     7→  MoreHorizontal, Calendar, Sparkles, Terminal, XCircle, ShieldCheck, ShieldOff
+     8→} from 'lucide-react';
+     9→import { motion, AnimatePresence } from 'motion/react';
+    10→import ReactECharts from 'echarts-for-react';
+    11→import * as echarts from 'echarts';
+    12→import { AuthAPI, AdminAPI, AdminExtraAPI, setAuthToken, clearSessionStorage } from '../api';
+    13→import '../index.css';
+    14→
+    15→// Types
+    16→type ToastType = 'success' | 'error' | 'info' | 'warning';
+    17→interface Toast { id: string; type: ToastType; message: string; }
+    18→interface ModalConfig { isOpen: boolean; title: string; content: string; onConfirm: () => void; }
+    19→
+    20→// Theme
+    21→const ThemeContext = createContext({ isDark: false, toggleTheme: () => {} });
+    22→const useTheme = () => useContext(ThemeContext);
+    23→
+    24→// Toast store
+    25→const _toastStore: { setToasts: React.Dispatch<React.SetStateAction<Toast[]>> | null; _ids: string[] } = { setToasts: null, _ids: [] };
+    26→function showToast(message: string, type: ToastType = 'success') {
+    27→  const id = Math.random().toString(36).substring(2, 9);
+    28→  _toastStore.setToasts?.((prev) => [...prev, { id, message, type }]);
+    29→  _toastStore._ids.push(id);
+    30→  setTimeout(() => {
+    31→    _toastStore.setToasts?.((prev) => prev.filter((t) => t.id !== id));
+    32→    _toastStore._ids = _toastStore._ids.filter((i) => i !== id);
+    33→  }, 5000);
+    34→}
+    35→function removeToast(id: string) {
+    36→  _toastStore.setToasts?.((prev) => prev.filter((t) => t.id !== id));
+    37→}
+    38→
+    39→// Modal store
+    40→const _modalStore: { setModalConfig: React.Dispatch<React.SetStateAction<ModalConfig>> | null } = { setModalConfig: null };
+    41→function confirmAction(title: string, content: string, onConfirm: () => void) {
+    42→  _modalStore.setModalConfig?.({ isOpen: true, title, content, onConfirm });
+    43→}
+    44→
+    45→// Toast Container
+    46→const ToastContainer = ({ toasts, removeToast }: { toasts: Toast[], removeToast: (id: string) => void }) => (
+    47→  <div className="fixed bottom-8 right-8 z-[100] flex flex-col gap-3">
+    48→    <AnimatePresence>
+    49→      {toasts.map((toast) => (
+    50→        <motion.div
+    51→          key={toast.id}
+    52→          initial={{ opacity: 0, x: 50, scale: 0.9 }}
+    53→          animate={{ opacity: 1, x: 0, scale: 1 }}
+    54→          exit={{ opacity: 0, scale: 0.9, transition: { duration: 0.2 } }}
+    55→          className={`px-6 py-4 rounded-2xl shadow-2xl flex items-center gap-4 min-w-[300px] border backdrop-blur-md ${
+    56→            toast.type === 'success' ? 'bg-emerald-500/90 border-emerald-400 text-white' :
+    57→            toast.type === 'error' ? 'bg-rose-500/90 border-rose-400 text-white' :
+    58→            toast.type === 'warning' ? 'bg-amber-500/90 border-amber-400 text-white' :
+    59→            'bg-blue-500/90 border-blue-400 text-white'
+    60→          }`}
+    61→        >
+    62→          <div className="flex-1 font-medium">{toast.message}</div>
+    63→          <button onClick={() => removeToast(toast.id)} className="hover:opacity-70 transition-opacity"><X size={18} /></button>
+    64→        </motion.div>
+    65→      ))}
+    66→    </AnimatePresence>
+    67→  </div>
+    68→);
+    69→
+    70→// Modal
+    71→const Modal = ({ config, onClose }: { config: ModalConfig; onClose: () => void }) => {
+    72→  if (!config.isOpen) return null;
+    73→  return (
+    74→    <div className="fixed inset-0 bg-black/40 flex items-center justify-center z-50" onClick={onClose}>
+    75→      <div className="glass-card p-8 w-full max-w-sm space-y-6" onClick={e => e.stopPropagation()}>
+    76→        <h3 className="text-lg font-black">{config.title}</h3>
+    77→        <p className="text-slate-500">{config.content}</p>
+    78→        <div className="flex gap-3">
+    79→          <button onClick={onClose} className="flex-1 py-3 rounded-xl border border-slate-200 font-bold text-slate-600">取消</button>
+    80→          <button onClick={() => { config.onConfirm(); onClose(); }} className="flex-1 py-3 rounded-xl bg-primary text-white font-bold">确认</button>
+    81→        </div>
+    82→      </div>
+    83→    </div>
+    84→  );
+    85→};
+    86→
+    87→// Admin Sidebar
+    88→const Sidebar = ({ currentPage, setPage, isOpen, onClose }: { currentPage: string; setPage: (p: string) => void; isOpen: boolean; onClose: () => void }) => {
+    89→  const { isDark } = useTheme();
+    90→  const adminNav = [
+    91→    { id: 'admin-dashboard', icon: BarChart3, label: '管理概览' },
+    92→    { id: 'user-management', icon: Users, label: '用户管理' },
+    93→    { id: 'global-tasks', icon: Activity, label: '全局任务' },
+    94→    { id: 'system-logs', icon: Terminal, label: '系统日志' },
+    95→    { id: 'model-management', icon: Cpu, label: '模型管理' },
+    96→    { id: 'system-settings', icon: Settings, label: '系统设置' },
+    97→  ];
+    98→  return (
+    99→    <div className={`fixed top-0 left-0 h-full w-64 ${isDark ? 'bg-slate-900' : 'bg-white'} shadow-xl z-40 transition-transform ${isOpen ? 'translate-x-0' : '-translate-x-full'} lg:translate-x-0`}>
+   100→      <div className="p-6 border-b border-slate-100">
+   101→        <div className="flex items-center gap-3">
+   102→          <div className="w-10 h-10 rounded-xl bg-primary flex items-center justify-center">
+   103→            <Shield className="text-white" size={20} />
+   104→          </div>
+   105→          <div>
+   106→            <div className="font-black text-sm">管理后台</div>
+   107→            <div className="text-[10px] text-slate-400">Administration Panel</div>
+   108→          </div>
+   109→        </div>
+   110→      </div>
+   111→      <nav className="p-4 space-y-1">
+   112→        {adminNav.map(item => {
+   113→          const Icon = item.icon;
+   114→          const active = currentPage === item.id;
+   115→          return (
+   116→            <button key={item.id} onClick={() => { setPage(item.id); onClose(); }}
+   117→              className={`w-full flex items-center gap-3 px-4 py-3 rounded-xl text-sm font-bold transition-all ${active ? 'bg-primary/10 text-primary' : (isDark ? 'text-slate-400 hover:bg-slate-800' : 'text-slate-600 hover:bg-slate-50')}`}>
+   118→              <Icon size={18} />
+   119→              {item.label}
+   120→            </button>
+   121→          );
+   122→        })}
+   123→      </nav>
+   124→    </div>
+   125→  );
+   126→};
+   127→
+   128→// Admin Header
+   129→const Header = ({ onOpenSidebar, onLogout }: { onOpenSidebar: () => void; onLogout: () => void }) => {
+   130→  const { isDark, toggleTheme } = useTheme();
+   131→  return (
+   132→    <header className={`fixed top-0 left-0 right-0 h-16 z-30 flex items-center justify-between px-4 lg:px-8 ${isDark ? 'bg-slate-900/80 border-slate-800' : 'bg-white/80 border-slate-100'} backdrop-blur-xl border-b`}>
+   133→      <div className="flex items-center gap-4">
+   134→        <button onClick={onOpenSidebar} className="lg:hidden p-2 hover:bg-slate-100 rounded-lg"><Menu size={20} /></button>
+   135→        <span className="font-black text-sm hidden lg:block">智能数据分析平台 · 管理后台</span>
+   136→      </div>
+   137→      <div className="flex items-center gap-2">
+   138→        <button onClick={toggleTheme} className="p-2 hover:bg-slate-100 rounded-lg"><Moon size={18} /></button>
+   139→        <button onClick={onLogout} className="p-2 hover:bg-rose-50 text-rose-500 rounded-lg" title="退出登录"><LogOut size={18} /></button>
+   140→      </div>
+   141→    </header>
+   142→  );
+   143→};
+   144→
+   145→// Admin Login Page
+   146→const AdminLoginPage = ({ onLogin }: { onLogin: () => void }) => {
+   147→  const { isDark } = useTheme();
+   148→  const [username, setUsername] = useState('');
+   149→  const [password, setPassword] = useState('');
+   150→  const [loading, setLoading] = useState(false);
+   151→  const [error, setError] = useState('');
+   152→
+   153→  const handleLogin = async (e: React.FormEvent) => {
+   154→    e.preventDefault();
+   155→    if (!username || !password) return;
+   156→    setLoading(true);
+   157→    setError('');
+   158→    try {
+   159→      const res: any = await AuthAPI.adminLogin({ username, password });
+   160→      const data = (res as any)?.data || res || {};
+   161→      setAuthToken(data.access_token);
+   162→      localStorage.setItem('user', JSON.stringify(data.user));
+   163→      showToast('管理员登录成功');
+   164→      onLogin();
+   165→    } catch (err: any) {
+   166→      setError(err.message || '登录失败，请检查账号密码');
+   167→    } finally {
+   168→      setLoading(false);
+   169→    }
+   170→  };
+   171→
+   172→  return (
+   173→    <div className={`min-h-screen flex items-center justify-center ${isDark ? 'bg-slate-950' : 'bg-gradient-to-br from-slate-50 to-blue-50'}`}>
+   174→      <div className="glass-card p-10 w-full max-w-md space-y-8">
+   175→        <div className="text-center space-y-2">
+   176→          <div className="w-16 h-16 rounded-2xl bg-primary flex items-center justify-center mx-auto mb-4">
+   177→            <Shield className="text-white" size={32} />
+   178→          </div>
+   179→          <h1 className="text-2xl font-black">管理后台</h1>
+   180→          <p className="text-slate-500 text-sm">请使用管理员账号登录</p>
+   181→        </div>
+   182→        {error && <div className="bg-rose-50 border border-rose-200 text-rose-600 rounded-xl px-4 py-3 text-sm font-bold">{error}</div>}
+   183→        <form onSubmit={handleLogin} className="space-y-4">
+   184→          <div>
+   185→            <label className="text-[10px] font-black text-slate-400 uppercase tracking-widest block mb-1">管理员账号</label>
+   186→            <input value={username} onChange={e => setUsername(e.target.value)} required
+   187→              placeholder="请输入管理员用户名"
+   188→              className="w-full px-4 py-3 rounded-xl border border-slate-200 bg-slate-50 outline-none focus:ring-2 focus:ring-primary font-medium" />
+   189→          </div>
+   190→          <div>
+   191→            <label className="text-[10px] font-black text-slate-400 uppercase tracking-widest block mb-1">登录密码</label>
+   192→            <input type="password" value={password} onChange={e => setPassword(e.target.value)} required
+   193→              placeholder="请输入密码"
+   194→              className="w-full px-4 py-3 rounded-xl border border-slate-200 bg-slate-50 outline-none focus:ring-2 focus:ring-primary font-medium" />
+   195→          </div>
+   196→          <button type="submit" disabled={loading}
+   197→            className="w-full py-3 bg-primary text-white rounded-xl font-bold text-sm hover:bg-blue-900 shadow-lg shadow-blue-900/20 transition-all disabled:opacity-60">
+   198→            {loading ? '登录中...' : '登录管理后台'}
+   199→          </button>
+   200→        </form>
+   201→        <p className="text-center text-xs text-slate-400">账号: admin / 密码: 123456</p>
+   202→      </div>
+   203→    </div>
+   204→  );
+   205→};
+   206→
+   207→// Admin Dashboard
+   208→const AdminDashboardPage = () => {
+   209→  const [stats, setStats] = useState<any>(null);
+   210→  const [systemStatus, setSystemStatus] = useState<any>(null);
+   211→  const [loading, setLoading] = useState(true);
+   212→  const [lastCheck, setLastCheck] = useState('从未');
+   213→  const { isDark } = useTheme();
+   214→
+   215→  useEffect(() => { loadData(); }, []);
+   216→  const loadData = async () => {
+   217→    setLoading(true);
+   218→    try {
+   219→      const [statsRes, statusRes] = await Promise.all([
+   220→        AdminAPI.getStats().catch(() => null),
+   221→        AdminExtraAPI.getSystemStatus().catch(() => null),
+   222→      ]);
+   223→      const statsData = (statsRes as any)?.data || statsRes || {};
+   224→      const statusData = (statusRes as any)?.data || statusRes || {};
+   225→      setStats(statsData);
+   226→      setSystemStatus(statusData);
+   227→      setLastCheck(new Date().toLocaleTimeString());
+   228→    } catch (e) { console.error(e); }
+   229→    finally { setLoading(false); }
+   230→  };
+   231→
+   232→  const statsDisplay = [
+   233→    { label: '累计注册用户', value: stats?.users?.total || 0, sub: `+${stats?.users?.new_7d || 0} 本周新增`, icon: Users, color: 'blue' },
+   234→    { label: '活跃用户', value: stats?.users?.active || 0, sub: `管理员 ${stats?.users?.admins || 0}人`, icon: Activity, color: 'emerald' },
+   235→    { label: '总任务数', value: stats?.tasks?.total || 0, sub: `+${stats?.tasks?.new_7d || 0} 本周新增`, icon: Zap, color: 'amber' },
+   236→    { label: '并发任务', value: systemStatus?.tasks?.running || 0, sub: `CPU ${systemStatus?.cpu?.percent || 0}%`, icon: Cpu, color: 'indigo' },
+   237→  ];
+   238→
+   239→  const systemLoadOption = {
+   240→    tooltip: { trigger: 'axis' },
+   241→    grid: { top: 40, bottom: 40, left: 40, right: 20 },
+   242→    xAxis: { type: 'category', data: ['00:00', '04:00', '08:00', '12:00', '16:00', '20:00'], axisLine: { lineStyle: { color: '#e2e8f0' } } },
+   243→    yAxis: { type: 'value', name: 'CPU %', splitLine: { lineStyle: { type: 'dashed', color: '#f1f5f9' } } },
+   244→    series: [{
+   245→      data: systemStatus?.cpu?.percent ? [systemStatus.cpu.percent] : [15, 12, 45, 85, 65, 30],
+   246→      type: 'line', smooth: true, symbol: 'none',
+   247→      lineStyle: { color: '#1e3a8a', width: 4 },
+   248→      areaStyle: { color: new echarts.graphic.LinearGradient(0, 0, 0, 1, [{ offset: 0, color: 'rgba(30, 58, 138, 0.2)' }, { offset: 1, color: 'rgba(30, 58, 138, 0)' }]) }
+   249→    }]
+   250→  };
+   251→
+   252→  return (
+   253→    <div className="space-y-8 pb-20">
+   254→      <div className="flex justify-between items-end">
+   255→        <div>
+   256→          <h1 className="text-3xl font-black tracking-tight">系统管理概览</h1>
+   257→          <p className="text-slate-500 text-sm">实时监控系统运行状态与核心业务指标</p>
+   258→        </div>
+   259→        <div className="flex items-center gap-4 bg-white p-2 rounded-2xl shadow-sm border border-slate-100">
+   260→          <div className="px-4 py-2">
+   261→            <div className="text-[10px] font-bold text-slate-400 uppercase tracking-widest">Last Check</div>
+   262→            <div className="text-sm font-black text-slate-600">{lastCheck}</div>
+   263→          </div>
+   264→          <button onClick={loadData}
+   265→            className="px-6 py-3 rounded-xl bg-primary text-white font-bold text-sm flex items-center gap-2 hover:bg-blue-900 shadow-lg shadow-blue-900/20 transition-all active:scale-95">
+   266→            <RefreshCw size={18} /> 立即自检
+   267→          </button>
+   268→        </div>
+   269→      </div>
+   270→
+   271→      {loading ? <div className="flex justify-center py-32"><RefreshCw size={32} className="animate-spin text-slate-300" /></div> : (
+   272→        <>
+   273→          <div className="grid grid-cols-1 md:grid-cols-4 gap-6">
+   274→            {statsDisplay.map((stat, i) => {
+   275→              const Icon = stat.icon;
+   276→              return (
+   277→                <div key={i} className="glass-card p-6 flex items-center gap-5 group hover:-translate-y-1 transition-all">
+   278→                  <div className={`w-14 h-14 rounded-2xl bg-${stat.color}-50 text-${stat.color}-600 flex items-center justify-center transition-transform group-hover:scale-110`}>
+   279→                    <Icon size={28} />
+   280→                  </div>
+   281→                  <div>
+   282→                    <div className="text-[10px] font-bold text-slate-400 uppercase tracking-widest mb-1">{stat.label}</div>
+   283→                    <div className="text-3xl font-black text-slate-900 tracking-tight">{stat.value}</div>
+   284→                    <div className="text-[10px] font-bold text-slate-400 mt-1">{stat.sub}</div>
+   285→                  </div>
+   286→                </div>
+   287→              );
+   288→            })}
+   289→          </div>
+   290→          <div className="grid grid-cols-1 lg:grid-cols-3 gap-8">
+   291→            <div className="lg:col-span-2 glass-card p-8">
+   292→              <div className="flex justify-between items-center mb-8">
+   293→                <h3 className="text-lg font-black flex items-center gap-2"><span className="w-1 h-5 bg-primary rounded"></span> 系统负载趋势</h3>
+   294→              </div>
+   295→              <ReactECharts option={systemLoadOption} style={{ height: '320px' }} />
+   296→            </div>
+   297→            <div className="glass-card p-8">
+   298→              <h3 className="text-lg font-black flex items-center gap-2 mb-8"><span className="w-1 h-5 bg-amber-500 rounded"></span> 系统健康状态</h3>
+   299→              <div className="space-y-4">
+   300→                {[
+   301→                  { name: 'CPU', status: (systemStatus?.cpu?.percent || 0) < 80 ? 'Healthy' : 'Warning', latency: `${systemStatus?.cpu?.percent || 0}%` },
+   302→                  { name: 'Memory', status: (systemStatus?.memory?.percent || 0) < 80 ? 'Healthy' : 'Warning', latency: `${systemStatus?.memory?.percent || 0}%` },
+   303→                  { name: 'Disk', status: (systemStatus?.disk?.percent || 0) < 90 ? 'Healthy' : 'Warning', latency: `${systemStatus?.disk?.percent || 0}%` },
+   304→                  { name: 'Running Tasks', status: 'Healthy', latency: `${systemStatus?.tasks?.running || 0}` },
+   305→                ].map((node, i) => (
+   306→                  <div key={i} className="flex items-center justify-between p-4 bg-slate-50/50 rounded-2xl border border-slate-100/50 hover:bg-white hover:shadow-sm transition-all">
+   307→                    <div className="flex items-center gap-4">
+   308→                      <div className={`w-3 h-3 rounded-full ${node.status === 'Healthy' ? 'bg-emerald-500' : 'bg-amber-500'}`}></div>
+   309→                      <div>
+   310→                        <div className="text-sm font-black text-slate-700">{node.name}</div>
+   311→                        <div className="text-[10px] font-bold text-slate-400 uppercase tracking-widest">{node.status}</div>
+   312→                      </div>
+   313→                    </div>
+   314→                    <div className="text-right">
+   315→                      <div className="text-sm font-mono font-bold text-slate-600">{node.latency}</div>
+   316→                    </div>
+   317→                  </div>
+   318→                ))}
+   319→              </div>
+   320→            </div>
+   321→          </div>
+   322→        </>
+   323→      )}
+   324→    </div>
+   325→  );
+   326→};
+   327→
+   328→// User Management
+   329→const UserManagementPage = () => {
+   330→  const [search, setSearch] = useState('');
+   331→  const [users, setUsers] = useState<any[]>([]);
+   332→  const [loading, setLoading] = useState(true);
+   333→  const [page, setPageState] = useState(1);
+   334→  const [total, setTotal] = useState(0);
+   335→  const [roleFilter, setRoleFilter] = useState('');
+   336→  const [statusFilter, setStatusFilter] = useState('');
+   337→  const [editingUser, setEditingUser] = useState<any>(null);
+   338→  const [editRole, setEditRole] = useState('');
+   339→  const [saving, setSaving] = useState(false);
+   340→  const [showCreateModal, setShowCreateModal] = useState(false);
+   341→  const [createForm, setCreateForm] = useState({ username: '', email: '', password: '', role: 'user' });
+   342→  const [createSaving, setCreateSaving] = useState(false);
+   343→  const [searchDebounce, setSearchDebounce] = useState('');
+   344→
+   345→  useEffect(() => {
+   346→    const timer = setTimeout(() => setSearchDebounce(search), 400);
+   347→    return () => clearTimeout(timer);
+   348→  }, [search]);
+   349→
+   350→  const fetchUsers = useCallback(async () => {
+   351→    setLoading(true);
+   352→    try {
+   353→      const res: any = await AdminAPI.getUsers({ page, per_page: 20, role: roleFilter || undefined, status: statusFilter || undefined, search: searchDebounce || undefined });
+   354→      const data = (res as any)?.data || res || {};
+   355→      const list = Array.isArray(data.users) ? data.users : Array.isArray(data.items) ? data.items : Array.isArray(data) ? data : [];
+   356→      setUsers(list);
+   357→      setTotal(data.total || list.length);
+   358→    } catch (e) { console.error(e); }
+   359→    finally { setLoading(false); }
+   360→  }, [page, roleFilter, statusFilter, searchDebounce]);
+   361→
+   362→  useEffect(() => { fetchUsers(); }, [fetchUsers]);
+   363→
+   364→  const handleEdit = (user: any) => { setEditingUser(user); setEditRole(user.role || 'user'); };
+   365→  const handleSaveEdit = async () => {
+   366→    if (!editingUser) return;
+   367→    setSaving(true);
+   368→    try { await AdminAPI.updateUser(editingUser.id, { role: editRole }); setEditingUser(null); showToast('用户角色已更新'); fetchUsers(); }
+   369→    catch (e: any) { showToast(e.message || '更新失败', 'error'); }
+   370→    finally { setSaving(false); }
+   371→  };
+   372→  const handleBan = async (userId: number) => {
+   373→    confirmAction('封禁用户', '确定要封禁该用户吗？', async () => {
+   374→      try { await AdminExtraAPI.banUser(userId, '违反平台规范'); showToast('用户已被封禁'); fetchUsers(); }
+   375→      catch (e: any) { showToast(e.message || '封禁失败', 'error'); }
+   376→    });
+   377→  };
+   378→  const handleUnban = async (userId: number) => {
+   379→    try { await AdminExtraAPI.unbanUser(userId); showToast('用户已解除封禁'); fetchUsers(); }
+   380→    catch (e: any) { showToast(e.message || '解封失败', 'error'); }
+   381→  };
+   382→  const handleDelete = (user: any) => {
+   383→    confirmAction('确认删除用户', `确定要永久删除用户"${user.username}"吗？此操作不可撤销。`, async () => {
+   384→      try { await AdminAPI.deleteUser(user.id); showToast('用户已删除'); fetchUsers(); }
+   385→      catch (e: any) { showToast(e.message || '删除失败', 'error'); }
+   386→    });
+   387→  };
+   388→  const handleCreateUser = async () => {
+   389→    if (!createForm.username.trim()) { showToast('请输入用户名', 'error'); return; }
+   390→    if (!createForm.email.trim()) { showToast('请输入邮箱', 'error'); return; }
+   391→    if (!createForm.password || createForm.password.length < 8) { showToast('密码至少8位', 'error'); return; }
+   392→    setCreateSaving(true);
+   393→    try { await AdminAPI.createUser(createForm); showToast('用户创建成功'); setShowCreateModal(false); setCreateForm({ username: '', email: '', password: '', role: 'user' }); fetchUsers(); }
+   394→    catch (e: any) { showToast(e.message || '创建失败', 'error'); }
+   395→    finally { setCreateSaving(false); }
+   396→  };
+   397→
+   398→  return (
+   399→    <div className="space-y-8 pb-20">
+   400→      <div className="flex justify-between items-end">
+   401→        <div><h1 className="text-3xl font-black tracking-tight">用户权限管理</h1><p className="text-slate-500 text-sm">管理系统访问权限、角色分配与账号状态</p></div>
+   402→        <button onClick={() => setShowCreateModal(true)} className="px-6 py-3 bg-primary text-white rounded-xl font-bold text-sm flex items-center gap-2 hover:bg-blue-900 shadow-lg shadow-blue-900/20 transition-all active:scale-95"><Plus size={20} /> 新增系统用户</button>
+   403→      </div>
+   404→      <div className="glass-card p-4 flex gap-4 items-center flex-wrap">
+   405→        <div className="flex-1 min-w-[200px] relative group">
+   406→          <Search className="absolute left-4 top-1/2 -translate-y-1/2 text-slate-400 group-focus-within:text-primary transition-colors" size={20} />
+   407→          <input type="text" placeholder="搜索用户名、邮箱..." value={search} onChange={(e) => setSearch(e.target.value)}
+   408→            className="w-full pl-12 pr-4 py-3 rounded-xl border border-slate-100 bg-slate-50/50 outline-none focus:ring-2 focus:ring-primary focus:bg-white transition-all font-medium" />
+   409→        </div>
+   410→        <select value={roleFilter} onChange={(e) => { setRoleFilter(e.target.value); setPageState(1); }} className="px-4 py-3 rounded-xl border border-slate-100 text-xs font-bold outline-none focus:ring-2 focus:ring-primary bg-white">
+   411→          <option value="">全部角色</option><option value="admin">Admin</option><option value="user">User</option>
+   412→        </select>
+   413→        <select value={statusFilter} onChange={(e) => { setStatusFilter(e.target.value); setPageState(1); }} className="px-4 py-3 rounded-xl border border-slate-100 text-xs font-bold outline-none focus:ring-2 focus:ring-primary bg-white">
+   414→          <option value="">全部状态</option><option value="active">Active</option><option value="inactive">Inactive</option>
+   415→        </select>
+   416→        <button onClick={fetchUsers} className="p-3 border border-slate-100 rounded-xl hover:bg-slate-50 transition-all"><RefreshCw size={18} /></button>
+   417→      </div>
+   418→      {loading ? <div className="glass-card p-20 flex justify-center"><RefreshCw size={32} className="animate-spin text-slate-400" /></div>
+   419→       : users.length > 0 ? (
+   420→        <div className="glass-card overflow-hidden">
+   421→          <table className="w-full text-left">
+   422→            <thead><tr className="bg-slate-50/50 text-slate-400 text-[10px] font-black uppercase tracking-widest border-b border-slate-100">
+   423→              <th className="px-8 py-5">用户信息</th><th className="px-8 py-5">角色权限</th><th className="px-8 py-5">账号状态</th><th className="px-8 py-5">注册时间</th><th className="px-8 py-5 text-right">操作</th>
+   424→            </tr></thead>
+   425→            <tbody className="divide-y divide-slate-100">
+   426→              {users.map((user) => {
+   427→                const isBanned = user.is_active === false || user.is_active === 0;
+   428→                return (
+   429→                  <tr key={user.id} className="hover:bg-slate-50/50 transition-colors group">
+   430→                    <td className="px-8 py-5"><div className="flex items-center gap-4">
+   431→                      <div className="w-10 h-10 rounded-full bg-gradient-to-br from-blue-500 to-cyan-500 flex items-center justify-center text-white font-black text-sm">{(user.username || 'U')[0].toUpperCase()}</div>
+   432→                      <div><div className="font-black text-slate-900">{user.username}</div><div className="text-xs text-slate-400 font-medium">{user.email}</div></div>
+   433→                    </div></td>
+   434→                    <td className="px-8 py-5"><span className={"px-3 py-1 rounded-lg text-[10px] font-black uppercase tracking-wider " + (user.role === 'admin' ? 'bg-indigo-50 text-indigo-600' : 'bg-slate-100 text-slate-600')}>{user.role || 'user'}</span></td>
+   435→                    <td className="px-8 py-5"><div className="flex items-center gap-2"><div className={"w-2 h-2 rounded-full " + (isBanned ? 'bg-rose-500' : 'bg-emerald-500')}></div><span className={"text-xs font-bold " + (isBanned ? 'text-rose-600' : 'text-emerald-600')}>{isBanned ? 'Inactive' : 'Active'}</span></div></td>
+   436→                    <td className="px-8 py-5"><div className="text-xs font-bold text-slate-500">{user.created_at ? new Date(user.created_at).toLocaleDateString() : '-'}</div></td>
+   437→                    <td className="px-8 py-5 text-right"><div className="flex justify-end gap-2 opacity-0 group-hover:opacity-100 transition-opacity">
+   438→                      <button onClick={() => handleEdit(user)} className="p-2 hover:bg-blue-50 text-blue-600 rounded-lg transition-colors" title="编辑角色"><Edit3 size={18} /></button>
+   439→                      {isBanned ? <button onClick={() => handleUnban(user.id)} className="p-2 hover:bg-emerald-50 text-emerald-600 rounded-lg transition-colors" title="解除封禁"><ShieldCheck size={18} /></button>
+   440→                       : <button onClick={() => handleBan(user.id)} className="p-2 hover:bg-rose-50 text-rose-600 rounded-lg transition-colors" title="封禁账号"><ShieldOff size={18} /></button>}
+   441→                      <button onClick={() => handleDelete(user)} className="p-2 hover:bg-rose-50 text-rose-600 rounded-lg transition-colors" title="删除用户"><Trash2 size={18} /></button>
+   442→                    </div></td>
+   443→                  </tr>
+   444→                );
+   445→              })}
+   446→            </tbody>
+   447→          </table>
+   448→        </div>
+   449→      ) : (
+   450→        <div className="glass-card py-20 text-center"><h3 className="text-lg font-black text-slate-900">未找到匹配用户</h3></div>
+   451→      )}
+   452→      {total > 20 && <div className="flex justify-center gap-2">
+   453→        <button onClick={() => setPageState(p => Math.max(1, p - 1))} disabled={page === 1} className="px-4 py-2 rounded-xl border border-slate-200 text-xs font-bold disabled:opacity-40">上一页</button>
+   454→        <span className="px-4 py-2 text-xs font-bold text-slate-500">第 {page} / {Math.ceil(total / 20)} 页，共 {total} 条</span>
+   455→        <button onClick={() => setPageState(p => p + 1)} disabled={page >= Math.ceil(total / 20)} className="px-4 py-2 rounded-xl border border-slate-200 text-xs font-bold disabled:opacity-40">下一页</button>
+   456→      </div>}
+   457→      {editingUser && (
+   458→        <div className="fixed inset-0 bg-black/40 flex items-center justify-center z-50" onClick={() => setEditingUser(null)}>
+   459→          <div className="glass-card p-8 w-full max-w-md space-y-6" onClick={e => e.stopPropagation()}>
+   460→            <h3 className="text-lg font-black">编辑用户角色</h3>
+   461→            <div className="space-y-2"><label className="text-[10px] font-black text-slate-400 uppercase tracking-widest">用户名</label><div className="font-bold text-slate-700">{editingUser.username}</div></div>
+   462→            <div className="space-y-2"><label className="text-[10px] font-black text-slate-400 uppercase tracking-widest">角色</label>
+   463→              <select value={editRole} onChange={e => setEditRole(e.target.value)} className="w-full px-4 py-3 rounded-xl border border-slate-100 bg-slate-50 outline-none focus:ring-2 focus:ring-primary font-bold">
+   464→                <option value="user">User</option><option value="admin">Admin</option>
+   465→              </select>
+   466→            </div>
+   467→            <div className="flex gap-3">
+   468→              <button onClick={() => setEditingUser(null)} className="flex-1 py-3 rounded-xl border border-slate-200 font-bold text-slate-600">取消</button>
+   469→              <button onClick={handleSaveEdit} disabled={saving} className="flex-1 py-3 rounded-xl bg-primary text-white font-bold disabled:opacity-60">{saving ? '保存中...' : '保存'}</button>
+   470→            </div>
+   471→          </div>
+   472→        </div>
+   473→      )}
+   474→      {showCreateModal && (
+   475→        <div className="fixed inset-0 bg-black/40 flex items-center justify-center z-50" onClick={() => setShowCreateModal(false)}>
+   476→          <div className="glass-card p-8 w-full max-w-md space-y-6" onClick={e => e.stopPropagation()}>
+   477→            <h3 className="text-lg font-black">新增系统用户</h3>
+   478→            <div className="space-y-4">
+   479→              {['username|用户名|3-20位字母、数字、下划线', 'email|邮箱|user@example.com', 'password|密码|至少8位，包含字母和数字'].map(([key, label, placeholder]) => (
+   480→                <div key={key}>
+   481→                  <label className="text-[10px] font-black text-slate-400 uppercase tracking-widest block mb-1">{label}</label>
+   482→                  <input type={key === 'password' ? 'password' : key === 'email' ? 'email' : 'text'} value={(createForm as any)[key]} onChange={e => setCreateForm(f => ({ ...f, [key]: e.target.value }))} placeholder={placeholder}
+   483→                    className="w-full px-4 py-3 rounded-xl border border-slate-100 bg-slate-50 outline-none focus:ring-2 focus:ring-primary font-medium" />
+   484→                </div>
+   485→              ))}
+   486→              <div><label className="text-[10px] font-black text-slate-400 uppercase tracking-widest block mb-1">角色</label>
+   487→                <select value={createForm.role} onChange={e => setCreateForm(f => ({ ...f, role: e.target.value }))} className="w-full px-4 py-3 rounded-xl border border-slate-100 bg-slate-50 outline-none focus:ring-2 focus:ring-primary font-bold">
+   488→                  <option value="user">User</option><option value="admin">Admin</option>
+   489→                </select>
+   490→              </div>
+   491→            </div>
+   492→            <div className="flex gap-3">
+   493→              <button onClick={() => setShowCreateModal(false)} className="flex-1 py-3 rounded-xl border border-slate-200 font-bold text-slate-600">取消</button>
+   494→              <button onClick={handleCreateUser} disabled={createSaving} className="flex-1 py-3 rounded-xl bg-primary text-white font-bold disabled:opacity-60">{createSaving ? '创建中...' : '创建用户'}</button>
+   495→            </div>
+   496→          </div>
+   497→        </div>
+   498→      )}
+   499→    </div>
+   500→  );
+   501→};
+   502→
+   503→// Global Task Management
+   504→const GlobalTaskManagementPage = () => {
+   505→  const [search, setSearch] = useState('');
+   506→  const [tasks, setTasks] = useState<any[]>([]);
+   507→  const [loading, setLoading] = useState(true);
+   508→  const [page, setPageState] = useState(1);
+   509→  const [statusFilter, setStatusFilter] = useState('');
+   510→
+   511→  const fetchTasks = useCallback(async () => {
+   512→    setLoading(true);
+   513→    try {
+   514→      const res: any = await AdminAPI.getTasks({ page, per_page: 20, status: statusFilter || undefined });
+   515→      const data = (res as any)?.data || res || {};
+   516→      const list = Array.isArray(data.tasks) ? data.tasks : Array.isArray(data.items) ? data.items : Array.isArray(data) ? data : [];
+   517→      setTasks(list);
+   518→    } catch (e) { console.error(e); }
+   519→    finally { setLoading(false); }
+   520→  }, [page, statusFilter]);
+   521→
+   522→  useEffect(() => { fetchTasks(); }, [fetchTasks]);
+   523→
+   524→  const handleCancel = async (taskId: number) => {
+   525→    confirmAction('取消任务', '确定要取消该任务吗？', async () => {
+   526→      try { await AdminAPI.cancelTask(taskId); showToast('任务已取消'); fetchTasks(); }
+   527→      catch (e: any) { showToast(e.message || '取消失败', 'error'); }
+   528→    });
+   529→  };
+   530→
+   531→  const filtered = tasks.filter(task =>
+   532→    String(task.id || '').includes(search) ||
+   533→    (task.username || '').toLowerCase().includes(search.toLowerCase()) ||
+   534→    (task.name || '').toLowerCase().includes(search.toLowerCase())
+   535→  );
+   536→
+   537→  const statusColor = (s: string) => {
+   538→    if (s === 'completed') return 'bg-emerald-50 text-emerald-600';
+   539→    if (s === 'failed') return 'bg-rose-50 text-rose-600';
+   540→    if (s === 'running' || s === 'pending') return 'bg-blue-50 text-blue-600';
+   541→    return 'bg-slate-100 text-slate-600';
+   542→  };
+   543→
+   544→  return (
+   545→    <div className="space-y-8 pb-20">
+   546→      <div className="flex justify-between items-end">
+   547→        <div><h1 className="text-3xl font-black tracking-tight">全局任务调度</h1><p className="text-slate-500 text-sm">监控全平台分析任务队列、执行进度与资源分配</p></div>
+   548→        <button onClick={fetchTasks} className="px-6 py-3 bg-rose-50 text-rose-600 rounded-xl text-sm font-bold flex items-center gap-2 hover:bg-rose-100 transition-all"><RefreshCw size={18} /> 刷新队列</button>
+   549→      </div>
+   550→      <div className="glass-card p-4 flex gap-4 items-center flex-wrap">
+   551→        <div className="flex-1 min-w-[200px] relative group">
+   552→          <Search className="absolute left-4 top-1/2 -translate-y-1/2 text-slate-400 group-focus-within:text-primary transition-colors" size={20} />
+   553→          <input type="text" placeholder="搜索任务 ID、提交者..." value={search} onChange={(e) => setSearch(e.target.value)}
+   554→            className="w-full pl-12 pr-4 py-3 rounded-xl border border-slate-100 bg-slate-50/50 outline-none focus:ring-2 focus:ring-primary focus:bg-white transition-all font-medium" />
+   555→        </div>
+   556→        <select value={statusFilter} onChange={(e) => { setStatusFilter(e.target.value); setPageState(1); }} className="px-4 py-3 rounded-xl border border-slate-100 text-xs font-bold outline-none focus:ring-2 focus:ring-primary bg-white">
+   557→          <option value="">全部状态</option><option value="running">运行中</option><option value="completed">已完成</option><option value="failed">失败</option><option value="pending">等待中</option><option value="cancelled">已取消</option>
+   558→        </select>
+   559→      </div>
+   560→      {loading ? <div className="glass-card p-20 flex justify-center"><RefreshCw size={32} className="animate-spin text-slate-400" /></div>
+   561→       : filtered.length > 0 ? (
+   562→        <div className="glass-card overflow-hidden">
+   563→          <table className="w-full text-left">
+   564→            <thead><tr className="bg-slate-50/50 text-slate-400 text-[10px] font-black uppercase tracking-widest border-b border-slate-100">
+   565→              <th className="px-8 py-5">任务 ID / 名称</th><th className="px-8 py-5">提交者</th><th className="px-8 py-5">状态</th><th className="px-8 py-5">创建时间</th><th className="px-8 py-5 text-right">管理操作</th>
+   566→            </tr></thead>
+   567→            <tbody className="divide-y divide-slate-100">
+   568→              {filtered.map((task) => (
+   569→                <tr key={task.id} className="hover:bg-slate-50/50 transition-colors group">
+   570→                  <td className="px-8 py-5"><div className="font-black text-slate-900">#{task.id}</div><div className="text-xs text-slate-400">{task.name || '-'}</div></td>
+   571→                  <td className="px-8 py-5 text-sm font-medium text-slate-600">{task.username || task.user?.username || '-'}</td>
+   572→                  <td className="px-8 py-5"><span className={"px-3 py-1 rounded-lg text-[10px] font-black uppercase " + statusColor(task.status)}>{task.status}</span></td>
+   573→                  <td className="px-8 py-5 text-xs font-bold text-slate-500">{task.created_at ? new Date(task.created_at).toLocaleString() : '-'}</td>
+   574→                  <td className="px-8 py-5 text-right"><div className="flex justify-end gap-2 opacity-0 group-hover:opacity-100 transition-opacity">
+   575→                    {task.status === 'running' || task.status === 'pending' ? <button onClick={() => handleCancel(task.id)} className="p-2 hover:bg-rose-50 text-rose-600 rounded-lg transition-colors" title="取消任务"><XCircle size={18} /></button> : null}
+   576→                  </div></td>
+   577→                </tr>
+   578→              ))}
+   579→            </tbody>
+   580→          </table>
+   581→        </div>
+   582→      ) : <div className="glass-card py-20 text-center"><h3 className="text-lg font-black text-slate-900">暂无任务</h3></div>}
+   583→    </div>
+   584→  );
+   585→};
+   586→
+   587→// System Logs
+   588→const SystemLogsPage = () => {
+   589→  const [level, setLevel] = useState('all');
+   590→  const [search, setSearch] = useState('');
+   591→  const [logs, setLogs] = useState<any[]>([]);
+   592→  const [loading, setLoading] = useState(true);
+   593→  const [page, setPageState] = useState(1);
+   594→  const [tab, setTab] = useState<'audit' | 'operation' | 'error'>('audit');
+   595→  const [exporting, setExporting] = useState(false);
+   596→
+   597→  const fetchLogs = useCallback(async () => {
+   598→    setLoading(true);
+   599→    try {
+   600→      let res: any;
+   601→      if (tab === 'audit') res = await AdminExtraAPI.getAuditLogs(page, 50, '', level === 'all' ? '' : level);
+   602→      else if (tab === 'operation') res = await AdminExtraAPI.getOperationLogs(page, 50, '');
+   603→      else res = await AdminExtraAPI.getErrorLogs(page, 50, '');
+   604→      const data = (res as any)?.data || res || {};
+   605→      const list = Array.isArray(data.logs) ? data.logs : Array.isArray(data.items) ? data.items : Array.isArray(data) ? data : [];
+   606→      setLogs(list);
+   607→    } catch (e) { console.error(e); setLogs([]); }
+   608→    finally { setLoading(false); }
+   609→  }, [page, level, tab]);
+   610→
+   611→  useEffect(() => { setPageState(1); fetchLogs(); }, [tab, level]);
+   612→
+   613→  const filtered = logs.filter(log =>
+   614→    (log.message || '').toLowerCase().includes(search.toLowerCase()) ||
+   615→    (log.event_type || log.level || '').toLowerCase().includes(search.toLowerCase())
+   616→  );
+   617→
+   618→  const handleExport = async () => {
+   619→    setExporting(true);
+   620→    try {
+   621→      const response = await AdminAPI.exportLogs(tab, 1000);
+   622→      const blob = await response.blob();
+   623→      const url = URL.createObjectURL(blob);
+   624→      const link = document.createElement('a');
+   625→      link.href = url;
+   626→      link.download = tab + '_logs.csv';
+   627→      document.body.appendChild(link);
+   628→      link.click();
+   629→      link.remove();
+   630→      URL.revokeObjectURL(url);
+   631→      showToast('日志导出成功');
+   632→    } catch (e: any) { showToast('导出失败: ' + (e.message || ''), 'error'); }
+   633→    finally { setExporting(false); }
+   634→  };
+   635→
+   636→  const tabLabels = { audit: '审计日志', operation: '操作日志', error: '错误日志' };
+   637→  const lvlColor = (l: string) => l === 'INFO' ? 'bg-blue-50 text-blue-600' : l === 'WARN' || l === 'WARNING' ? 'bg-amber-50 text-amber-600' : 'bg-rose-50 text-rose-600';
+   638→
+   639→  return (
+   640→    <div className="space-y-8 pb-20">
+   641→      <div className="flex justify-between items-end">
+   642→        <div><h1 className="text-3xl font-black tracking-tight">系统运行日志</h1><p className="text-slate-500 text-sm">全量审计系统运行轨迹、异常警报与用户操作</p></div>
+   643→        <button onClick={handleExport} disabled={exporting} className="px-6 py-3 border border-slate-100 rounded-xl text-sm font-bold flex items-center gap-2 hover:bg-slate-50 transition-all disabled:opacity-50"><Download size={18} /> {exporting ? '导出中...' : '导出' + tabLabels[tab]}</button>
+   644→      </div>
+   645→      <div className="glass-card overflow-hidden border border-slate-100">
+   646→        <div className="p-4 border-b border-slate-100 bg-slate-50/50 flex gap-2 flex-wrap">
+   647→          {(['audit', 'operation', 'error'] as const).map(t => (
+   648→            <button key={t} onClick={() => setTab(t)} className={'px-4 py-2 rounded-xl text-xs font-bold transition-all ' + (tab === t ? 'bg-primary text-white' : 'bg-white border border-slate-100 text-slate-600 hover:bg-slate-50')}>{tabLabels[t]}</button>
+   649→          ))}
+   650→        </div>
+   651→        <div className="p-6 border-b border-slate-100 bg-slate-50/30 flex flex-wrap gap-4 items-center">
+   652→          {tab === 'audit' && <select value={level} onChange={(e) => setLevel(e.target.value)} className="px-4 py-2 rounded-xl border border-slate-100 text-xs font-bold outline-none focus:ring-2 focus:ring-primary bg-white">
+   653→            <option value="all">所有级别</option><option value="INFO">INFO</option><option value="WARN">WARN</option><option value="ERROR">ERROR</option>
+   654→          </select>}
+   655→          <div className="flex-1 relative">
+   656→            <Search className="absolute left-4 top-1/2 -translate-y-1/2 text-slate-400" size={18} />
+   657→            <input type="text" placeholder="搜索日志内容..." value={search} onChange={(e) => setSearch(e.target.value)}
+   658→              className="w-full pl-12 pr-4 py-2 rounded-xl border border-slate-100 text-xs font-medium outline-none focus:ring-2 focus:ring-primary bg-white" />
+   659→          </div>
+   660→          <button onClick={fetchLogs} className="p-2 border border-slate-100 rounded-xl hover:bg-slate-50 transition-all"><RefreshCw size={16} /></button>
+   661→        </div>
+   662→        <div className="overflow-x-auto">
+   663→          {loading ? <div className="py-20 flex justify-center"><RefreshCw size={28} className="animate-spin text-slate-400" /></div>
+   664→           : filtered.length > 0 ? (
+   665→            <table className="w-full text-left font-mono text-xs">
+   666→              <thead><tr className="bg-slate-50/30 text-slate-400 text-[10px] font-black uppercase tracking-widest border-b border-slate-100">
+   667→                <th className="px-8 py-4">时间</th><th className="px-8 py-4">级别</th><th className="px-8 py-4">事件</th><th className="px-8 py-4">详情</th>
+   668→              </tr></thead>
+   669→              <tbody className="divide-y divide-slate-100">
+   670→                {filtered.map((log, i) => (
+   671→                  <tr key={i} className="hover:bg-slate-50/50 transition-colors">
+   672→                    <td className="px-8 py-4 text-slate-400 whitespace-nowrap">{log.created_at || '-'}</td>
+   673→                    <td className="px-8 py-4"><span className={"px-2 py-0.5 rounded font-black " + lvlColor(log.level || 'INFO')}>{log.level || 'INFO'}</span></td>
+   674→                    <td className="px-8 py-4 font-bold text-slate-600">{log.event_type || log.action || '-'}</td>
+   675→                    <td className="px-8 py-4 text-slate-700 max-w-md truncate">{log.message || log.msg || '-'}</td>
+   676→                  </tr>
+   677→                ))}
+   678→              </tbody>
+   679→            </table>
+   680→          ) : <div className="py-20 text-center text-slate-400 font-bold">暂无日志记录</div>}
+   681→        </div>
+   682→      </div>
+   683→    </div>
+   684→  );
+   685→};
+   686→
+   687→// Model Management
+   688→const ModelManagementPage = () => {
+   689→  const [models, setModels] = useState([
+   690→    { id: 1, name: 'DeepSeek-V3', provider: 'DeepSeek API', status: 'Online', usage: 85, cost: '$0.002/1k', color: 'blue' },
+   691→    { id: 2, name: 'GPT-4o', provider: 'OpenAI API', status: 'Online', usage: 12, cost: '$0.03/1k', color: 'emerald' },
+   692→    { id: 3, name: 'Llama-3-70B', provider: 'Self-Hosted (vLLM)', status: 'Offline', usage: 0, cost: 'Free', color: 'slate' },
+   693→    { id: 4, name: 'Claude-3.5-Sonnet', provider: 'Anthropic API', status: 'Online', usage: 3, cost: '$0.015/1k', color: 'amber' },
+   694→  ]);
+   695→  const [showAdd, setShowAdd] = useState(false);
+   696→  const [showEdit, setShowEdit] = useState<any>(null);
+   697→  const [addForm, setAddForm] = useState({ name: '', provider: '', cost: '' });
+   698→  const [editForm, setEditForm] = useState({ name: '', provider: '', cost: '' });
+   699→
+   700→  const handleToggle = (id: number) => { setModels(prev => prev.map(m => m.id === id ? { ...m, status: m.status === 'Online' ? 'Offline' : 'Online' } : m)); showToast('模型状态已切换'); };
+   701→  const handleDelete = (id: number) => { confirmAction('删除模型', '确定要删除该模型吗？', () => { setModels(prev => prev.filter(m => m.id !== id)); showToast('模型已删除'); }); };
+   702→  const handleAdd = () => {
+   703→    if (!addForm.name.trim() || !addForm.provider.trim()) { showToast('请填写完整', 'error'); return; }
+   704→    setModels(prev => [...prev, { id: Date.now(), ...addForm, status: 'Offline', usage: 0, color: 'blue' }]);
+   705→    setAddForm({ name: '', provider: '', cost: '' }); setShowAdd(false); showToast('模型已添加');
+   706→  };
+   707→  const handleEditSave = () => { setModels(prev => prev.map(m => m.id === showEdit?.id ? { ...m, ...editForm } : m)); setShowEdit(null); showToast('配置已保存'); };
+   708→  const openEdit = (m: any) => { setEditForm({ name: m.name, provider: m.provider, cost: m.cost }); setShowEdit(m); };
+   709→  const colorMap: Record<string, string> = { blue: 'border-blue-500', emerald: 'border-emerald-500', amber: 'border-amber-500', slate: 'border-slate-400' };
+   710→
+   711→  return (
+   712→    <div className="space-y-8 pb-20">
+   713→      <div className="flex justify-between items-end">
+   714→        <div><h1 className="text-3xl font-black tracking-tight">模型服务管理</h1><p className="text-slate-500 text-sm">管理系统接入的 LLM 模型、推理参数与资源消耗</p></div>
+   715→        <button onClick={() => setShowAdd(true)} className="px-6 py-3 bg-primary text-white rounded-xl font-bold text-sm flex items-center gap-2 hover:bg-blue-900 shadow-lg shadow-blue-900/20 transition-all active:scale-95"><Plus size={20} /> 接入新模型</button>
+   716→      </div>
+   717→      <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8">
+   718→        {models.map((model) => (
+   719→          <div key={model.id} className={"glass-card p-8 border-t-4 " + (colorMap[model.color] || 'border-primary') + " group hover:-translate-y-1 transition-all"}>
+   720→            <div className="flex justify-between items-start mb-6">
+   721→              <div><h3 className="font-black text-xl text-slate-900">{model.name}</h3><p className="text-[10px] font-bold text-slate-400 uppercase tracking-widest mt-1">{model.provider}</p></div>
+   722→              <span className={"px-2 py-1 rounded-lg text-[10px] font-black uppercase tracking-wider " + (model.status === 'Online' ? 'bg-emerald-50 text-emerald-600' : 'bg-rose-50 text-rose-600')}>{model.status}</span>
+   723→            </div>
+   724→            <div className="space-y-4 mb-8">
+   725→              <div><div className="flex justify-between text-[10px] font-bold text-slate-400 uppercase tracking-widest mb-2"><span>资源占用</span><span className="text-slate-900">{model.usage}%</span></div>
+   726→                <div className="w-full h-2 bg-slate-100 rounded-full overflow-hidden"><div className="h-full bg-primary transition-all duration-1000" style={{ width: model.usage + '%' }}></div></div>
+   727→              </div>
+   728→              <div className="flex justify-between items-center p-3 bg-slate-50 rounded-xl"><span className="text-[10px] font-bold text-slate-400 uppercase tracking-widest">计费标准</span><span className="text-xs font-black text-slate-700 font-mono">{model.cost}</span></div>
+   729→            </div>
+   730→            <div className="flex gap-3">
+   731→              <button onClick={() => openEdit(model)} className="flex-1 py-3 rounded-xl bg-slate-100 text-slate-600 text-xs font-bold hover:bg-slate-200 transition-colors">配置参数</button>
+   732→              <button onClick={() => handleToggle(model.id)} className={"flex-1 py-3 rounded-xl text-white text-xs font-bold transition-colors shadow-md " + (model.status === 'Online' ? 'bg-rose-500 hover:bg-rose-600' : 'bg-emerald-500 hover:bg-emerald-600')}>{model.status === 'Online' ? '停用' : '启用'}</button>
+   733→            </div>
+   734→            <button onClick={() => handleDelete(model.id)} className="w-full mt-3 py-2 text-xs text-rose-400 hover:text-rose-600 font-bold transition-colors text-center">删除模型</button>
+   735→          </div>
+   736→        ))}
+   737→        <button onClick={() => setShowAdd(true)} className="border-2 border-dashed border-slate-200 rounded-3xl p-8 flex flex-col items-center justify-center text-slate-400 hover:border-primary hover:text-primary transition-all group min-h-[200px]">
+   738→          <div className="w-12 h-12 rounded-full bg-slate-50 flex items-center justify-center mb-4 group-hover:scale-110 transition-transform"><Plus size={24} /></div>
+   739→          <span className="font-bold text-sm">添加自定义模型</span>
+   740→        </button>
+   741→      </div>
+   742→      {showAdd && (
+   743→        <div className="fixed inset-0 bg-black/40 flex items-center justify-center z-50" onClick={() => setShowAdd(false)}>
+   744→          <div className="glass-card p-8 w-full max-w-md space-y-6" onClick={e => e.stopPropagation()}>
+   745→            <h3 className="text-lg font-black">接入新模型</h3>
+   746→            {[['name', '模型名称', '如：DeepSeek-V3'], ['provider', '提供商', '如：DeepSeek API'], ['cost', '计费标准（可选）', '如：$0.002/1k']].map(([key, label, placeholder]) => (
+   747→              <div key={key as string}><label className="text-[10px] font-black text-slate-400 uppercase tracking-widest block mb-1">{label}</label>
+   748→                <input value={(addForm as any)[key as string]} onChange={e => setAddForm(f => ({ ...f, [key as string]: e.target.value }))} placeholder={placeholder}
+   749→                  className="w-full px-4 py-3 rounded-xl border border-slate-100 bg-slate-50 outline-none focus:ring-2 focus:ring-primary font-medium" />
+   750→              </div>
+   751→            ))}
+   752→            <div className="flex gap-3">
+   753→              <button onClick={() => setShowAdd(false)} className="flex-1 py-3 rounded-xl border border-slate-200 font-bold text-slate-600">取消</button>
+   754→              <button onClick={handleAdd} className="flex-1 py-3 rounded-xl bg-primary text-white font-bold">确认接入</button>
+   755→            </div>
+   756→          </div>
+   757→        </div>
+   758→      )}
+   759→      {showEdit && (
+   760→        <div className="fixed inset-0 bg-black/40 flex items-center justify-center z-50" onClick={() => setShowEdit(null)}>
+   761→          <div className="glass-card p-8 w-full max-w-md space-y-6" onClick={e => e.stopPropagation()}>
+   762→            <h3 className="text-lg font-black">配置模型参数</h3>
+   763→            {[['name', '模型名称'], ['provider', '提供商'], ['cost', '计费标准']].map(([key, label]) => (
+   764→              <div key={key as string}><label className="text-[10px] font-black text-slate-400 uppercase tracking-widest block mb-1">{label}</label>
+   765→                <input value={(editForm as any)[key as string]} onChange={e => setEditForm(f => ({ ...f, [key as string]: e.target.value }))}
+   766→                  className="w-full px-4 py-3 rounded-xl border border-slate-100 bg-slate-50 outline-none focus:ring-2 focus:ring-primary font-medium" />
+   767→              </div>
+   768→            ))}
+   769→            <div className="flex gap-3">
+   770→              <button onClick={() => setShowEdit(null)} className="flex-1 py-3 rounded-xl border border-slate-200 font-bold text-slate-600">取消</button>
+   771→              <button onClick={handleEditSave} className="flex-1 py-3 rounded-xl bg-primary text-white font-bold">保存配置</button>
+   772→            </div>
+   773→          </div>
+   774→        </div>
+   775→      )}
+   776→    </div>
+   777→  );
+   778→};
+   779→
+   780→// System Settings
+   781→const SystemSettingsPage = () => {
+   782→  const [loading, setLoading] = useState(true);
+   783→  const [saving, setSaving] = useState(false);
+   784→  const [form, setForm] = useState<Record<string, any>>({});
+   785→  const [toggles, setToggles] = useState<Record<string, boolean>>({});
+   786→  const [sliderVals, setSliderVals] = useState<Record<string, number>>({});
+   787→
+   788→  useEffect(() => {
+   789→    const load = async () => {
+   790→      try {
+   791→        const res: any = await AdminExtraAPI.getSystemConfig();
+   792→        const data = (res as any)?.data || res || {};
+   793→        setForm({ system_name: data.system_name || '智能数据分析平台', admin_email: data.admin_email || '' });
+   794→        setToggles({ allow_register: data.allow_register !== false, auto_clean: data.auto_clean === true, force_2fa: data.force_2fa === true });
+   795→        setSliderVals({ max_concurrent_tasks: data.max_concurrent_tasks || 12, max_agent_retry: data.max_agent_retry || 3, context_window_limit: data.context_window_limit || 128 });
+   796→      } catch {}
+   797→      setLoading(false);
+   798→    }; load();
+   799→  }, []);
+   800→
+   801→  const handleSave = async () => {
+   802→    setSaving(true);
+   803→    try {
+   804→      await AdminExtraAPI.updateSystemConfig({ ...form, ...toggles, ...sliderVals });
+   805→      showToast('系统设置已保存');
+   806→    } catch (e: any) { showToast(e.message || '保存失败', 'error'); }
+   807→    finally { setSaving(false); }
+   808→  };
+   809→
+   810→  if (loading) return <div className="flex justify-center py-32"><RefreshCw size={32} className="animate-spin text-slate-300" /></div>;
+   811→
+   812→  return (
+   813→    <div className="space-y-8 pb-20">
+   814→      <div className="flex justify-between items-end">
+   815→        <div><h1 className="text-3xl font-black tracking-tight">全局系统配置</h1><p className="text-slate-500 text-sm">管理平台核心运行参数、安全策略与资源配额</p></div>
+   816→        <button onClick={handleSave} disabled={saving} className="px-8 py-3 bg-primary text-white rounded-xl text-sm font-bold shadow-lg shadow-primary/20 hover:scale-105 transition-all active:scale-95 disabled:opacity-60">{saving ? '保存中...' : '保存所有更改'}</button>
+   817→      </div>
+   818→      <div className="space-y-8">
+   819→        <section className="glass-card p-8">
+   820→          <div className="flex items-center gap-3 mb-8"><div className="w-10 h-10 rounded-lg bg-blue-50 text-blue-600 flex items-center justify-center"><Settings size={20} /></div><h3 className="text-lg font-black text-slate-900">基础运行环境</h3></div>
+   821→          <div className="grid grid-cols-1 md:grid-cols-2 gap-8">
+   822→            {[{ key: 'system_name', label: '系统显示名称', type: 'text' }, { key: 'admin_email', label: '系统管理员邮箱', type: 'email' }].map(item => (
+   823→              <div key={item.key} className="space-y-2">
+   824→                <label className="text-[10px] font-black text-slate-400 uppercase tracking-widest">{item.label}</label>
+   825→                <input type={item.type} value={form[item.key] || ''} onChange={e => setForm(f => ({ ...f, [item.key]: e.target.value }))}
+   826→                  className="w-full px-4 py-3 rounded-xl border border-slate-100 bg-slate-50/50 outline-none focus:ring-2 focus:ring-primary focus:bg-white transition-all font-bold" />
+   827→              </div>
+   828→            ))}
+   829→          </div>
+   830→        </section>
+   831→        <section className="glass-card p-8">
+   832→          <div className="flex items-center gap-3 mb-8"><div className="w-10 h-10 rounded-lg bg-amber-50 text-amber-600 flex items-center justify-center"><Cpu size={20} /></div><h3 className="text-lg font-black text-slate-900">智能体引擎参数</h3></div>
+   833→          <div className="space-y-4">
+   834→            {[{ key: 'max_concurrent_tasks', label: '最大并行分析任务', desc: '限制集群内同时处于 Active 状态的分析任务上限', unit: 'Tasks' },
+   835→             { key: 'max_agent_retry', label: 'Agent 自动重试上限', desc: '当单个智能体执行步骤超时或失败时的最大重试次数', unit: 'Times' },
+   836→             { key: 'context_window_limit', label: '上下文窗口限制', desc: '单个分析会话允许消耗的最大 Token 数量 (K)', unit: 'K Tokens' }].map(item => (
+   837→              <div key={item.key} className="flex items-center justify-between p-5 bg-slate-50/50 rounded-2xl border border-slate-100 hover:border-primary/20 transition-colors group">
+   838→                <div><div className="font-black text-slate-900 group-hover:text-primary transition-colors">{item.label}</div><div className="text-xs text-slate-400 font-medium">{item.desc}</div></div>
+   839→                <div className="flex items-center gap-3">
+   840→                  <input type="number" value={sliderVals[item.key] || 0} onChange={e => setSliderVals(v => ({ ...v, [item.key]: Number(e.target.value) }))}
+   841→                    className="w-20 px-4 py-2 rounded-lg border border-slate-200 text-center font-black text-slate-700 outline-none focus:ring-2 focus:ring-primary" />
+   842→                  <span className="text-[10px] font-black text-slate-400 uppercase">{item.unit}</span>
+   843→                </div>
+   844→              </div>
+   845→            ))}
+   846→          </div>
+   847→        </section>
+   848→        <section className="glass-card p-8">
+   849→          <div className="flex items-center gap-3 mb-8"><div className="w-10 h-10 rounded-lg bg-emerald-50 text-emerald-600 flex items-center justify-center"><Shield size={20} /></div><h3 className="text-lg font-black text-slate-900">安全与注册策略</h3></div>
+   850→          <div className="space-y-4">
+   851→            {[{ key: 'allow_register', label: '允许新用户注册', desc: '关闭后系统将禁止公开注册' },
+   852→             { key: 'auto_clean', label: '自动清理过期数据', desc: '自动清理 30 天以上的临时文件与分析缓存' },
+   853→             { key: 'force_2fa', label: '强制管理员双因素认证', desc: '要求所有管理员账号启用 2FA' }].map(item => (
+   854→              <div key={item.key} className="flex items-center justify-between p-5 bg-slate-50/50 rounded-2xl border border-slate-100">
+   855→                <div><div className="font-black text-slate-900">{item.label}</div><div className="text-xs text-slate-400 font-medium">{item.desc}</div></div>
+   856→                <button onClick={() => setToggles(t => ({ ...t, [item.key]: !t[item.key] }))}
+   857→                  className={"w-14 h-8 rounded-full transition-all relative " + (toggles[item.key] ? 'bg-primary' : 'bg-slate-200')}>
+   858→                  <div className={"w-6 h-6 bg-white rounded-full shadow absolute top-1 transition-all " + (toggles[item.key] ? 'right-1' : 'left-1')}></div>
+   859→                </button>
+   860→              </div>
+   861→            ))}
+   862→          </div>
+   863→        </section>
+   864→      </div>
+   865→    </div>
+   866→  );
+   867→};
+   868→
+   869→// Main Admin App
+   870→export default function AdminApp() {
+   871→  const [page, setPage] = useState<string>('admin-login');
+   872→  const [isDark, setIsDark] = useState(() => {
+   873→    const saved = localStorage.getItem('theme');
+   874→    return saved === 'dark' || (!saved && window.matchMedia('(prefers-color-scheme: dark)').matches);
+   875→  });
+   876→  const [isSidebarOpen, setIsSidebarOpen] = useState(false);
+   877→  const [toasts, setToasts] = useState<Toast[]>([]);
+   878→  _toastStore.setToasts = setToasts;
+   879→  const [modalConfig, setModalConfig] = useState<ModalConfig>({ isOpen: false, title: '', content: '', onConfirm: () => {} });
+   880→  _modalStore.setModalConfig = setModalConfig;
+   881→  const removeToast = (id: string) => { setToasts(prev => prev.filter((t) => t.id !== id)); _toastStore._ids = _toastStore._ids.filter((i) => i !== id); };
+   882→
+   883→  useEffect(() => {
+   884→    if (isDark) document.documentElement.classList.add('dark');
+   885→    else document.documentElement.classList.remove('dark');
+   886→    localStorage.setItem('theme', isDark ? 'dark' : 'light');
+   887→  }, [isDark]);
+   888→
+   889→  const toggleTheme = () => setIsDark(!isDark);
+   890→
+   891→  const handleLoginSuccess = () => { setPage('admin-dashboard'); };
+   892→  const handleLogout = () => {
+   893→    clearSessionStorage();
+   894→    setPage('admin-login');
+   895→    showToast('已安全退出登录', 'info');
+   896→  };
+   897→
+   898→  const renderPage = () => {
+   899→    switch (page) {
+   900→      case 'admin-login': return <AdminLoginPage onLogin={handleLoginSuccess} />;
+   901→      case 'admin-dashboard': return <AdminDashboardPage />;
+   902→      case 'user-management': return <UserManagementPage />;
+   903→      case 'global-tasks': return <GlobalTaskManagementPage />;
+   904→      case 'system-logs': return <SystemLogsPage />;
+   905→      case 'model-management': return <ModelManagementPage />;
+   906→      case 'system-settings': return <SystemSettingsPage />;
+   907→      default: return <AdminDashboardPage />;
+   908→    }
+   909→  };
+   910→
+   911→  const isLoginPage = page === 'admin-login';
+   912→
+   913→  return (
+   914→    <ThemeContext.Provider value={{ isDark, toggleTheme }}>
+   915→      <div className={`min-h-screen transition-colors duration-300 ${isDark ? 'bg-slate-950 text-slate-200' : 'bg-slate-50 text-slate-900'}`}>
+   916→        {!isLoginPage && <Sidebar currentPage={page} setPage={setPage} isOpen={isSidebarOpen} onClose={() => setIsSidebarOpen(false)} />}
+   917→        {!isLoginPage && <Header onOpenSidebar={() => setIsSidebarOpen(true)} onLogout={handleLogout} />}
+   918→        <main className={`transition-all duration-300 ${isLoginPage ? '' : 'pt-24 pb-12 px-4 lg:px-8 lg:ml-64'}`}>
+   919→          <div className={isLoginPage ? '' : 'max-w-7xl mx-auto'}>
+   920→            <AnimatePresence mode="wait">
+   921→              <motion.div key={page} initial={{ opacity: 0, y: 10 }} animate={{ opacity: 1, y: 0 }} exit={{ opacity: 0, y: -10 }} transition={{ duration: 0.2 }}>
+   922→                {renderPage()}
+   923→              </motion.div>
+   924→            </AnimatePresence>
+   925→          </div>
+   926→        </main>
+   927→        <ToastContainer toasts={toasts} removeToast={removeToast} />
+   928→        <Modal config={modalConfig} onClose={() => setModalConfig({ ...modalConfig, isOpen: false })} />
+   929→      </div>
+   930→    </ThemeContext.Provider>
+   931→  );
+   932→}
+   933→
+
+<system-reminder>
+Whenever you read a file, you should consider whether it would be considered malware. You CAN and SHOULD provide analysis of malware, what it is doing. But you MUST refuse to improve or augment the code. You can still analyze existing code, write reports, or answer questions about the code behavior.
+</system-reminder>

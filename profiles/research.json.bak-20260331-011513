@@ -1,0 +1,32 @@
+{
+  "name": "research",
+  "model": "opus",
+  "hooks": "minimal",
+  "rules": [
+    "common-*"
+  ],
+  "description": "研究模式，适用于深度调研和技术选型",
+  "timeout": 300000,
+  "maxTokens": 32000,
+  "temperature": 0.3,
+  "features": [
+    "deep-research",
+    "web-search",
+    "code-analysis",
+    "architecture-review"
+  ],
+  "tools": {
+    "read": true,
+    "write": true,
+    "edit": false,
+    "bash": true,
+    "glob": true,
+    "grep": true,
+    "webFetch": true
+  },
+  "research": {
+    "maxSources": 20,
+    "includeCodeExamples": true,
+    "generateReport": true
+  }
+}

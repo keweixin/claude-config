@@ -1,0 +1,15 @@
+{
+  "version": 2,
+  "plugins": {
+    "everything-claude-code@everything-claude-code": [
+      {
+        "scope": "user",
+        "installPath": "C:\\Users\\Administrator\\.claude\\plugins\\cache\\everything-claude-code\\everything-claude-code\\1.10.0",
+        "version": "1.10.0",
+        "installedAt": "2026-02-18T13:12:59.223Z",
+        "lastUpdated": "2026-04-12T01:42:00.000Z",
+        "gitCommitSha": "0b11849f1e706b66f9f7c6d95898d808e8dddeb8"
+      }
+    ]
+  }
+}

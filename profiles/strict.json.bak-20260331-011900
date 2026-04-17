@@ -1,0 +1,27 @@
+{
+  "name": "strict",
+  "model": "opus",
+  "hooks": "strict",
+  "rules": [
+    "common-*",
+    "typescript-*"
+  ],
+  "description": "Strict profile for production-sensitive and security-focused work.",
+  "timeout": 180000,
+  "maxTokens": 16000,
+  "temperature": 0.5,
+  "tools": {
+    "read": true,
+    "write": true,
+    "edit": true,
+    "bash": true,
+    "glob": true,
+    "grep": true,
+    "taskCreate": true
+  },
+  "security": {
+    "requireApprovalForDestructive": true,
+    "enableAuditLog": true,
+    "scanSecrets": true
+  }
+}

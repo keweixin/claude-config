@@ -1,0 +1,712 @@
+282 | p=0 b=1 br=1 |     // =====================
+283 | p=0 b=1 br=1 |     // 坑点4：11.2 响应解析与异常处理（多个断言/HTTP错误块）
+284 | p=0 b=1 br=1 |     // =====================
+285 | p=0 b=2 br=1 |     {
+286 | p=0 b=2 br=1 |       id: 4,
+287 | p=0 b=2 br=1 |       title: '响应JSON解析、异常处理与断言边界',
+288 | p=0 b=2 br=1 |       chapter: '11.2',
+289 | p=1 b=2 br=1 |    blocks: byChapter['11.2'] ? byChapter['11.2'].filter(b =>
+290 | p=1 b=2 br=1 |         b.text.includes('断言') || b.text.includes('JSON') ||
+291 | p=1 b=2 br=1 |       b.text.includes('timeout') || b.text.includes('异常') ||
+292 | p=1 b=2 br=1 |    b.text.includes('copy()') || b.text.includes('kwargs') ||
+293 | p=1 b=2 br=1 |        b.text.includes('dict') || b.text.includes('None') ||
+294 | p=0 b=2 br=1 |    b.text.includes('array') || b.text.includes('[0]')) : [],
+295 | p=0 b=2 br=1 | t 参数被错误理解为"总时间"；断言写在 HttpClient 内部违反单一职责原则；网络层异常与业务层错误未区分。',
+296 | p=0 b=2 br=1 | HttpClient 是通用通信层，不应该包含业务语义（如 code==0），否则接口规范变更时需要同时改框架代码。`,
+297 | p=0 b=2 br=1 | 免可变默认值陷阱；实现含数组下标支持的 JSON 路径解析；timeout 始终使用元组形式；断言放在测试层而非通信层。
+298 | p=0 b=2 br=1 | 
+299 | p=0 b=2 br=1 | // 正确：header 合并必须复制
+300 | p=0 b=2 br=1 | epare_headers(self, headers: Optional[Dict] = None) -> Dict:
+315 | p=0 b=2 br=2 |         if '[' in part:
+316 | p=0 b=2 br=2 |             key, idx = part.replace(']', '').split('[')
+317 | p=0 b=2 br=2 |            current = current.get(key, []) if current else {}
+318 | p=0 b=2 br=2 |             current = current[int(idx)]
+319 | p=0 b=2 br=2 |         else:
+320 | p=0 b=2 br=2 | t = current.get(part) if isinstance(current, dict) else None
+321 | p=0 b=2 br=2 |         if current is None:
+322 | p=0 b=2 br=2 |             return None
+323 | p=0 b=2 br=2 |     return current
+324 | p=0 b=2 br=2 | 
+325 | p=0 b=2 br=2 | // 正确：timeout 使用元组，区分连接超时和读取超时
+326 | p=0 b=2 br=2 | resp = session.post(url, json=data, timeout=(5, 30))
+327 | p=0 b=2 br=2 | # 5秒 DNS+TCP 连接超时，30秒读取超时
+328 | p=0 b=2 br=2 | 
+329 | p=0 b=2 br=2 | // 正确：断言在测试层，HttpClient 只返回结构化对象
+330 | p=0 b=2 br=2 | # common/http_client.py
+331 | p=0 b=2 br=2 | def _parse_response(self, resp):
+332 | p=0 b=2 br=2 |  {"status_code": resp.status_code, "body": resp.json(), ...}
+333 | p=0 b=2 br=2 | 
+334 | p=0 b=2 br=2 | # testcases/test_user.py
+335 | p=0 b=2 br=2 | def test_login():
+336 | p=0 b=2 br=2 |     resp = user_api.login("admin", "wrong_pass")
+337 | p=0 b=2 br=2 |     assert resp["body"]["code"] == 401  # 业务断言在测试层
+338 | p=0 b=2 br=2 |     assert resp["status_code"] == 200   # HTTP 状态码也在测试层验证`,
+339 | p=0 b=2 br=2 | meout=(5, 30) 时 DNS 超时不占用读取时间；测试改 HTTP 端点时 HttpClient 无需改动。'
+340 | p=0 b=1 br=2 |     },
+341 | p=0 b=1 br=2 | 
+342 | p=0 b=1 br=2 |     // =====================
+343 | p=0 b=1 br=2 |     // 坑点5：11.3 fixture作用域混乱与状态污染（10个相关块）
+344 | p=0 b=1 br=2 |     // =====================
+345 | p=0 b=2 br=2 |     {
+346 | p=0 b=2 br=2 |       id: 5,
+347 | p=0 b=2 br=2 |       title: 'fixture作用域混乱导致测试间状态污染',
+348 | p=0 b=2 br=2 |       chapter: '11.3',
+349 | p=1 b=2 br=2 |       blocks: (byChapter['11.3'] || []).filter(b =>
+350 | p=1 b=2 br=2 |         b.text.includes('scope') || b.text.includes('污染') ||
+351 | p=1 b=2 br=2 |         b.text.includes('共享') || b.text.includes('可变') ||
+352 | p=1 b=2 br=2 |         b.text.includes('copy') || b.text.includes('修改') ||
+353 | p=1 b=2 br=2 | .includes('Session fixture') || b.text.includes('module') ||
+354 | p=1 b=2 br=2 |    b.text.includes('class') || b.text.includes('session') ||
+355 | p=0 b=2 br=2 |         b.text.includes('并行')),
+356 | p=0 b=2 br=2 | 返回可变对象后测试用例直接修改它；session scope 在 pytest-xdist 并行模式下产生竞争条件。',
+357 | p=0 b=2 br=2 | 进程创建，但子进程中的测试函数也在访问它——由于进程内存隔离，子进程实际上拿到的是原值的副本而非引用，行为不可预测。`,
+358 | p=0 b=2 br=2 | 须遵循"不可变数据"原则；可变对象要深度拷贝；session scope 只用于只读配置；并行测试避免共享 scope。
+359 | p=0 b=2 br=2 | 
+360 | p=0 b=2 br=2 | // 正确：fixture 返回不可变数据
+361 | p=0 b=2 br=2 | @pytest.fixture(scope="session")
+362 | p=0 b=2 br=2 | def db_config():
+363 | p=0 b=2 br=2 |     # session scope 只用于只读配置（字典/基础类型，无状态修改）
+364 | p=0 b=2 br=2 |     return {"host": "localhost", "port": 3306}
+365 | p=0 b=2 br=2 | 
+366 | p=0 b=2 br=2 | // 正确：可变对象用深拷贝
+367 | p=0 b=2 br=2 | @pytest.fixture(scope="module")
+368 | p=0 b=2 br=2 | def initial_users():
+369 | p=0 b=2 br=2 | ers = [{"id": 1, "name": "alice"}, {"id": 2, "name": "bob"}]
+370 | p=0 b=2 br=2 |     return copy.deepcopy(users)  # 返回独立副本
+371 | p=0 b=2 br=2 | 
+372 | p=0 b=2 br=2 | // 正确：session scope fixture 用于只读资源
+373 | p=0 b=2 br=2 | @pytest.fixture(scope="session")
+374 | p=0 b=2 br=2 | def db_connection():
+375 | p=0 b=2 br=2 |     conn = create_connection(Config.get_db_config())
+376 | p=0 b=2 br=2 |     yield conn  # 只读连接，不存储可变状态
+377 | p=0 b=2 br=2 |     conn.close()
+378 | p=0 b=2 br=2 | 
+379 | p=0 b=2 br=2 | // 正确：并行测试时避免共享 scope 改值
+380 | p=0 b=2 br=2 | @pytest.fixture
+381 | p=0 b=2 br=2 | def isolated_data():
+382 | p=0 b=2 br=2 |     """每个测试函数独立数据，无共享状态"""
+383 | p=0 b=2 br=2 |     return {"id": random.randint(1, 10000)}  # 每次生成新数据
+384 | p=0 b=2 br=2 | 
+385 | p=0 b=2 br=2 | // 正确：测试间用深拷贝隔离
+386 | p=0 b=2 br=2 | def test_modify(test_data):
+387 | p=0 b=2 br=2 |     modified = copy.deepcopy(test_data)
+388 | p=0 b=2 br=2 |     modified["name"] = "changed"  # 只修改副本，不影响其他测试`,
+389 | p=0 b=2 br=2 | sion 改为 module 后无测试失败（说明之前有状态依赖）；copy.deepcopy 后不同测试看到不同数据。'
+390 | p=0 b=1 br=2 |     },
+391 | p=0 b=1 br=2 | 
+392 | p=0 b=1 br=2 |     // =====================
+393 | p=0 b=1 br=2 |     // 坑点6：11.3 yield与return、teardown失效（多个块）
+394 | p=0 b=1 br=2 |     // =====================
+395 | p=0 b=2 br=2 |     {
+396 | p=0 b=2 br=2 |       id: 6,
+397 | p=0 b=2 br=2 |       title: 'yield与return混用导致teardown永不执行',
+398 | p=0 b=2 br=2 |       chapter: '11.3',
+399 | p=1 b=2 br=2 |       blocks: (byChapter['11.3'] || []).filter(b =>
+400 | p=1 b=2 br=2 |     b.text.includes('yield') || b.text.includes('return') ||
+401 | p=1 b=2 br=2 |      b.text.includes('teardown') || b.text.includes('清理') ||
+402 | p=1 b=2 br=2 |   b.text.includes('rollback') || b.text.includes('close') ||
+403 | p=0 b=2 br=2 | ure') && (b.text.includes('不执行') || b.text.includes('漏写'))),
+404 | p=0 b=2 br=2 | 结束后才执行，测试失败时容易误解为"没执行"；fixture teardown 中的异常被忽略导致后续清理全部跳过。',
+405 | p=0 b=2 br=2 | xture 设计初衷的常见错误——开发者看到资源获取逻辑执行了，就默认清理也会执行，但 Python 语义并非如此。`,
+406 | p=0 b=2 br=2 | teardown 代码必须放在 yield 之后；teardown 中要加 try-except 防止异常掩盖原始错误。
+407 | p=0 b=2 br=2 | 
+408 | p=0 b=2 br=2 | // 错误写法：return 不触发 teardown
+409 | p=0 b=2 br=2 | @pytest.fixture
+410 | p=0 b=2 br=2 | def db():
+411 | p=0 b=2 br=2 |     conn = create_db()
+412 | p=0 b=2 br=2 |     return conn
+413 | p=0 b=2 br=2 |     # conn.close() 永远不执行！资源泄漏！
+414 | p=0 b=2 br=2 | 
+415 | p=0 b=2 br=2 | // 正确写法：yield 分离 setup 和 teardown
+416 | p=0 b=2 br=2 | @pytest.fixture
+417 | p=0 b=2 br=2 | def db():
+418 | p=0 b=2 br=2 |     conn = create_db()
+419 | p=0 b=2 br=2 |     yield conn  # yield 左侧：setup；yield 右侧：teardown
+420 | p=0 b=2 br=2 |     try:
+421 | p=0 b=2 br=2 |         conn.close()  # teardown：测试结束后执行
+422 | p=0 b=2 br=2 |     except Exception as e:
+423 | p=0 b=2 br=2 |         logger.error(f"teardown 失败: {e}")  # 防止掩盖原始错误
+424 | p=0 b=2 br=2 | 
+425 | p=0 b=2 br=2 | // 正确：数据库事务 fixture
+426 | p=0 b=2 br=2 | @pytest.fixture
+427 | p=0 b=2 br=2 | def db_transaction():
+428 | p=0 b=2 br=2 |     conn = get_connection()
+429 | p=0 b=2 br=2 |     conn.begin()
+430 | p=0 b=2 br=2 |     yield conn
+431 | p=0 b=2 br=2 |     try:
+432 | p=0 b=2 br=2 |         conn.rollback()  # 测试后回滚，保持数据库干净
+433 | p=0 b=2 br=2 |     finally:
+434 | p=0 b=2 br=2 |         conn.close()
+435 | p=0 b=2 br=2 | 
+436 | p=0 b=2 br=2 | // 正确：测试函数中的 try-finally 配合
+437 | p=0 b=2 br=2 | def test_create_order():
+438 | p=0 b=2 br=2 |     order_id = None
+439 | p=0 b=2 br=2 |     try:
+440 | p=0 b=2 br=2 |         order_id = api.create_order(...)
+441 | p=0 b=2 br=2 |        assert api.get_order(order_id)["status"] == "pending"
+442 | p=0 b=2 br=2 |     finally:
+443 | p=0 b=2 br=2 |         if order_id:
+444 | p=0 b=2 br=2 |             db.delete_order(order_id)  # 即使断言失败也清理`,
+445 | p=0 b=2 br=2 | n 确实执行了）；pytest 运行完所有测试后，已创建的临时文件/数据库连接数量为 0（通过日志或连接池统计验证）。'
+446 | p=0 b=1 br=2 |     },
+447 | p=0 b=1 br=2 | 
+448 | p=0 b=1 br=2 |     // =====================
+449 | p=0 b=1 br=2 |     // 坑点7：11.3 fixture依赖链与autouse陷阱（多个块）
+450 | p=0 b=1 br=2 |     // =====================
+451 | p=0 b=2 br=2 |     {
+452 | p=0 b=2 br=2 |       id: 7,
+453 | p=0 b=2 br=2 |       title: 'fixture依赖链断裂与autouse滥用',
+454 | p=0 b=2 br=2 |       chapter: '11.3',
+455 | p=1 b=2 br=2 |       blocks: (byChapter['11.3'] || []).filter(b =>
+456 | p=1 b=2 br=2 |     b.text.includes('autouse') || b.text.includes('循环依赖') ||
+457 | p=1 b=2 br=2 |        b.text.includes('依赖') || b.text.includes('params') ||
+458 | p=0 b=2 br=2 |        b.text.includes('scope') && b.text.includes('错误')) &&
+459 | p=0 b=2 br=2 |       !b.text.includes('状态污染') && !b.text.includes('yield'),
+460 | p=0 b=2 br=2 | est 禁止但报错信息不直观；params 参数化 fixture 的执行顺序与 fixture scope 混淆。',
+461 | p=0 b=2 br=2 | re 按自己的 scope 运行，被 parametrize 触发多次时依赖链会重复执行，这是设计如此而非 bug。`,
+462 | p=0 b=2 br=2 | scope→低 scope）；避免循环依赖，用独立 fixture 解耦；params 依赖链要理解重复执行是预期行为。
+463 | p=0 b=2 br=2 | 
+464 | p=0 b=2 br=2 | // 正确：autouse 只用于轻量操作
+465 | p=0 b=2 br=2 | @pytest.fixture(autouse=True)
+466 | p=0 b=2 br=2 | def log_test_name(request):
+467 | p=0 b=2 br=2 |     """每个测试前后记录日志，轻量操作"""
+468 | p=0 b=2 br=2 |     logger.info(f"开始: {request.node.name}")
+469 | p=0 b=2 br=2 |     yield
+470 | p=0 b=2 br=2 |     logger.info(f"结束: {request.node.name}")
+471 | p=0 b=2 br=2 | 
+472 | p=0 b=2 br=2 | // 正确：耗时操作用显式 fixture
+473 | p=0 b=2 br=2 | @pytest.fixture(scope="module")
+474 | p=0 b=2 br=2 | def browser():  # 非 autouse，测试需要时才声明
+475 | p=0 b=2 br=2 |     driver = webdriver.Chrome()
+476 | p=0 b=2 br=2 |     yield driver
+477 | p=0 b=2 br=2 |     driver.quit()
+478 | p=0 b=2 br=2 | 
+479 | p=0 b=2 br=2 | def test_ui(browser):  # 显式使用，职责清晰
+480 | p=0 b=2 br=2 |     browser.get("https://example.com")
+481 | p=0 b=2 br=2 | 
+482 | p=0 b=2 br=2 | // 正确：避免循环依赖，用独立基础 fixture 解耦
+483 | p=0 b=2 br=2 | @pytest.fixture(scope="session")
+484 | p=0 b=2 br=2 | def db_conn():
+485 | p=0 b=2 br=2 |     return create_db_pool()
+486 | p=0 b=2 br=2 | 
+487 | p=0 b=2 br=2 | @pytest.fixture
+488 | p=0 b=2 br=2 | def db_user(db_conn):  # function 依赖 session：OK
+489 | p=0 b=2 br=2 |     return create_user(db_conn)
+490 | p=0 b=2 br=2 | 
+491 | p=0 b=2 br=2 | @pytest.fixture
+492 | p=0 b=2 br=2 | def auth_token(db_conn):  # function 依赖 session：OK
+493 | p=0 b=2 br=2 |     return login(db_conn)
+494 | p=0 b=2 br=2 | 
+495 | p=0 b=2 br=2 | // 错误：session 依赖 function（禁止）
+496 | p=0 b=2 br=2 | @pytest.fixture(scope="session")
+497 | p=0 b=2 br=2 | def app_state(request):  # ❌ 错误：session 不能依赖 function
+498 | p=0 b=2 br=2 |     return request.getfixturevalue("user_session")
+499 | p=0 b=2 br=2 | 
+500 | p=0 b=2 br=2 | // 正确：params 参数化的执行顺序
+501 | p=0 b=2 br=2 | @pytest.fixture(params=["admin", "user"])
+502 | p=0 b=2 br=2 | def user_role(request):
+503 | p=0 b=2 br=2 |     return request.param  # 每次迭代独立，scope 仍为 function
+504 | p=0 b=2 br=2 | 
+505 | p=0 b=2 br=2 | @pytest.fixture(scope="module")
+506 | p=0 b=2 br=2 | def module_data(user_role):
+507 | p=0 b=2 br=2 |     # module fixture 只执行一次
+508 | p=0 b=2 br=2 |     # 但 user_role fixture 因为 parametrize 会执行 2 次
+509 | p=0 b=2 br=2 |  module_data 本身按 module scope 执行，不受 user_role parametrize 影响
+510 | p=0 b=2 br=2 |     return load_data(user_role)`,
+511 | p=0 b=2 br=2 | fixture not found"）；params 参数化测试中，每个参数分支的依赖 fixture 都被正确执行。'
+512 | p=0 b=1 br=2 |     },
+513 | p=0 b=1 br=2 | 
+514 | p=0 b=1 br=2 |     // =====================
+515 | p=0 b=1 br=2 |     // 坑点8：11.3 conftest.py作用域穿透（8个conftest块）
+516 | p=0 b=1 br=2 |     // =====================
+517 | p=0 b=2 br=2 |     {
+518 | p=0 b=2 br=2 |       id: 8,
+519 | p=0 b=2 br=2 |       title: 'conftest.py作用域穿透与钩子误用',
+520 | p=0 b=2 br=2 |       chapter: '11.3',
+521 | p=1 b=2 br=2 |       blocks: (byChapter['11.3'] || []).filter(b =>
+522 | p=1 b=2 br=2 |    b.text.includes('conftest') || b.text.includes('hook') ||
+523 | p=1 b=2 br=2 | ludes('pytest_configure') || b.text.includes('duplicate') ||
+524 | p=0 b=2 br=2 |         b.text.includes('钩子')),
+525 | p=0 b=2 br=2 | 父目录）；pytest_configure 中重复注册 marker；钩子函数写在普通 Python 文件中不生效。',
+526 | p=0 b=2 br=2 | ture 是覆盖而非合并——子目录的 fixture 完全替换父目录版本，没有任何继承关系，违背了很多开发者的直觉。`,
+527 | p=0 b=2 br=2 | 覆盖语义；钩子函数只能写在 conftest.py 中；marker 在 pytest.ini 中统一注册而非多处重复。
+528 | p=0 b=2 br=2 | 
+529 | p=0 b=2 br=2 | // 正确：测试子目录结构
+530 | p=0 b=2 br=2 | api_automation/
+531 | p=0 b=2 br=2 | ├── pytest.ini           # 全局配置（markers、testpaths）
+532 | p=0 b=2 br=2 | ├── conftest.py         # 根级 conftest（只放全局钩子，无 fixture 定义）
+533 | p=0 b=2 br=2 | ├── testcases/
+534 | p=0 b=2 br=2 |  ├── conftest.py     # 共享 fixtures（如 global_db, http_client）
+535 | p=0 b=2 br=2 | │   ├── api/
+536 | p=0 b=2 br=2 | │   │   └── conftest.py # 只放 api 模块特有的 fixtures（覆盖父级）
+537 | p=0 b=2 br=2 | │   └── ui/
+538 | p=0 b=2 br=2 | │       └── conftest.py # 只放 ui 模块特有的 fixtures
+539 | p=0 b=2 br=2 | └── common/
+540 | p=0 b=2 br=2 |     └── http_client.py  # 无 conftest，纯工具
+541 | p=0 b=2 br=2 | 
+542 | p=0 b=2 br=2 | // 正确：根级 conftest.py 只写钩子
+543 | p=0 b=2 br=2 | # conftest.py（项目根目录）
+544 | p=0 b=2 br=2 | def pytest_configure(config):
+545 | p=0 b=2 br=2 |     """全局钩子：注册 markers"""
+546 | p=0 b=2 br=2 |     config.addinivalue_line("markers", "smoke: 冒烟测试")
+547 | p=0 b=2 br=2 |     config.addinivalue_line("markers", "regression: 回归测试")
+548 | p=0 b=2 br=2 | 
+549 | p=0 b=2 br=2 | // 正确：子目录 conftest 扩展而非覆盖父级
+550 | p=0 b=2 br=2 | # testcases/conftest.py（父级）
+551 | p=0 b=2 br=2 | @pytest.fixture(scope="session")
+552 | p=0 b=2 br=2 | def base_url():
+553 | p=0 b=2 br=2 |     return "https://api.example.com"
+554 | p=0 b=2 br=2 | 
+555 | p=0 b=2 br=2 | # testcases/api/conftest.py（子级同名 fixture = 完全覆盖，非扩展）
+556 | p=0 b=2 br=2 | # 如果子级需要访问父级的 fixture，应通过不同名称区分，而非同名覆盖
+557 | p=0 b=2 br=2 | 
+558 | p=0 b=2 br=2 | // 正确：pytest_configure 只在一处注册
+559 | p=0 b=2 br=2 | # pytest.ini
+560 | p=0 b=2 br=2 | [pytest]
+561 | p=0 b=2 br=2 | markers =
+562 | p=0 b=2 br=2 |     smoke: 冒烟测试
+563 | p=0 b=2 br=2 | # 不要在 conftest.py 中重复注册同名 marker，否则报警告`,
+564 | p=0 b=2 br=2 | 子目录使用各自的 conftest fixtures；项目根 conftest 无 fixture 定义（只有钩子）。'
+565 | p=0 b=1 br=2 |     },
+566 | p=0 b=1 br=2 | 
+567 | p=0 b=1 br=2 |     // =====================
+568 | p=0 b=1 br=2 |     // 坑点9：11.3 setup/teardown与fixture混用（6个setup混用块）
+569 | p=0 b=1 br=2 |     // =====================
+570 | p=0 b=2 br=2 |     {
+571 | p=0 b=2 br=2 |       id: 9,
+572 | p=0 b=2 br=2 |       title: 'setup/teardown与fixture混用及scope误选',
+573 | p=0 b=2 br=2 |       chapter: '11.3',
+574 | p=1 b=2 br=2 |       blocks: (byChapter['11.3'] || []).filter(b =>
+575 | p=1 b=2 br=2 | cludes('setup_method') || b.text.includes('setup_module') ||
+576 | p=1 b=2 br=2 | | b.text.includes('setup') && b.text.includes('teardown') ||
+577 | p=0 b=2 br=2 | xt.includes('pytest.mark.skip') && b.text.includes('继承')) &&
+578 | p=0 b=2 br=2 | !b.text.includes('conftest') && !b.text.includes('autouse'),
+579 | p=0 b=2 br=2 | 不匹配的方法参数；setup_class 和 fixture(scope="class") 同时使用时执行顺序混乱。',
+580 | p=0 b=2 br=2 | 的测试"不受影响"是相对于错误隔离层面（pytest 进程不会崩溃），但从测试覆盖角度，整个测试运行已经受到了影响。`,
+581 | p=0 b=2 br=2 | own；避免混用；setup_class 中的 assert 要用 pytest.fail() 而非普通 assert。
+582 | p=0 b=2 br=2 | 
+583 | p=0 b=2 br=2 | // 推荐：全部使用 fixture
+584 | p=0 b=2 br=2 | @pytest.fixture(scope="module")
+585 | p=0 b=2 br=2 | def test_env():
+586 | p=0 b=2 br=2 |     """module 级资源准备，替代 setup_module"""
+587 | p=0 b=2 br=2 |     env = load_config()
+588 | p=0 b=2 br=2 |     yield env
+589 | p=0 b=2 br=2 |     cleanup(env)
+590 | p=0 b=2 br=2 | 
+591 | p=0 b=2 br=2 | @pytest.fixture
+592 | p=0 b=2 br=2 | def test_data():
+593 | p=0 b=2 br=2 |     """function 级数据，替代 setup_method"""
+594 | p=0 b=2 br=2 |     data = prepare_test_data()
+595 | p=0 b=2 br=2 |     yield data
+596 | p=0 b=2 br=2 |     cleanup_test_data(data)
+597 | p=0 b=2 br=2 | 
+598 | p=0 b=2 br=2 | // 正确：setup_method 参数不能省略
+599 | p=0 b=2 br=2 | class TestOrder:
+600 | p=0 b=2 br=2 |     def setup_method(self, method):
+601 | p=0 b=2 br=2 |         """pytest 自动传入 method 对象，不能省略"""
+602 | p=0 b=2 br=2 |         self.client = OrderClient()
+603 | p=0 b=2 br=2 |         self.method_name = method.__name__
+604 | p=0 b=2 br=2 | 
+605 | p=0 b=2 br=2 | // 正确：setup_class 中使用 pytest.fail 而非普通 assert
+606 | p=0 b=2 br=2 | @classmethod
+607 | p=0 b=2 br=2 | def setup_class(cls):
+608 | p=0 b=2 br=2 |     if not check_prerequisites():
+609 | p=0 b=2 br=2 |         pytest.fail("前置条件不满足，跳过整个测试类")
+610 | p=0 b=2 br=2 |    # 不用普通 assert，普通 assert 失败后 teardown_class 仍执行，但后续测试行为不确定
+611 | p=0 b=2 br=2 | 
+612 | p=0 b=2 br=2 | // 错误：不要同时用 setup_class 和 fixture(scope="class")
+613 | p=0 b=2 br=2 | class TestOrder:
+614 | p=0 b=2 br=2 |     @classmethod
+615 | p=0 b=2 br=2 |     def setup_class(cls):
+616 | p=0 b=2 br=2 |         cls.client = OrderClient()  # 一种方式
+617 | p=0 b=2 br=2 |         ...
+618 | p=0 b=2 br=2 |     # 如果再用 @pytest.fixture(scope="class")，执行顺序混乱
+619 | p=0 b=2 br=2 | 
+620 | p=0 b=2 br=2 | // 正确：统一用 fixture
+621 | p=0 b=2 br=2 | @pytest.fixture(scope="class")
+622 | p=0 b=2 br=2 | def order_client():
+623 | p=0 b=2 br=2 |     client = OrderClient()
+624 | p=0 b=2 br=2 |     yield client
+625 | p=0 b=2 br=2 |     client.close()
+626 | p=0 b=2 br=2 | 
+627 | p=0 b=2 br=2 | class TestOrder:
+628 | p=0 b=2 br=2 |     def test_create(self, order_client):
+629 | p=0 b=2 br=2 |         ...`,
+630 | p=0 b=2 br=2 | SSED/FAILED；fixture scope 和 setup/teardown 不同时存在时无隐式执行顺序问题。'
+631 | p=0 b=1 br=2 |     },
+632 | p=0 b=1 br=2 | 
+633 | p=0 b=1 br=2 |     // =====================
+634 | p=0 b=1 br=2 |     // 坑点10：11.4 参数化、标记与环境配置（16个块）
+635 | p=0 b=1 br=2 |     // =====================
+636 | p=0 b=2 br=2 |     {
+637 | p=0 b=2 br=2 |       id: 10,
+638 | p=0 b=2 br=2 |       title: '数据驱动参数化与环境配置陷阱',
+639 | p=0 b=2 br=2 |       chapter: '11.4',
+643 | p=0 b=2 br=2 |       ],
+644 | p=0 b=2 br=2 | --strict-markers 缺失导致标记拼写错误被静默忽略；parametrize 组合爆炸导致 CI 超时。',
+645 | p=0 b=2 br=2 | rk.parametrize 装饰器默认做笛卡尔积，10×10=100 个实例，100×100=10000 个实例。`,
+646 | p=0 b=2 br=2 | sig 编码；环境变量加显式验证；数据加载后立即校验非空；--strict-markers 强制注册；参数化加超时限制。
+647 | p=0 b=2 br=2 | 
+648 | p=0 b=2 br=2 | // 正确：YAML 安全加载
+649 | p=0 b=2 br=2 | with open(self.yaml_file) as f:
+650 | p=0 b=2 br=2 |   self._data = yaml.safe_load(f)  # 禁止解析 !!python/object 等标签
+651 | p=0 b=2 br=2 | 
+652 | p=0 b=2 br=2 | // 正确：CSV 处理 BOM
+653 | p=0 b=2 br=2 | file, "r", encoding="utf-8-sig") as f:  # utf-8-sig 自动去掉 BOM
+654 | p=0 b=2 br=2 |     reader = csv.DictReader(f)
+655 | p=0 b=2 br=2 |     ...
+656 | p=0 b=2 br=2 | 
+657 | p=0 b=2 br=2 | // 正确：CSV 跳过空行
+658 | p=0 b=2 br=2 | for row in reader:
+659 | p=0 b=2 br=2 |     if not any(row.values()):  # 跳过全空行
+660 | p=0 b=2 br=2 |         continue
+661 | p=0 b=2 br=2 |     ...
+662 | p=0 b=2 br=2 | 
+663 | p=0 b=2 br=2 | // 正确：数据加载后立即校验
+664 | p=0 b=2 br=2 | data = yaml.safe_load(f)
+665 | p=0 b=2 br=2 | login_cases = data.get("login_cases", [])
+666 | p=0 b=2 br=2 | "数据文件 {file_path} 中未找到 login_cases，当前键: {list(data.keys())}"
+667 | p=0 b=2 br=2 | 
+668 | p=0 b=2 br=2 | // 正确：token 注入前验证
+669 | p=0 b=2 br=2 | def _inject_auth(self, headers):
+670 | p=0 b=2 br=2 |     token = self.token_manager.get_token()
+671 | p=0 b=2 br=2 |     if token:
+672 | p=0 b=2 br=2 |         headers["Authorization"] = f"Bearer {token}"
+673 | p=0 b=2 br=2 |     # 不加 else，保持 headers 中无 Authorization 头（由服务器决定是否需要）
+674 | p=0 b=2 br=2 |     return headers
+675 | p=0 b=2 br=2 | 
+676 | p=0 b=2 br=2 | // 正确：pytest.ini 启用 strict-markers
+677 | p=0 b=2 br=2 | [pytest]
+678 | p=0 b=2 br=2 | addopts = --strict-markers
+679 | p=0 b=2 br=2 | 
+680 | p=0 b=2 br=2 | // 正确：参数化加超时和数量限制
+681 | p=0 b=2 br=2 | @pytest.mark.parametrize("a", range(100))
+682 | p=0 b=2 br=2 | @pytest.mark.parametrize("b", range(10))  # 10×100=1000，可接受
+683 | p=0 b=2 br=2 | 00×100=10000，用 @pytest.mark.parametrize("a,b", [...]) 手动组合控制
+684 | p=0 b=2 br=2 | @pytest.mark.timeout(300)  # 每个参数化实例最多 300 秒`,
+685 | p=0 b=2 br=2 | ；YAML 键名故意拼错时测试收集阶段报错而非静默通过；pytest -m smko（有拼写错误）报错而非静默零结果。'
+686 | p=0 b=1 br=2 |     },
+687 | p=0 b=1 br=2 | 
+688 | p=0 b=1 br=2 |     // =====================
+689 | p=0 b=1 br=2 |     // 坑点11：11.5 数据库连接与事务（11个相关块）
+690 | p=0 b=1 br=2 |     // =====================
+691 | p=0 b=2 br=2 |     {
+692 | p=0 b=2 br=2 |       id: 11,
+693 | p=0 b=2 br=2 |       title: '数据库连接泄漏与事务未回滚',
+694 | p=0 b=2 br=2 |       chapter: '11.5',
+695 | p=1 b=2 br=2 |       blocks: (byChapter['11.5'] || []).filter(b =>
+696 | p=1 b=2 br=2 |  b.text.includes('commit') || b.text.includes('rollback') ||
+697 | p=1 b=2 br=2 |    b.text.includes('autocommit') || b.text.includes('连接') ||
+698 | p=1 b=2 br=2 |   b.text.includes('事务') || b.text.includes('transaction') ||
+699 | p=1 b=2 br=2 |     b.text.includes('with') && b.text.includes('context') ||
+700 | p=0 b=2 br=2 |     b.text.includes('DictCursor') || b.text.includes('元组')),
+701 | p=0 b=2 br=2 | n scope 事务导致跨测试污染；with transaction() 中 except 吞异常导致事务仍然提交。',
+702 | p=0 b=2 br=2 | 滚——但如果 except 块捕获了异常并不再 raise，with 块就是"正常退出"，导致本应回滚的事务被提交。`,
+703 | p=0 b=2 br=2 | th 块以触发回滚；fixture 使用 function scope 事务；用 try-finally 确保连接关闭。
+704 | p=0 b=2 br=2 | 
+705 | p=0 b=2 br=2 | // 正确：显式关闭 autocommit，使用事务上下文管理器
+706 | p=0 b=2 br=2 | conn = pymysql.connect(..., autocommit=False)  # 必须显式关闭自动提交
+707 | p=0 b=2 br=2 | 
+708 | p=0 b=2 br=2 | @contextmanager
+709 | p=0 b=2 br=2 | def transaction(self):
+710 | p=0 b=2 br=2 |     try:
+711 | p=0 b=2 br=2 |         yield self
+712 | p=0 b=2 br=2 |         self.connection.commit()  # 正常退出：提交
+713 | p=0 b=2 br=2 |     except Exception as e:
+714 | p=0 b=2 br=2 |         self.connection.rollback()  # 异常退出：回滚
+715 | p=0 b=2 br=2 |         raise  # 必须重新抛出！否则 with 块正常退出仍会提交
+716 | p=0 b=2 br=2 | 
+717 | p=0 b=2 br=2 | // 正确：使用事务 fixture
+718 | p=0 b=2 br=2 | @pytest.fixture(scope="function")
+719 | p=0 b=2 br=2 | def db_transaction():
+720 | p=0 b=2 br=2 |     conn = get_connection()
+721 | p=0 b=2 br=2 |     conn.autocommit(False)
+722 | p=0 b=2 br=2 |     yield conn
+723 | p=0 b=2 br=2 |     try:
+724 | p=0 b=2 br=2 |         conn.commit()
+725 | p=0 b=2 br=2 |     except:
+726 | p=0 b=2 br=2 |         conn.rollback()
+727 | p=0 b=2 br=2 |     finally:
+728 | p=0 b=2 br=2 |         conn.close()
+729 | p=0 b=2 br=2 | 
+730 | p=0 b=2 br=2 | // 正确：with 块中的异常必须传播出去
+731 | p=0 b=2 br=2 | with db.transaction():
+732 | p=0 b=2 br=2 |     db.execute("INSERT ...")
+733 | p=0 b=2 br=2 |     db.execute("UPDATE ...")
+734 | p=0 b=2 br=2 |     raise RuntimeError("业务错误")  # 异常必须抛出，不能被 except 吞掉
+735 | p=0 b=2 br=2 | # RuntimeError 传播出 with 块 → 自动 rollback
+736 | p=0 b=2 br=2 | 
+737 | p=0 b=2 br=2 | // 错误：吞掉异常导致事务提交！
+738 | p=0 b=2 br=2 | with db.transaction():
+739 | p=0 b=2 br=2 |     db.execute("INSERT ...")
+740 | p=0 b=2 br=2 |     try:
+741 | p=0 b=2 br=2 |         do_something()
+742 | p=0 b=2 br=2 |     except:
+743 | p=0 b=2 br=2 |         pass  # ❌ 异常被吞！with 块正常退出 → 自动 commit！
+744 | p=0 b=2 br=2 | 
+745 | p=0 b=2 br=2 | // 正确：异常传播
+746 | p=0 b=2 br=2 | with db.transaction():
+747 | p=0 b=2 br=2 |     db.execute("INSERT ...")
+748 | p=0 b=2 br=2 |     do_something()  # 如果这里抛异常，自动 rollback
+749 | p=0 b=2 br=2 |     # 如果需要捕获并记录，再重新抛出
+750 | p=0 b=2 br=2 |     try:
+751 | p=0 b=2 br=2 |         do_something()
+752 | p=0 b=2 br=2 |     except Exception as e:
+753 | p=0 b=2 br=2 |         logger.error(f"业务异常: {e}")
+754 | p=0 b=2 br=2 |         raise  # 重新抛出，触发 rollback`,
+755 | p=0 b=2 br=2 | 回滚）；连接池在测试结束后无泄漏（连接数回到初始值）；多次运行后数据库中无孤儿记录（清理 fixture 正常工作）。'
+756 | p=0 b=1 br=2 |     },
+757 | p=0 b=1 br=2 | 
+758 | p=0 b=1 br=2 |     // =====================
+759 | p=0 b=1 br=2 |     // 坑点12：11.5 数据库断言与多表校验（11个相关块）
+760 | p=0 b=1 br=2 |     // =====================
+761 | p=0 b=2 br=2 |     {
+762 | p=0 b=2 br=2 |       id: 12,
+763 | p=0 b=2 br=2 |       title: '数据库断言缺失与多表一致性校验陷阱',
+764 | p=0 b=2 br=2 |       chapter: '11.5',
+765 | p=1 b=2 br=2 |       blocks: (byChapter['11.5'] || []).filter(b =>
+766 | p=2 b=2 br=2 | '数据库') && (b.text.includes('验证') || b.text.includes('校验') ||
+767 | p=2 b=2 br=2 |         b.text.includes('只验证') || b.text.includes('不验证') ||
+768 | p=1 b=2 br=2 |         b.text.includes('断言')) ||
+769 | p=1 b=2 br=2 |         b.text.includes('外键') || b.text.includes('金额') ||
+770 | p=1 b=2 br=2 |         b.text.includes('浮点') || b.text.includes('日志') ||
+771 | p=1 b=2 br=2 |        b.text.includes('日志链') || b.text.includes('order') ||
+772 | p=1 b=2 br=2 |       b.text.includes('fixture') && b.text.includes('清理') ||
+773 | p=0 b=2 br=2 | !b.text.includes('commit') && !b.text.includes('rollback')),
+774 | p=0 b=2 br=2 | 表金额校验时浮点数用 == 直接比较失败；只检查主表存在不检查外键关联导致幽灵订单；日志链不完整（状态跳跃）被忽略。',
+775 | p=0 b=2 br=2 | ending 直接到 completed，跳过了 paid）是业务 bug，但如果没有验证日志链，就会漏掉这种缺陷。`,
+776 | p=0 b=2 br=2 | 后查询；fixture teardown 清理测试数据；金额用整数（分）或容差比较；检查外键关联；验证状态流转的连续性。
+777 | p=0 b=2 br=2 | 
+778 | p=0 b=2 br=2 | // 正确：双重验证（接口 + 数据库）
+779 | p=0 b=2 br=2 | def test_update_email():
+780 | p=0 b=2 br=2 |     # 前置查询
+781 | p=0 b=2 br=2 |  db.fetch_one("SELECT email FROM users WHERE id=%s", (uid,))
+782 | p=0 b=2 br=2 |     old_email = user_before["email"]
+783 | p=0 b=2 br=2 | 
+784 | p=0 b=2 br=2 |     # 接口调用
+785 | p=0 b=2 br=2 |     resp = user_api.update_email(uid, "new@test.com")
+786 | p=0 b=2 br=2 |     assert resp["code"] == 0  # 接口层断言
+787 | p=0 b=2 br=2 | 
+788 | p=0 b=2 br=2 |     # 后置查询（与前置用同一连接）
+789 | p=0 b=2 br=2 |  db.fetch_one("SELECT email FROM users WHERE id=%s", (uid,))
+790 | p=0 b=2 br=2 |     assert user_after["email"] == "new@test.com"  # 数据库层断言
+791 | p=0 b=2 br=2 | 
+792 | p=0 b=2 br=2 | // 正确：测试数据 fixture 自动清理
+793 | p=0 b=2 br=2 | @pytest.fixture
+794 | p=0 b=2 br=2 | def test_order(db):
+795 | p=0 b=2 br=2 | d = db.insert("orders", {"user_id": 1, "status": "pending"})
+796 | p=0 b=2 br=2 |     yield order_id
+797 | p=0 b=2 br=2 |    db.execute("DELETE FROM orders WHERE id=%s", (order_id,))
+798 | p=0 b=2 br=2 | 
+799 | p=0 b=2 br=2 | // 正确：金额用整数比较（分）
+800 | p=0 b=2 br=2 | amount_yuan = 99.99
+801 | p=0 b=2 br=2 | amount_fen = int(amount_yuan * 100)  # 9999 分
+802 | p=0 b=2 br=2 | assert order["amount_fen"] == amount_fen
+803 | p=0 b=2 br=2 | 
+804 | p=0 b=2 br=2 | // 或使用容差比较
+805 | p=0 b=2 br=2 | assert abs(order["amount"] - expected_amount) < 0.001
+806 | p=0 b=2 br=2 | 
+807 | p=0 b=2 br=2 | // 正确：检查外键关联
+808 | p=0 b=2 br=2 | for order in orders:
+809 | p=0 b=2 br=2 | one("SELECT id FROM users WHERE id=%s", (order["user_id"],))
+810 | p=0 b=2 br=2 | 订单: order_id={order['id']} 的 user_id={order['user_id']} 不存在"
+811 | p=0 b=2 br=2 | 
+812 | p=0 b=2 br=2 | // 正确：验证日志链完整性
+813 | p=0 b=3 br=2 | VALID_TRANSITIONS = {
+814 | p=0 b=3 br=2 |     "pending": ["paid"],
+815 | p=0 b=3 br=2 |     "paid": ["shipped", "refunded"],
+816 | p=0 b=3 br=2 |     "shipped": ["delivered"],
+817 | p=0 b=2 br=2 | }
+818 | p=0 b=2 br=2 | for i in range(len(logs) - 1):
+819 | p=0 b=2 br=2 |     old_status = logs[i]["new_status"]
+820 | p=0 b=2 br=2 |     new_status = logs[i+1]["new_status"]
+821 | p=0 b=2 br=2 |     assert new_status in VALID_TRANSITIONS[old_status], \
+822 | p=0 b=2 br=2 |         f"非法状态跳跃: {old_status} -> {new_status}"`,
+823 | p=0 b=2 br=2 | 测试应检测到；浮点数金额比较在边界值（如 0.1+0.2）时不因精度问题失败；多次运行测试套件后数据库中无脏数据残留。'
+824 | p=0 b=1 br=2 |     },
+825 | p=0 b=1 br=2 | 
+826 | p=0 b=1 br=2 |     // =====================
+827 | p=0 b=1 br=2 |     // 坑点13：11.6 Allure装饰器与附件陷阱（9个相关块）
+828 | p=0 b=1 br=2 |     // =====================
+829 | p=0 b=2 br=2 |     {
+830 | p=0 b=2 br=2 |       id: 13,
+831 | p=0 b=2 br=2 |       title: 'Allure装饰器误用与附件编码陷阱',
+832 | p=0 b=2 br=2 |       chapter: '11.6',
+833 | p=1 b=2 br=2 |       blocks: (byChapter['11.6'] || []).filter(b =>
+834 | p=1 b=2 br=2 |     b.text.includes('step') || b.text.includes('feature') ||
+835 | p=1 b=2 br=2 |     b.text.includes('story') || b.text.includes('attach') ||
+836 | p=1 b=2 br=2 | .text.includes('title') || b.text.includes('environment') ||
+837 | p=1 b=2 br=2 |    b.text.includes('import') || b.text.includes('base64') ||
+838 | p=1 b=2 br=2 |     b.text.includes('Response') || b.text.includes('PNG') ||
+839 | p=0 b=2 br=2 |         b.text.includes('装饰器')),
+840 | p=0 b=2 br=2 | ponse 对象而非字典导致附件内容无结构；原始代码缺少 os 和 datetime 导入导致 NameError。',
+841 | p=0 b=2 br=2 |  调用 str(response) 得到的是类似 "<Response [200]>" 的对象描述，而非结构化数据。`,
+842 | p=0 b=2 br=2 | .properties 必须全小画；allure.attach 先提取 Response 字段为字典；补充所有缺失导入。
+843 | p=0 b=2 br=2 | 
+844 | p=0 b=2 br=2 | // 正确：装饰器用于顶层函数
+845 | p=0 b=2 br=2 | @allure.step("准备测试数据")
+846 | p=0 b=2 br=2 | def prepare_data():
+847 | p=0 b=2 br=2 |     ...
+848 | p=0 b=2 br=2 | 
+849 | p=0 b=2 br=2 | @allure.step("执行登录")
+850 | p=0 b=2 br=2 | def do_login(username, password):
+851 | p=0 b=2 br=2 |     ...
+852 | p=0 b=2 br=2 | 
+853 | p=0 b=2 br=2 | // 正确：上下文管理器用于测试函数内部
+854 | p=0 b=2 br=2 | def test_login():
+855 | p=0 b=2 br=2 |     with allure.step("准备测试数据"):
+856 | p=0 b=2 br=2 |     credentials = {"username": "admin", "password": "wrong"}
+857 | p=0 b=2 br=2 |     with allure.step("执行登录"):
+858 | p=0 b=2 br=2 |         resp = api.login(**credentials)
+859 | p=0 b=2 br=2 |     with allure.step("验证失败"):
+860 | p=0 b=2 br=2 |         assert resp["code"] == 401
+861 | p=0 b=2 br=2 | 
+862 | p=0 b=2 br=2 | // 正确：attachment_type 必须用枚举
+863 | p=0 b=2 br=2 | ttach(json.dumps(data), "响应详情", allure.attachment_type.JSON)
+864 | p=0 b=2 br=2 | # 不是 allure.attachment_type("JSON")，更不是 "JSON"
+865 | p=0 b=2 br=2 | 
+866 | p=0 b=2 br=2 | // 正确：environment.properties 必须全小画
+867 | p=0 b=2 br=2 | nment.properties（不是 Environment.properties 或 env.properties）
+868 | p=0 b=2 br=2 | = os.path.join(allure_results_dir, "environment.properties")
+869 | p=0 b=2 br=2 | with open(env_file, "w") as f:
+870 | p=0 b=2 br=2 |     f.write(f"ENV={Config.ENV}\\n")
+871 | p=0 b=2 br=2 | 
+872 | p=0 b=2 br=2 | // 正确：从 Response 对象提取字段后附加
+873 | p=0 b=2 br=2 | def log_response(resp: requests.Response):
+874 | p=1 b=2 br=2 |     allure.attach(
+875 | p=2 b=3 br=2 |         json.dumps({
+876 | p=2 b=3 br=2 |             "status_code": resp.status_code,
+877 | p=2 b=3 br=2 | nt-Type", "").startswith("application/json") else resp.text,
+878 | p=2 b=3 br=2 |            "elapsed_ms": resp.elapsed.total_seconds() * 1000
+879 | p=1 b=2 br=2 |         }, ensure_ascii=False),
+880 | p=1 b=2 br=2 |         "API 响应",
+881 | p=1 b=2 br=2 |         allure.attachment_type.JSON
+882 | p=0 b=2 br=2 |     )
+883 | p=0 b=2 br=2 | 
+884 | p=0 b=2 br=2 | // 正确：补充缺失导入
+885 | p=0 b=2 br=2 | import os
+886 | p=0 b=2 br=2 | om datetime import datetime  # 不要只写 datetime.now()，而不在顶部导入`,
+887 | p=0 b=2 br=2 |  JSON（带语法高亮）而非乱码；import os 和 import datetime 不再报 NameError。'
+888 | p=0 b=1 br=2 |     },
+889 | p=0 b=1 br=2 | 
+890 | p=0 b=1 br=2 |     // =====================
+891 | p=0 b=1 br=2 |     // 坑点14：11.6 Allure安装与报告生成陷阱（9个相关块）
+892 | p=0 b=1 br=2 |     // =====================
+893 | p=0 b=2 br=2 |     {
+894 | p=0 b=2 br=2 |       id: 14,
+895 | p=0 b=2 br=2 |       title: 'Allure安装缺失与报告生成配置错误',
+896 | p=0 b=2 br=2 |       chapter: '11.6',
+897 | p=1 b=2 br=2 |       blocks: (byChapter['11.6'] || []).filter(b =>
+898 | p=2 b=2 br=2 |      b.text.includes('allure') && (b.text.includes('CLI') ||
+899 | p=2 b=2 br=2 |   b.text.includes('serve') || b.text.includes('generate') ||
+900 | p=2 b=2 br=2 |  b.text.includes('alluredir') || b.text.includes('clean') ||
+901 | p=2 b=2 br=2 | .includes('results_dir') || b.text.includes('report_dir') ||
+902 | p=1 b=2 br=2 |         b.text.includes('时间戳') || b.text.includes('链接')),
+903 | p=1 b=2 br=2 | JSON 被当作 HTML 写入报错；时间戳目录导致 CI 报告链接每次都变；allure open 打在空报告上。`,
+904 | p=1 b=2 br=2 | N 文件到结果目录，两次运行会产生重复结果，导致报告中出现"幽灵测试"（第一次运行的结果 + 第二次未运行的测试）。`,
+905 | p=1 b=2 br=2 | edir 和 --clean-alluredir；CI 中使用固定目录名而非时间戳；先 generate 再 open。
+906 | p=1 b=2 br=2 | 
+907 | p=1 b=2 br=2 | // 正确：同时安装两端
+908 | p=1 b=2 br=2 | # Python 插件
+909 | p=1 b=2 br=2 | pip install allure-pytest
+910 | p=1 b=2 br=2 | 
+911 | p=1 b=2 br=2 | # CLI（Windows）
+912 | p=1 b=2 br=2 | scoop install allure
+913 | p=1 b=2 br=2 | # Mac
+914 | p=1 b=2 br=2 | brew install allure
+915 | p=1 b=2 br=2 | # 验证
+916 | p=1 b=2 br=2 | allure --version  # 必须输出版本号才算安装成功
+917 | p=1 b=2 br=2 | 
+918 | p=1 b=2 br=2 | // 正确：pytest.ini 配置
+919 | p=1 b=2 br=2 | [pytest]
+920 | p=1 b=2 br=2 | addopts =
+921 | p=1 b=2 br=2 |     --alluredir=reports/allure/results
+922 | p=1 b=2 br=2 |     --clean-alluredir  # 每次运行前清空旧结果
+923 | p=1 b=2 br=2 | 
+924 | p=1 b=2 br=2 | // 正确：CI 中用固定目录（不用时间戳）
+925 | p=1 b=2 br=2 |  = "reports/allure/results"  # 固定目录，--clean-alluredir 保证每次干净
+926 | p=1 b=2 br=2 | report_dir = "reports/allure/html"
+927 | p=1 b=2 br=2 | 
+928 | p=1 b=2 br=2 | // 错误：时间戳目录（CI 链接每次变）
+929 | p=1 b=2 br=2 | ts_dir = f"reports/allure/results/{timestamp}"  # ❌ CI 链接不稳定
+930 | p=1 b=2 br=2 | 
+931 | p=1 b=2 br=2 | // 正确：run.py 完整流程
+932 | p=1 b=2 br=2 | def run_tests_and_generate():
+933 | p=1 b=2 br=2 |     results = "reports/allure/results"
+934 | p=1 b=2 br=2 |     html = "reports/allure/html"
+935 | p=1 b=2 br=2 |     os.makedirs(results, exist_ok=True)
+936 | p=1 b=2 br=2 |     # 运行 pytest（--clean-alluredir 自动清空）
+937 | p=1 b=2 br=2 | .run(["pytest", "-v", f"--alluredir={results}"], check=True)
+938 | p=1 b=2 br=2 |     # 生成 HTML
+939 | p=1 b=2 br=2 | e", "generate", results, "-o", html, "--clean"], check=True)
+940 | p=1 b=2 br=2 |     print(f"报告: {html}/index.html")
+941 | p=1 b=2 br=2 | 
+942 | p=1 b=2 br=2 | // 使用顺序：先有 JSON 结果才能 serve/generate
+943 | p=1 b=2 br=2 | # 正确：pytest → allure serve/generate
+944 | p=1 b=2 br=2 | # 错误：直接 allure serve 空目录`,
+945 | p=1 b=2 br=2 | edir 生效）；CI 报告链接稳定（无时间戳）；allure open 打开的是完整报告（包含测试列表和统计数据）。'
+946 | p=1 b=1 br=2 |     },
+947 | p=1 b=1 br=2 | 
+948 | p=1 b=1 br=2 |     // =====================
+949 | p=1 b=1 br=2 |     // 坑点15：11.7 完整项目实战（12个块）
+950 | p=1 b=1 br=2 |     // =====================
+951 | p=1 b=2 br=2 |     {
+952 | p=1 b=2 br=2 |       id: 15,
+953 | p=1 b=2 br=2 |       title: 'CI流水线中路径配置与依赖管理陷阱',
+954 | p=1 b=2 br=2 |       chapter: '11.7',
+955 | p=1 b=2 br=2 |       blocks: byChapter['11.7'] || [],
+956 | p=1 b=2 br=2 | 失败；--strict-markers 缺失导致标记拼写错误静默跳过；addopts 参数被命令行覆盖导致意外行为。',
+957 | p=1 b=2 br=2 | eeze 输出里真正需要的直接依赖可能只有 20 个，其余 980 个是传递依赖——版本由上级包决定，不应人为锁定。`,
+958 | p=1 b=2 br=2 | ；使用 pipreqs 或手动维护直接依赖；pytest.ini 用 glob 模式而非正则；严格配置 markers。
+959 | p=1 b=2 br=2 | 
+960 | p=1 b=2 br=2 | // 正确：run.py 在项目根目录
+961 | p=1 b=2 br=2 | # run.py 始终放在项目根目录
+962 | p=1 b=2 br=2 | project_root = os.path.dirname(os.path.abspath(__file__))
+963 | p=1 b=2 br=2 | sys.path.insert(0, project_root)  # 将项目根目录加入搜索路径
+964 | p=1 b=2 br=2 | 
+965 | p=1 b=2 br=2 | // 正确：环境变量值校验
+966 | p=1 b=2 br=2 | env = os.getenv("TEST_ENV", "dev")
+967 | p=1 b=2 br=2 | VALID_ENVS = {"dev", "test", "smoke", "staging"}
+968 | p=1 b=2 br=2 | if env not in VALID_ENVS:
+969 | p=1 b=2 br=2 | ogger.warning(f"未知 TEST_ENV={env}，使用 dev。有效值: {VALID_ENVS}")
+970 | p=1 b=2 br=2 |     env = "dev"
+971 | p=1 b=2 br=2 | assert env in VALID_ENVS, f"TEST_ENV 必须为 {VALID_ENVS} 之一"
+972 | p=1 b=2 br=2 | 
+973 | p=1 b=2 br=2 | // 正确：检查退出码并传递给 CI
+974 | p=1 b=2 br=2 | def main():
+975 | p=1 b=2 br=2 |     exit_code = pytest.main(args)
+976 | p=1 b=2 br=2 |     if exit_code != 0:
+977 | p=1 b=2 br=2 |         logger.error(f"测试失败，退出码: {exit_code}")
+978 | p=1 b=2 br=2 |     return exit_code
+979 | p=1 b=2 br=2 | 
+980 | p=1 b=2 br=2 | if __name__ == "__main__":
+981 | p=1 b=2 br=2 |     exit(main())  # 将退出码传递给操作系统，CI 据此判断构建结果
+982 | p=1 b=2 br=2 | 
+983 | p=1 b=2 br=2 | // 正确：手动维护直接依赖（而非 pip freeze 全量）
+984 | p=1 b=2 br=2 | # requirements.txt（只写直接依赖）
+985 | p=1 b=2 br=2 | pytest==7.4.3
+986 | p=1 b=2 br=2 | requests==2.31.0
+987 | p=1 b=2 br=2 | pymysql==1.1.0
+988 | p=1 b=2 br=2 | allure-pytest==2.13.2
+989 | p=1 b=2 br=2 | pyyaml==6.0.1
+990 | p=1 b=2 br=2 | loguru==0.7.2
+991 | p=1 b=2 br=2 | 
+992 | p=1 b=2 br=2 | # 生成方式：使用 pipreqs 从源码分析直接依赖
+993 | p=1 b=2 br=2 | pip install pipreqs
+994 | p=1 b=2 br=2 | pipreqs ./ --force  # 分析 import 语句，推断直接依赖
+995 | p=1 b=2 br=2 | 
+996 | p=1 b=2 br=2 | // 正确：pytest.ini glob 模式
+997 | p=1 b=2 br=2 | [pytest]
+998 | p=1 b=2 br=2 | python_files = test_*.py *_test.py  # glob，不是正则
+999 | p=1 b=2 br=2 | markers =
+1000 | p=1 b=2 br=2 |     smoke: 冒烟测试
+1001 | p=1 b=2 br=2 |     regression: 回归测试
+1002 | p=1 b=2 br=2 | addopts = -v --tb=short --strict-markers  # 启用严格模式
+1003 | p=1 b=2 br=2 | 
+1004 | p=1 b=2 br=2 | // 正确：addopts 理解其可覆盖性
+1005 | p=1 b=2 br=2 | # pytest.ini
+1006 | p=1 b=2 br=2 | addopts = -v --tb=short
+1007 | p=1 b=2 br=2 | # 命令行 pytest -v --tb=long 会覆盖 --tb=short
+1008 | p=1 b=2 br=2 | # 这是预期行为，要认识到配置是"默认值"而非"固定值"`,
+1009 | p=1 b=2 br=2 | nts.txt 行数少于 50 行（不含传递依赖）；pytest --strict-markers 对未注册标记报错。'
+1010 | p=1 b=1 br=2 |     }

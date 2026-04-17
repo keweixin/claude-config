@@ -1,0 +1,18 @@
+{
+  "version": 1,
+  "entries": [
+    {
+      "sessionId": "d86b3d24-941e-4141-98d0-2b0ae4a1a270",
+      "fullPath": "C:\\Users\\Administrator\\.claude\\projects\\d--biyelunwen\\d86b3d24-941e-4141-98d0-2b0ae4a1a270.jsonl",
+      "fileMtime": 1770135534771,
+      "firstPrompt": "生成测试文件",
+      "messageCount": 38,
+      "created": "2026-02-03T15:49:31.614Z",
+      "modified": "2026-02-03T16:18:54.746Z",
+      "gitBranch": "",
+      "projectPath": "d:\\biyelunwen",
+      "isSidechain": false
+    }
+  ],
+  "originalPath": "d:\\biyelunwen"
+}

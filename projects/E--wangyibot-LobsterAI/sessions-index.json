@@ -1,0 +1,29 @@
+{
+  "version": 1,
+  "entries": [
+    {
+      "sessionId": "d376945b-ea8b-4c7a-bfcf-8ad45052a2d6",
+      "fullPath": "C:\\Users\\Administrator\\.claude\\projects\\E--wangyibot-LobsterAI\\d376945b-ea8b-4c7a-bfcf-8ad45052a2d6.jsonl",
+      "fileMtime": 1771983178924,
+      "firstPrompt": "Generate a short, clear title (max 50 chars) for this conversation based on the user input below. IMPORTANT: The title MUST be in the SAME language as the user input. If user writes in Chinese, output…",
+      "messageCount": 2,
+      "created": "2026-02-25T01:32:53.675Z",
+      "modified": "2026-02-25T01:32:58.874Z",
+      "gitBranch": "",
+      "projectPath": "E:\\wangyibot\\LobsterAI",
+      "isSidechain": false
+    },
+    {
+      "sessionId": "56f073f1-fef6-400a-8fd8-f0db502bcaf5",
+      "fullPath": "C:\\Users\\Administrator\\.claude\\projects\\E--wangyibot-LobsterAI\\56f073f1-fef6-400a-8fd8-f0db502bcaf5.jsonl",
+      "fileMtime": 1771984244872,
+      "firstPrompt": "Generate a short, clear title (max 50 chars) for this conversation based on the user input below. IMPORTANT: The title MUST be in the SAME language as the user input. If user writes in Chinese, output…",
+      "messageCount": 2,
+      "created": "2026-02-25T01:50:32.617Z",
+      "modified": "2026-02-25T01:50:44.817Z",
+      "gitBranch": "",
+      "projectPath": "E:\\wangyibot\\LobsterAI",
+      "isSidechain": false
+    }
+  ]
+}

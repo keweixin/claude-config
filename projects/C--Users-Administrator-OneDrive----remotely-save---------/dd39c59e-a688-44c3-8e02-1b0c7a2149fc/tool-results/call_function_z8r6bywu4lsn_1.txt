@@ -1,0 +1,252 @@
+C:\Users\Administrator\OneDrive\应用\remotely-save\学习\自动化测试\Ch04-需求分析与测试计划.md-672-| 测试类型 | 策略 | 工具 |
+C:\Users\Administrator\OneDrive\应用\remotely-save\学习\自动化测试\Ch04-需求分析与测试计划.md-673-|---|---|---|
+C:\Users\Administrator\OneDrive\应用\remotely-save\学习\自动化测试\Ch04-需求分析与测试计划.md-674-| 功能测试 | 手工为主 | Xmind（用例管理）|
+C:\Users\Administrator\OneDrive\应用\remotely-save\学习\自动化测试\Ch04-需求分析与测试计划.md:675:| 接口测试 | 自动化 | Postman + Newman |
+C:\Users\Administrator\OneDrive\应用\remotely-save\学习\自动化测试\Ch04-需求分析与测试计划.md-676-| 性能测试 | 自动化 | Locust |
+C:\Users\Administrator\OneDrive\应用\remotely-save\学习\自动化测试\Ch04-需求分析与测试计划.md-677-| 兼容性测试 | 手工+云测平台 | WeTest 真机云测 |
+C:\Users\Administrator\OneDrive\应用\remotely-save\学习\自动化测试\Ch04-需求分析与测试计划.md-678-| 回归测试 | 自动化 | pytest + Selenium |
+--
+C:\Users\Administrator\OneDrive\应用\remotely-save\学习\自动化测试\Ch07-Fiddler抓包与接口问题分析.md-1430-- Postman环境管理和变量
+C:\Users\Administrator\OneDrive\应用\remotely-save\学习\自动化测试\Ch07-Fiddler抓包与接口问题分析.md-1431-- Collection组织测试用例
+C:\Users\Administrator\OneDrive\应用\remotely-save\学习\自动化测试\Ch07-Fiddler抓包与接口问题分析.md-1432-- 自动化测试脚本编写
+C:\Users\Administrator\OneDrive\应用\remotely-save\学习\自动化测试\Ch07-Fiddler抓包与接口问题分析.md:1433:- Newman命令行执行
+C:\Users\Administrator\OneDrive\应用\remotely-save\学习\自动化测试\Ch07-Fiddler抓包与接口问题分析.md-1434-
+C:\Users\Administrator\OneDrive\应用\remotely-save\学习\自动化测试\Ch07-Fiddler抓包与接口问题分析.md-1435----
+C:\Users\Administrator\OneDrive\应用\remotely-save\学习\自动化测试\Ch07-Fiddler抓包与接口问题分析.md-1436-
+--
+C:\Users\Administrator\OneDrive\应用\remotely-save\学习\自动化测试\Ch09-Postman接口测试实战.md-15-categories:
+C:\Users\Administrator\OneDrive\应用\remotely-save\学习\自动化测试\Ch09-Postman接口测试实战.md-16-  - Python自动化测试完整课程
+C:\Users\Administrator\OneDrive\应用\remotely-save\学习\自动化测试\Ch09-Postman接口测试实战.md-17-  - 第9章
+C:\Users\Administrator\OneDrive\应用\remotely-save\学习\自动化测试\Ch09-Postman接口测试实战.md:18:description: 掌握Postman进行接口测试，包括请求构建、断言、变量管理、数据驱动和Newman命令行执行
+C:\Users\Administrator\OneDrive\应用\remotely-save\学习\自动化测试\Ch09-Postman接口测试实战.md-19-estimated_time: 8小时
+C:\Users\Administrator\OneDrive\应用\remotely-save\学习\自动化测试\Ch09-Postman接口测试实战.md-20----
+C:\Users\Administrator\OneDrive\应用\remotely-save\学习\自动化测试\Ch09-Postman接口测试实战.md-21-
+--
+C:\Users\Administrator\OneDrive\应用\remotely-save\学习\自动化测试\Ch09-Postman接口测试实战.md-23-
+C:\Users\Administrator\OneDrive\应用\remotely-save\学习\自动化测试\Ch09-Postman接口测试实战.md-24-## 章节概述
+C:\Users\Administrator\OneDrive\应用\remotely-save\学习\自动化测试\Ch09-Postman接口测试实战.md-25-
+C:\Users\Administrator\OneDrive\应用\remotely-save\学习\自动化测试\Ch09-Postman接口测试实战.md:26:Postman是当前最流行的API开发和测试工具之一，它提供了直观的图形界面和强大的脚本能力，使接口测试变得简单高效。本章将深入学习Postman的进阶操作，包括请求构建、环境变量管理、断言脚本编写、接口关联以及使用Newman实现自动化测试。本章内容专为具有Python自动化测试基础的工程师设计，帮助你构建完整的接口测试能力体系。
+C:\Users\Administrator\OneDrive\应用\remotely-save\学习\自动化测试\Ch09-Postman接口测试实战.md-27-
+C:\Users\Administrator\OneDrive\应用\remotely-save\学习\自动化测试\Ch09-Postman接口测试实战.md-28-**学习目标**
+C:\Users\Administrator\OneDrive\应用\remotely-save\学习\自动化测试\Ch09-Postman接口测试实战.md-29-
+--
+C:\Users\Administrator\OneDrive\应用\remotely-save\学习\自动化测试\Ch09-Postman接口测试实战.md-32-3. 编写JavaScript测试脚本进行响应断言
+C:\Users\Administrator\OneDrive\应用\remotely-save\学习\自动化测试\Ch09-Postman接口测试实战.md-33-4. 实现接口间的token关联和数据传递
+C:\Users\Administrator\OneDrive\应用\remotely-save\学习\自动化测试\Ch09-Postman接口测试实战.md-34-5. 使用数据驱动进行批量测试
+C:\Users\Administrator\OneDrive\应用\remotely-save\学习\自动化测试\Ch09-Postman接口测试实战.md:35:6. 使用Newman实现命令行自动化测试
+C:\Users\Administrator\OneDrive\应用\remotely-save\学习\自动化测试\Ch09-Postman接口测试实战.md-36-
+C:\Users\Administrator\OneDrive\应用\remotely-save\学习\自动化测试\Ch09-Postman接口测试实战.md-37----
+C:\Users\Administrator\OneDrive\应用\remotely-save\学习\自动化测试\Ch09-Postman接口测试实战.md-38-
+--
+C:\Users\Administrator\OneDrive\应用\remotely-save\学习\自动化测试\Ch09-Postman接口测试实战.md-834-3. 导出后的JSON文件可用于：
+C:\Users\Administrator\OneDrive\应用\remotely-save\学习\自动化测试\Ch09-Postman接口测试实战.md-835-   - 版本控制
+C:\Users\Administrator\OneDrive\应用\remotely-save\学习\自动化测试\Ch09-Postman接口测试实战.md-836-   - 团队共享
+C:\Users\Administrator\OneDrive\应用\remotely-save\学习\自动化测试\Ch09-Postman接口测试实战.md:837:   - Newman执行
+C:\Users\Administrator\OneDrive\应用\remotely-save\学习\自动化测试\Ch09-Postman接口测试实战.md-838-
+C:\Users\Administrator\OneDrive\应用\remotely-save\学习\自动化测试\Ch09-Postman接口测试实战.md-839-#### AI融入点
+C:\Users\Administrator\OneDrive\应用\remotely-save\学习\自动化测试\Ch09-Postman接口测试实战.md-840-
+--
+C:\Users\Administrator\OneDrive\应用\remotely-save\学习\自动化测试\Ch09-Postman接口测试实战.md-2475-    console.log(`重试次数: ${currentRetry + 1}/${maxRetries}`);
+C:\Users\Administrator\OneDrive\应用\remotely-save\学习\自动化测试\Ch09-Postman接口测试实战.md-2476-
+C:\Users\Administrator\OneDrive\应用\remotely-save\学习\自动化测试\Ch09-Postman接口测试实战.md-2477-    // 重新设置请求（需要手动重新发送）
+C:\Users\Administrator\OneDrive\应用\remotely-save\学习\自动化测试\Ch09-Postman接口测试实战.md:2478:    // 注意：Postman本身不自动重试，需要配合Monitors或Newman
+C:\Users\Administrator\OneDrive\应用\remotely-save\学习\自动化测试\Ch09-Postman接口测试实战.md-2479-}
+C:\Users\Administrator\OneDrive\应用\remotely-save\学习\自动化测试\Ch09-Postman接口测试实战.md-2480-```
+C:\Users\Administrator\OneDrive\应用\remotely-save\学习\自动化测试\Ch09-Postman接口测试实战.md-2481-
+C:\Users\Administrator\OneDrive\应用\remotely-save\学习\自动化测试\Ch09-Postman接口测试实战.md-2482----
+C:\Users\Administrator\OneDrive\应用\remotely-save\学习\自动化测试\Ch09-Postman接口测试实战.md-2483-
+C:\Users\Administrator\OneDrive\应用\remotely-save\学习\自动化测试\Ch09-Postman接口测试实战.md:2484:## 9.3 Postman数据驱动与Newman
+C:\Users\Administrator\OneDrive\应用\remotely-save\学习\自动化测试\Ch09-Postman接口测试实战.md-2485-
+C:\Users\Administrator\OneDrive\应用\remotely-save\学习\自动化测试\Ch09-Postman接口测试实战.md-2486-### 9.3.1 Collection Runner数据驱动
+C:\Users\Administrator\OneDrive\应用\remotely-save\学习\自动化测试\Ch09-Postman接口测试实战.md-2487-
+--
+C:\Users\Administrator\OneDrive\应用\remotely-save\学习\自动化测试\Ch09-Postman接口测试实战.md-3051-
+C:\Users\Administrator\OneDrive\应用\remotely-save\学习\自动化测试\Ch09-Postman接口测试实战.md-3052----
+C:\Users\Administrator\OneDrive\应用\remotely-save\学习\自动化测试\Ch09-Postman接口测试实战.md-3053-
+C:\Users\Administrator\OneDrive\应用\remotely-save\学习\自动化测试\Ch09-Postman接口测试实战.md:3054:### 9.3.2 Newman命令行工具
+C:\Users\Administrator\OneDrive\应用\remotely-save\学习\自动化测试\Ch09-Postman接口测试实战.md-3055-
+C:\Users\Administrator\OneDrive\应用\remotely-save\学习\自动化测试\Ch09-Postman接口测试实战.md:3056:Newman是Postman的命令行工具，可以在CI/CD环境中自动执行Postman Collection，实现持续集成测试。
+C:\Users\Administrator\OneDrive\应用\remotely-save\学习\自动化测试\Ch09-Postman接口测试实战.md-3057-
+C:\Users\Administrator\OneDrive\应用\remotely-save\学习\自动化测试\Ch09-Postman接口测试实战.md-3058-#### 知识点
+C:\Users\Administrator\OneDrive\应用\remotely-save\学习\自动化测试\Ch09-Postman接口测试实战.md-3059-
+C:\Users\Administrator\OneDrive\应用\remotely-save\学习\自动化测试\Ch09-Postman接口测试实战.md:3060:**Newman安装**
+C:\Users\Administrator\OneDrive\应用\remotely-save\学习\自动化测试\Ch09-Postman接口测试实战.md-3061-
+C:\Users\Administrator\OneDrive\应用\remotely-save\学习\自动化测试\Ch09-Postman接口测试实战.md-3062-```bash
+C:\Users\Administrator\OneDrive\应用\remotely-save\学习\自动化测试\Ch09-Postman接口测试实战.md-3063-# Node.js环境
+--
+C:\Users\Administrator\OneDrive\应用\remotely-save\学习\自动化测试\Ch09-Postman接口测试实战.md-3067-newman --version
+C:\Users\Administrator\OneDrive\应用\remotely-save\学习\自动化测试\Ch09-Postman接口测试实战.md-3068-```
+C:\Users\Administrator\OneDrive\应用\remotely-save\学习\自动化测试\Ch09-Postman接口测试实战.md-3069-
+C:\Users\Administrator\OneDrive\应用\remotely-save\学习\自动化测试\Ch09-Postman接口测试实战.md:3070:**Newman常用命令**
+C:\Users\Administrator\OneDrive\应用\remotely-save\学习\自动化测试\Ch09-Postman接口测试实战.md-3071-
+C:\Users\Administrator\OneDrive\应用\remotely-save\学习\自动化测试\Ch09-Postman接口测试实战.md-3072-```bash
+C:\Users\Administrator\OneDrive\应用\remotely-save\学习\自动化测试\Ch09-Postman接口测试实战.md-3073-# 基本执行
+--
+C:\Users\Administrator\OneDrive\应用\remotely-save\学习\自动化测试\Ch09-Postman接口测试实战.md-3101-
+C:\Users\Administrator\OneDrive\应用\remotely-save\学习\自动化测试\Ch09-Postman接口测试实战.md-3102-#### 实操点
+C:\Users\Administrator\OneDrive\应用\remotely-save\学习\自动化测试\Ch09-Postman接口测试实战.md-3103-
+C:\Users\Administrator\OneDrive\应用\remotely-save\学习\自动化测试\Ch09-Postman接口测试实战.md:3104:**操作步骤1：安装Newman**
+C:\Users\Administrator\OneDrive\应用\remotely-save\学习\自动化测试\Ch09-Postman接口测试实战.md-3105-
+C:\Users\Administrator\OneDrive\应用\remotely-save\学习\自动化测试\Ch09-Postman接口测试实战.md-3106-```bash
+C:\Users\Administrator\OneDrive\应用\remotely-save\学习\自动化测试\Ch09-Postman接口测试实战.md-3107-# 安装Node.js（如果没有）
+--
+C:\Users\Administrator\OneDrive\应用\remotely-save\学习\自动化测试\Ch09-Postman接口测试实战.md-3109-# macOS: brew install node
+C:\Users\Administrator\OneDrive\应用\remotely-save\学习\自动化测试\Ch09-Postman接口测试实战.md-3110-# Linux: sudo apt install nodejs npm
+C:\Users\Administrator\OneDrive\应用\remotely-save\学习\自动化测试\Ch09-Postman接口测试实战.md-3111-
+C:\Users\Administrator\OneDrive\应用\remotely-save\学习\自动化测试\Ch09-Postman接口测试实战.md:3112:# 安装Newman
+C:\Users\Administrator\OneDrive\应用\remotely-save\学习\自动化测试\Ch09-Postman接口测试实战.md-3113-npm install -g newman
+C:\Users\Administrator\OneDrive\应用\remotely-save\学习\自动化测试\Ch09-Postman接口测试实战.md-3114-
+C:\Users\Administrator\OneDrive\应用\remotely-save\学习\自动化测试\Ch09-Postman接口测试实战.md-3115-# 安装HTML报告插件（可选）
+--
+C:\Users\Administrator\OneDrive\应用\remotely-save\学习\自动化测试\Ch09-Postman接口测试实战.md-3252-**提示词模板：生成CI/CD集成脚本**
+C:\Users\Administrator\OneDrive\应用\remotely-save\学习\自动化测试\Ch09-Postman接口测试实战.md-3253-
+C:\Users\Administrator\OneDrive\应用\remotely-save\学习\自动化测试\Ch09-Postman接口测试实战.md-3254-```markdown
+C:\Users\Administrator\OneDrive\应用\remotely-save\学习\自动化测试\Ch09-Postman接口测试实战.md:3255:请为以下场景生成Newman CI/CD集成脚本：
+C:\Users\Administrator\OneDrive\应用\remotely-save\学习\自动化测试\Ch09-Postman接口测试实战.md-3256-
+C:\Users\Administrator\OneDrive\应用\remotely-save\学习\自动化测试\Ch09-Postman接口测试实战.md-3257-场景：
+C:\Users\Administrator\OneDrive\应用\remotely-save\学习\自动化测试\Ch09-Postman接口测试实战.md-3258-- 代码仓库：GitHub
+--
+C:\Users\Administrator\OneDrive\应用\remotely-save\学习\自动化测试\Ch09-Postman接口测试实战.md-3267-
+C:\Users\Administrator\OneDrive\应用\remotely-save\学习\自动化测试\Ch09-Postman接口测试实战.md-3268-请生成：
+C:\Users\Administrator\OneDrive\应用\remotely-save\学习\自动化测试\Ch09-Postman接口测试实战.md-3269-1. GitHub Actions workflow文件
+C:\Users\Administrator\OneDrive\应用\remotely-save\学习\自动化测试\Ch09-Postman接口测试实战.md:3270:2. Newman执行命令
+C:\Users\Administrator\OneDrive\应用\remotely-save\学习\自动化测试\Ch09-Postman接口测试实战.md-3271-3. 报告生成和上传步骤
+C:\Users\Administrator\OneDrive\应用\remotely-save\学习\自动化测试\Ch09-Postman接口测试实战.md-3272-4. 失败时的处理逻辑
+C:\Users\Administrator\OneDrive\应用\remotely-save\学习\自动化测试\Ch09-Postman接口测试实战.md-3273-```
+C:\Users\Administrator\OneDrive\应用\remotely-save\学习\自动化测试\Ch09-Postman接口测试实战.md-3274-
+C:\Users\Administrator\OneDrive\应用\remotely-save\学习\自动化测试\Ch09-Postman接口测试实战.md:3275:**提示词模板：优化Newman执行性能**
+C:\Users\Administrator\OneDrive\应用\remotely-save\学习\自动化测试\Ch09-Postman接口测试实战.md-3276-
+C:\Users\Administrator\OneDrive\应用\remotely-save\学习\自动化测试\Ch09-Postman接口测试实战.md-3277-```markdown
+C:\Users\Administrator\OneDrive\应用\remotely-save\学习\自动化测试\Ch09-Postman接口测试实战.md:3278:我的Newman执行时间很长（100个请求需要30分钟）。
+C:\Users\Administrator\OneDrive\应用\remotely-save\学习\自动化测试\Ch09-Postman接口测试实战.md-3279-
+C:\Users\Administrator\OneDrive\应用\remotely-save\学习\自动化测试\Ch09-Postman接口测试实战.md-3280-当前配置：
+C:\Users\Administrator\OneDrive\应用\remotely-save\学习\自动化测试\Ch09-Postman接口测试实战.md-3281-- Collection包含100个请求
+--
+C:\Users\Administrator\OneDrive\应用\remotely-save\学习\自动化测试\Ch09-Postman接口测试实战.md-3291-
+C:\Users\Administrator\OneDrive\应用\remotely-save\学习\自动化测试\Ch09-Postman接口测试实战.md-3292-#### 面试题
+C:\Users\Administrator\OneDrive\应用\remotely-save\学习\自动化测试\Ch09-Postman接口测试实战.md-3293-
+C:\Users\Administrator\OneDrive\应用\remotely-save\学习\自动化测试\Ch09-Postman接口测试实战.md:3294:**Q31：Newman和Postman GUI的区别是什么？为什么需要Newman？**
+C:\Users\Administrator\OneDrive\应用\remotely-save\学习\自动化测试\Ch09-Postman接口测试实战.md-3295-
+C:\Users\Administrator\OneDrive\应用\remotely-save\学习\自动化测试\Ch09-Postman接口测试实战.md-3296-**参考答案：**
+C:\Users\Administrator\OneDrive\应用\remotely-save\学习\自动化测试\Ch09-Postman接口测试实战.md-3297-
+C:\Users\Administrator\OneDrive\应用\remotely-save\学习\自动化测试\Ch09-Postman接口测试实战.md:3298:| 维度 | Postman GUI | Newman |
+C:\Users\Administrator\OneDrive\应用\remotely-save\学习\自动化测试\Ch09-Postman接口测试实战.md-3299-|------|------------|--------|
+C:\Users\Administrator\OneDrive\应用\remotely-save\学习\自动化测试\Ch09-Postman接口测试实战.md-3300-| 运行方式 | 图形界面 | 命令行 |
+C:\Users\Administrator\OneDrive\应用\remotely-save\学习\自动化测试\Ch09-Postman接口测试实战.md-3301-| 使用场景 | 手动测试、探索性测试 | 自动化测试、CI/CD |
+--
+C:\Users\Administrator\OneDrive\应用\remotely-save\学习\自动化测试\Ch09-Postman接口测试实战.md-3305-| 报告能力 | 基础统计 | 多种格式报告 |
+C:\Users\Administrator\OneDrive\应用\remotely-save\学习\自动化测试\Ch09-Postman接口测试实战.md-3306-| 调度能力 | 无 | 可定时执行 |
+C:\Users\Administrator\OneDrive\应用\remotely-save\学习\自动化测试\Ch09-Postman接口测试实战.md-3307-
+C:\Users\Administrator\OneDrive\应用\remotely-save\学习\自动化测试\Ch09-Postman接口测试实战.md:3308:**为什么需要Newman：**
+C:\Users\Administrator\OneDrive\应用\remotely-save\学习\自动化测试\Ch09-Postman接口测试实战.md-3309-
+C:\Users\Administrator\OneDrive\应用\remotely-save\学习\自动化测试\Ch09-Postman接口测试实战.md-3310-1. **持续集成**：自动化构建流程中自动执行测试
+C:\Users\Administrator\OneDrive\应用\remotely-save\学习\自动化测试\Ch09-Postman接口测试实战.md-3311-2. **无GUI环境**：服务器上没有图形界面
+--
+C:\Users\Administrator\OneDrive\应用\remotely-save\学习\自动化测试\Ch09-Postman接口测试实战.md-3314-5. **团队协作**：统一测试执行标准
+C:\Users\Administrator\OneDrive\应用\remotely-save\学习\自动化测试\Ch09-Postman接口测试实战.md-3315-6. **报告集成**：与CI/CD系统报告格式兼容
+C:\Users\Administrator\OneDrive\应用\remotely-save\学习\自动化测试\Ch09-Postman接口测试实战.md-3316-
+C:\Users\Administrator\OneDrive\应用\remotely-save\学习\自动化测试\Ch09-Postman接口测试实战.md:3317:**Q32：如何解决Newman执行时的常见错误？**
+C:\Users\Administrator\OneDrive\应用\remotely-save\学习\自动化测试\Ch09-Postman接口测试实战.md-3318-
+C:\Users\Administrator\OneDrive\应用\remotely-save\学习\自动化测试\Ch09-Postman接口测试实战.md-3319-**参考答案：**
+C:\Users\Administrator\OneDrive\应用\remotely-save\学习\自动化测试\Ch09-Postman接口测试实战.md-3320-
+--
+C:\Users\Administrator\OneDrive\应用\remotely-save\学习\自动化测试\Ch09-Postman接口测试实战.md-3394-# 3. 确保登录接口先执行并保存Token
+C:\Users\Administrator\OneDrive\应用\remotely-save\学习\自动化测试\Ch09-Postman接口测试实战.md-3395-```
+C:\Users\Administrator\OneDrive\应用\remotely-save\学习\自动化测试\Ch09-Postman接口测试实战.md-3396-
+C:\Users\Administrator\OneDrive\应用\remotely-save\学习\自动化测试\Ch09-Postman接口测试实战.md:3397:**Q33：如何集成Newman到Jenkins CI/CD流程中？**
+C:\Users\Administrator\OneDrive\应用\remotely-save\学习\自动化测试\Ch09-Postman接口测试实战.md-3398-
+C:\Users\Administrator\OneDrive\应用\remotely-save\学习\自动化测试\Ch09-Postman接口测试实战.md-3399-**参考答案：**
+C:\Users\Administrator\OneDrive\应用\remotely-save\学习\自动化测试\Ch09-Postman接口测试实战.md-3400-
+--
+C:\Users\Administrator\OneDrive\应用\remotely-save\学习\自动化测试\Ch09-Postman接口测试实战.md-3413-
+C:\Users\Administrator\OneDrive\应用\remotely-save\学习\自动化测试\Ch09-Postman接口测试实战.md-3414-        stage('Setup') {
+C:\Users\Administrator\OneDrive\应用\remotely-save\学习\自动化测试\Ch09-Postman接口测试实战.md-3415-            steps {
+C:\Users\Administrator\OneDrive\应用\remotely-save\学习\自动化测试\Ch09-Postman接口测试实战.md:3416:                // 安装Newman
+C:\Users\Administrator\OneDrive\应用\remotely-save\学习\自动化测试\Ch09-Postman接口测试实战.md-3417-                sh 'npm install -g newman'
+C:\Users\Administrator\OneDrive\应用\remotely-save\学习\自动化测试\Ch09-Postman接口测试实战.md-3418-                // 安装HTML报告插件
+C:\Users\Administrator\OneDrive\应用\remotely-save\学习\自动化测试\Ch09-Postman接口测试实战.md-3419-                sh 'npm install -g newman-reporter-htmlextra'
+--
+C:\Users\Administrator\OneDrive\应用\remotely-save\学习\自动化测试\Ch09-Postman接口测试实战.md-3470-**常见问题处理：**
+C:\Users\Administrator\OneDrive\应用\remotely-save\学习\自动化测试\Ch09-Postman接口测试实战.md-3471-
+C:\Users\Administrator\OneDrive\应用\remotely-save\学习\自动化测试\Ch09-Postman接口测试实战.md-3472-```groovy
+C:\Users\Administrator\OneDrive\应用\remotely-save\学习\自动化测试\Ch09-Postman接口测试实战.md:3473:// 问题1：Newman未找到
+C:\Users\Administrator\OneDrive\应用\remotely-save\学习\自动化测试\Ch09-Postman接口测试实战.md-3474-// 解决：使用npx执行
+C:\Users\Administrator\OneDrive\应用\remotely-save\学习\自动化测试\Ch09-Postman接口测试实战.md-3475-sh 'npx newman run collection.json'
+C:\Users\Administrator\OneDrive\应用\remotely-save\学习\自动化测试\Ch09-Postman接口测试实战.md-3476-
+--
+C:\Users\Administrator\OneDrive\应用\remotely-save\学习\自动化测试\Ch09-Postman接口测试实战.md-3505-- Token关联实现接口间数据传递
+C:\Users\Administrator\OneDrive\应用\remotely-save\学习\自动化测试\Ch09-Postman接口测试实战.md-3506-- Collection变量和Pre-request Script的使用
+C:\Users\Administrator\OneDrive\应用\remotely-save\学习\自动化测试\Ch09-Postman接口测试实战.md-3507-
+C:\Users\Administrator\OneDrive\应用\remotely-save\学习\自动化测试\Ch09-Postman接口测试实战.md:3508:**数据驱动与Newman**
+C:\Users\Administrator\OneDrive\应用\remotely-save\学习\自动化测试\Ch09-Postman接口测试实战.md-3509-- Collection Runner的批量执行和数据驱动
+C:\Users\Administrator\OneDrive\应用\remotely-save\学习\自动化测试\Ch09-Postman接口测试实战.md-3510-- CSV和JSON数据文件的准备和使用
+C:\Users\Administrator\OneDrive\应用\remotely-save\学习\自动化测试\Ch09-Postman接口测试实战.md:3511:- Newman命令行工具的安装和基本使用
+C:\Users\Administrator\OneDrive\应用\remotely-save\学习\自动化测试\Ch09-Postman接口测试实战.md-3512-- 报告生成：CLI、JSON、JUnit、HTML
+C:\Users\Administrator\OneDrive\应用\remotely-save\学习\自动化测试\Ch09-Postman接口测试实战.md-3513-- CI/CD集成：Jenkins、GitHub Actions
+C:\Users\Administrator\OneDrive\应用\remotely-save\学习\自动化测试\Ch09-Postman接口测试实战.md-3514-
+--
+C:\Users\Administrator\OneDrive\应用\remotely-save\学习\自动化测试\Ch09-Postman接口测试实战.md-3521-| 断言验证 | JSON断言、状态码验证、响应时间检查 |
+C:\Users\Administrator\OneDrive\应用\remotely-save\学习\自动化测试\Ch09-Postman接口测试实战.md-3522-| 接口关联 | Token提取和传递、数据依赖处理、变量保存 |
+C:\Users\Administrator\OneDrive\应用\remotely-save\学习\自动化测试\Ch09-Postman接口测试实战.md-3523-| 数据驱动 | CSV/JSON数据文件、Runner配置、迭代执行 |
+C:\Users\Administrator\OneDrive\应用\remotely-save\学习\自动化测试\Ch09-Postman接口测试实战.md:3524:| Newman | 命令行执行、报告生成、CI/CD集成 |
+C:\Users\Administrator\OneDrive\应用\remotely-save\学习\自动化测试\Ch09-Postman接口测试实战.md-3525-
+C:\Users\Administrator\OneDrive\应用\remotely-save\学习\自动化测试\Ch09-Postman接口测试实战.md-3526-### 实践建议
+C:\Users\Administrator\OneDrive\应用\remotely-save\学习\自动化测试\Ch09-Postman接口测试实战.md-3527-
+--
+C:\Users\Administrator\OneDrive\应用\remotely-save\学习\自动化测试\Ch09-Postman接口测试实战.md-3529-2. **参数化测试**：将测试数据外部化，提高复用性
+C:\Users\Administrator\OneDrive\应用\remotely-save\学习\自动化测试\Ch09-Postman接口测试实战.md-3530-3. **模块化脚本**：提取公共的Pre-request Script和Tests
+C:\Users\Administrator\OneDrive\应用\remotely-save\学习\自动化测试\Ch09-Postman接口测试实战.md-3531-4. **版本控制**：Collection文件纳入Git管理
+C:\Users\Administrator\OneDrive\应用\remotely-save\学习\自动化测试\Ch09-Postman接口测试实战.md:3532:5. **持续集成**：使用Newman实现自动化测试流程
+C:\Users\Administrator\OneDrive\应用\remotely-save\学习\自动化测试\Ch09-Postman接口测试实战.md-3533-
+C:\Users\Administrator\OneDrive\应用\remotely-save\学习\自动化测试\Ch09-Postman接口测试实战.md-3534----
+C:\Users\Administrator\OneDrive\应用\remotely-save\学习\自动化测试\Ch09-Postman接口测试实战.md-3535-
+--
+C:\Users\Administrator\OneDrive\应用\remotely-save\学习\自动化测试\Ch09-Postman接口测试实战.md-3559-4. 生成测试报告并分析结果
+C:\Users\Administrator\OneDrive\应用\remotely-save\学习\自动化测试\Ch09-Postman接口测试实战.md-3560-```
+C:\Users\Administrator\OneDrive\应用\remotely-save\学习\自动化测试\Ch09-Postman接口测试实战.md-3561-
+C:\Users\Administrator\OneDrive\应用\remotely-save\学习\自动化测试\Ch09-Postman接口测试实战.md:3562:**作业3：Newman集成测试**
+C:\Users\Administrator\OneDrive\应用\remotely-save\学习\自动化测试\Ch09-Postman接口测试实战.md-3563-```
+C:\Users\Administrator\OneDrive\应用\remotely-save\学习\自动化测试\Ch09-Postman接口测试实战.md-3564-要求：
+C:\Users\Administrator\OneDrive\应用\remotely-save\学习\自动化测试\Ch09-Postman接口测试实战.md-3565-1. 导出Collection和环境文件
+C:\Users\Administrator\OneDrive\应用\remotely-save\学习\自动化测试\Ch09-Postman接口测试实战.md:3566:2. 安装Newman及相关插件
+C:\Users\Administrator\OneDrive\应用\remotely-save\学习\自动化测试\Ch09-Postman接口测试实战.md-3567-3. 编写Shell脚本执行测试
+C:\Users\Administrator\OneDrive\应用\remotely-save\学习\自动化测试\Ch09-Postman接口测试实战.md-3568-4. 生成JSON和HTML报告
+C:\Users\Administrator\OneDrive\应用\remotely-save\学习\自动化测试\Ch09-Postman接口测试实战.md-3569-5. 分析报告内容
+--
+C:\Users\Administrator\OneDrive\应用\remotely-save\学习\自动化测试\Ch09-Postman接口测试实战.md-3573-
+C:\Users\Administrator\OneDrive\应用\remotely-save\学习\自动化测试\Ch09-Postman接口测试实战.md-3574-1. 在什么场景下应该使用环境变量而不是全局变量？
+C:\Users\Administrator\OneDrive\应用\remotely-save\学习\自动化测试\Ch09-Postman接口测试实战.md-3575-2. 如何设计一个可复用的登录认证机制？
+C:\Users\Administrator\OneDrive\应用\remotely-save\学习\自动化测试\Ch09-Postman接口测试实战.md:3576:3. Collection Runner和Newman执行有什么区别？
+C:\Users\Administrator\OneDrive\应用\remotely-save\学习\自动化测试\Ch09-Postman接口测试实战.md-3577-4. 如何优化大型Collection的执行效率？
+C:\Users\Administrator\OneDrive\应用\remotely-save\学习\自动化测试\Ch09-Postman接口测试实战.md-3578-
+C:\Users\Administrator\OneDrive\应用\remotely-save\学习\自动化测试\Ch09-Postman接口测试实战.md-3579----
+--
+C:\Users\Administrator\OneDrive\应用\remotely-save\学习\自动化测试\Ch09-Postman接口测试实战.md-3582-
+C:\Users\Administrator\OneDrive\应用\remotely-save\学习\自动化测试\Ch09-Postman接口测试实战.md-3583-**官方文档**
+C:\Users\Administrator\OneDrive\应用\remotely-save\学习\自动化测试\Ch09-Postman接口测试实战.md-3584-- Postman官方文档：https://learning.postman.com/
+C:\Users\Administrator\OneDrive\应用\remotely-save\学习\自动化测试\Ch09-Postman接口测试实战.md:3585:- Newman官方文档：https://github.com/postmanlabs/newman
+C:\Users\Administrator\OneDrive\应用\remotely-save\学习\自动化测试\Ch09-Postman接口测试实战.md-3586-
+C:\Users\Administrator\OneDrive\应用\remotely-save\学习\自动化测试\Ch09-Postman接口测试实战.md-3587-**扩展阅读**
+C:\Users\Administrator\OneDrive\应用\remotely-save\学习\自动化测试\Ch09-Postman接口测试实战.md-3588-- Postman Cheat Sheet
+--
+C:\Users\Administrator\OneDrive\应用\remotely-save\学习\自动化测试\Ch09-Postman接口测试实战.md-3591-
+C:\Users\Administrator\OneDrive\应用\remotely-save\学习\自动化测试\Ch09-Postman接口测试实战.md-3592-**工具推荐**
+C:\Users\Administrator\OneDrive\应用\remotely-save\学习\自动化测试\Ch09-Postman接口测试实战.md-3593-- Postman（图形界面）
+C:\Users\Administrator\OneDrive\应用\remotely-save\学习\自动化测试\Ch09-Postman接口测试实战.md:3594:- Newman（命令行）
+C:\Users\Administrator\OneDrive\应用\remotely-save\学习\自动化测试\Ch09-Postman接口测试实战.md-3595-- Postman Monitor（定时测试）
+C:\Users\Administrator\OneDrive\应用\remotely-save\学习\自动化测试\Ch09-Postman接口测试实战.md-3596-- Postman CLI（CI/CD集成）
+C:\Users\Administrator\OneDrive\应用\remotely-save\学习\自动化测试\Ch09-Postman接口测试实战.md-3597-
+--
+C:\Users\Administrator\OneDrive\应用\remotely-save\学习\自动化测试\讲解计划.md-745-
+C:\Users\Administrator\OneDrive\应用\remotely-save\学习\自动化测试\讲解计划.md-746----
+C:\Users\Administrator\OneDrive\应用\remotely-save\学习\自动化测试\讲解计划.md-747-
+C:\Users\Administrator\OneDrive\应用\remotely-save\学习\自动化测试\讲解计划.md:748:## 9.3 Postman 数据驱动与 Newman
+C:\Users\Administrator\OneDrive\应用\remotely-save\学习\自动化测试\讲解计划.md-749-
+C:\Users\Administrator\OneDrive\应用\remotely-save\学习\自动化测试\讲解计划.md-750-### 知识点
+C:\Users\Administrator\OneDrive\应用\remotely-save\学习\自动化测试\讲解计划.md-751-- Collection Runner
+C:\Users\Administrator\OneDrive\应用\remotely-save\学习\自动化测试\讲解计划.md-752-- CSV/JSON 数据驱动
+C:\Users\Administrator\OneDrive\应用\remotely-save\学习\自动化测试\讲解计划.md:753:- Newman 执行
+C:\Users\Administrator\OneDrive\应用\remotely-save\学习\自动化测试\讲解计划.md-754-- 报告生成
+C:\Users\Administrator\OneDrive\应用\remotely-save\学习\自动化测试\讲解计划.md-755-
+
+[Showing results with pagination = limit: 250]

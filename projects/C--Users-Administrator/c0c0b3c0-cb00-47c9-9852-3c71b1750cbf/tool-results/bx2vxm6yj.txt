@@ -1,0 +1,200 @@
+[2026-04-13][00:40:10][INFO][cc_switch_lib::proxy::forwarder] [Claude] >>> 请求 URL: https://api.minimaxi.com/anthropic/v1/messages?beta=true (model=MiniMax-M2.7-highspeed)
+[2026-04-13][00:40:11][WARN][cc_switch_lib::services::usage_stats] 模型 MiniMax-M2.7-highspeed（清洗后: MiniMax-M2.7-highspeed）未找到定价信息，成本将记录为 0
+[2026-04-13][00:40:11][WARN][cc_switch_lib::proxy::usage::logger] [USG-002] 模型定价未找到，成本将记录为 0: MiniMax-M2.7-highspeed
+[2026-04-13][00:40:13][INFO][cc_switch_lib::proxy::forwarder] [Claude] >>> 请求 URL: https://api.minimaxi.com/anthropic/v1/messages?beta=true (model=MiniMax-M2.7-highspeed)
+[2026-04-13][00:40:14][WARN][cc_switch_lib::services::usage_stats] 模型 MiniMax-M2.7-highspeed（清洗后: MiniMax-M2.7-highspeed）未找到定价信息，成本将记录为 0
+[2026-04-13][00:40:14][WARN][cc_switch_lib::proxy::usage::logger] [USG-002] 模型定价未找到，成本将记录为 0: MiniMax-M2.7-highspeed
+[2026-04-13][00:40:17][INFO][cc_switch_lib::proxy::forwarder] [Claude] >>> 请求 URL: https://api.minimaxi.com/anthropic/v1/messages?beta=true (model=MiniMax-M2.7-highspeed)
+[2026-04-13][00:40:18][WARN][cc_switch_lib::services::usage_stats] 模型 MiniMax-M2.7-highspeed（清洗后: MiniMax-M2.7-highspeed）未找到定价信息，成本将记录为 0
+[2026-04-13][00:40:18][WARN][cc_switch_lib::proxy::usage::logger] [USG-002] 模型定价未找到，成本将记录为 0: MiniMax-M2.7-highspeed
+[2026-04-13][00:40:20][INFO][cc_switch_lib::proxy::forwarder] [Claude] >>> 请求 URL: https://api.minimaxi.com/anthropic/v1/messages?beta=true (model=MiniMax-M2.7-highspeed)
+[2026-04-13][00:40:26][WARN][cc_switch_lib::services::usage_stats] 模型 MiniMax-M2.7-highspeed（清洗后: MiniMax-M2.7-highspeed）未找到定价信息，成本将记录为 0
+[2026-04-13][00:40:26][WARN][cc_switch_lib::proxy::usage::logger] [USG-002] 模型定价未找到，成本将记录为 0: MiniMax-M2.7-highspeed
+[2026-04-13][00:40:28][WARN][cc_switch_lib::services::usage_stats] 模型 MiniMax-M2.7-highspeed（清洗后: MiniMax-M2.7-highspeed）未找到定价信息，成本将记录为 0
+[2026-04-13][00:40:28][WARN][cc_switch_lib::proxy::usage::logger] [USG-002] 模型定价未找到，成本将记录为 0: MiniMax-M2.7-highspeed
+[2026-04-13][00:40:32][INFO][cc_switch_lib::proxy::forwarder] [Claude] >>> 请求 URL: https://api.minimaxi.com/anthropic/v1/messages?beta=true (model=MiniMax-M2.7-highspeed)
+[2026-04-13][00:40:34][INFO][cc_switch_lib::proxy::forwarder] [Claude] >>> 请求 URL: https://api.minimaxi.com/anthropic/v1/messages?beta=true (model=MiniMax-M2.7-highspeed)
+[2026-04-13][00:40:36][WARN][cc_switch_lib::services::usage_stats] 模型 MiniMax-M2.7-highspeed（清洗后: MiniMax-M2.7-highspeed）未找到定价信息，成本将记录为 0
+[2026-04-13][00:40:36][WARN][cc_switch_lib::proxy::usage::logger] [USG-002] 模型定价未找到，成本将记录为 0: MiniMax-M2.7-highspeed
+[2026-04-13][00:40:37][WARN][cc_switch_lib::services::usage_stats] 模型 MiniMax-M2.7-highspeed（清洗后: MiniMax-M2.7-highspeed）未找到定价信息，成本将记录为 0
+[2026-04-13][00:40:37][WARN][cc_switch_lib::proxy::usage::logger] [USG-002] 模型定价未找到，成本将记录为 0: MiniMax-M2.7-highspeed
+[2026-04-13][00:40:42][INFO][cc_switch_lib::proxy::forwarder] [Claude] >>> 请求 URL: https://api.minimaxi.com/anthropic/v1/messages?beta=true (model=MiniMax-M2.7-highspeed)
+[2026-04-13][00:40:51][WARN][cc_switch_lib::services::usage_stats] 模型 MiniMax-M2.7-highspeed（清洗后: MiniMax-M2.7-highspeed）未找到定价信息，成本将记录为 0
+[2026-04-13][00:40:51][WARN][cc_switch_lib::proxy::usage::logger] [USG-002] 模型定价未找到，成本将记录为 0: MiniMax-M2.7-highspeed
+[2026-04-13][00:40:55][INFO][cc_switch_lib::proxy::forwarder] [Claude] >>> 请求 URL: https://api.minimaxi.com/anthropic/v1/messages?beta=true (model=MiniMax-M2.7-highspeed)
+[2026-04-13][00:41:02][WARN][cc_switch_lib::services::usage_stats] 模型 MiniMax-M2.7-highspeed（清洗后: MiniMax-M2.7-highspeed）未找到定价信息，成本将记录为 0
+[2026-04-13][00:41:02][WARN][cc_switch_lib::proxy::usage::logger] [USG-002] 模型定价未找到，成本将记录为 0: MiniMax-M2.7-highspeed
+[2026-04-13][00:41:07][INFO][cc_switch_lib::proxy::forwarder] [Claude] >>> 请求 URL: https://api.minimaxi.com/anthropic/v1/messages?beta=true (model=MiniMax-M2.7-highspeed)
+[2026-04-13][00:41:07][INFO][cc_switch_lib::proxy::forwarder] [Claude] >>> 请求 URL: https://api.minimaxi.com/anthropic/v1/messages?beta=true (model=MiniMax-M2.7-highspeed)
+[2026-04-13][00:41:07][WARN][cc_switch_lib::proxy::forwarder] [claude] [FWD-003] Provider MiniMax 请求失败: 上游 HTTP 400: invalid params
+[2026-04-13][00:41:15][WARN][cc_switch_lib::services::usage_stats] 模型 MiniMax-M2.7-highspeed（清洗后: MiniMax-M2.7-highspeed）未找到定价信息，成本将记录为 0
+[2026-04-13][00:41:15][WARN][cc_switch_lib::proxy::usage::logger] [USG-002] 模型定价未找到，成本将记录为 0: MiniMax-M2.7-highspeed
+[2026-04-13][00:41:16][INFO][cc_switch_lib::proxy::forwarder] [Claude] >>> 请求 URL: https://api.minimaxi.com/anthropic/v1/messages?beta=true (model=MiniMax-M2.7-highspeed)
+[2026-04-13][00:41:21][INFO][cc_switch_lib::proxy::forwarder] [Claude] >>> 请求 URL: https://api.minimaxi.com/anthropic/v1/messages?beta=true (model=MiniMax-M2.7-highspeed)
+[2026-04-13][00:41:24][WARN][cc_switch_lib::services::usage_stats] 模型 MiniMax-M2.7-highspeed（清洗后: MiniMax-M2.7-highspeed）未找到定价信息，成本将记录为 0
+[2026-04-13][00:41:24][WARN][cc_switch_lib::proxy::usage::logger] [USG-002] 模型定价未找到，成本将记录为 0: MiniMax-M2.7-highspeed
+[2026-04-13][00:41:27][WARN][cc_switch_lib::services::usage_stats] 模型 MiniMax-M2.7-highspeed（清洗后: MiniMax-M2.7-highspeed）未找到定价信息，成本将记录为 0
+[2026-04-13][00:41:27][WARN][cc_switch_lib::proxy::usage::logger] [USG-002] 模型定价未找到，成本将记录为 0: MiniMax-M2.7-highspeed
+[2026-04-13][00:41:27][INFO][cc_switch_lib::proxy::forwarder] [Claude] >>> 请求 URL: https://api.minimaxi.com/anthropic/v1/messages?beta=true (model=MiniMax-M2.7-highspeed)
+[2026-04-13][00:41:33][INFO][cc_switch_lib::proxy::forwarder] [Claude] >>> 请求 URL: https://api.minimaxi.com/anthropic/v1/messages?beta=true (model=MiniMax-M2.7-highspeed)
+[2026-04-13][00:41:36][WARN][cc_switch_lib::services::usage_stats] 模型 MiniMax-M2.7-highspeed（清洗后: MiniMax-M2.7-highspeed）未找到定价信息，成本将记录为 0
+[2026-04-13][00:41:36][WARN][cc_switch_lib::proxy::usage::logger] [USG-002] 模型定价未找到，成本将记录为 0: MiniMax-M2.7-highspeed
+[2026-04-13][00:41:39][WARN][cc_switch_lib::services::usage_stats] 模型 MiniMax-M2.7-highspeed（清洗后: MiniMax-M2.7-highspeed）未找到定价信息，成本将记录为 0
+[2026-04-13][00:41:39][WARN][cc_switch_lib::proxy::usage::logger] [USG-002] 模型定价未找到，成本将记录为 0: MiniMax-M2.7-highspeed
+[2026-04-13][00:41:50][INFO][cc_switch_lib::proxy::forwarder] [Claude] >>> 请求 URL: https://api.minimaxi.com/anthropic/v1/messages?beta=true (model=MiniMax-M2.7-highspeed)
+[2026-04-13][00:41:54][INFO][cc_switch_lib::proxy::forwarder] [Claude] >>> 请求 URL: https://api.minimaxi.com/anthropic/v1/messages?beta=true (model=MiniMax-M2.7-highspeed)
+[2026-04-13][00:41:55][INFO][cc_switch_lib::proxy::forwarder] [Claude] >>> 请求 URL: https://api.minimaxi.com/anthropic/v1/messages?beta=true (model=MiniMax-M2.7-highspeed)
+[2026-04-13][00:41:58][WARN][cc_switch_lib::services::usage_stats] 模型 MiniMax-M2.7-highspeed（清洗后: MiniMax-M2.7-highspeed）未找到定价信息，成本将记录为 0
+[2026-04-13][00:41:58][WARN][cc_switch_lib::proxy::usage::logger] [USG-002] 模型定价未找到，成本将记录为 0: MiniMax-M2.7-highspeed
+[2026-04-13][00:41:59][WARN][cc_switch_lib::services::usage_stats] 模型 MiniMax-M2.7-highspeed（清洗后: MiniMax-M2.7-highspeed）未找到定价信息，成本将记录为 0
+[2026-04-13][00:41:59][WARN][cc_switch_lib::proxy::usage::logger] [USG-002] 模型定价未找到，成本将记录为 0: MiniMax-M2.7-highspeed
+[2026-04-13][00:42:00][WARN][cc_switch_lib::services::usage_stats] 模型 MiniMax-M2.7-highspeed（清洗后: MiniMax-M2.7-highspeed）未找到定价信息，成本将记录为 0
+[2026-04-13][00:42:00][WARN][cc_switch_lib::proxy::usage::logger] [USG-002] 模型定价未找到，成本将记录为 0: MiniMax-M2.7-highspeed
+[2026-04-13][00:42:09][INFO][cc_switch_lib::proxy::forwarder] [Claude] >>> 请求 URL: https://api.minimaxi.com/anthropic/v1/messages?beta=true (model=MiniMax-M2.7-highspeed)
+[2026-04-13][00:42:12][WARN][cc_switch_lib::services::usage_stats] 模型 MiniMax-M2.7-highspeed（清洗后: MiniMax-M2.7-highspeed）未找到定价信息，成本将记录为 0
+[2026-04-13][00:42:12][WARN][cc_switch_lib::proxy::usage::logger] [USG-002] 模型定价未找到，成本将记录为 0: MiniMax-M2.7-highspeed
+[2026-04-13][00:42:15][INFO][cc_switch_lib::proxy::forwarder] [Claude] >>> 请求 URL: https://api.minimaxi.com/anthropic/v1/messages?beta=true (model=MiniMax-M2.7-highspeed)
+[2026-04-13][00:42:18][INFO][cc_switch_lib::proxy::forwarder] [Claude] >>> 请求 URL: https://api.minimaxi.com/anthropic/v1/messages?beta=true (model=MiniMax-M2.7-highspeed)
+[2026-04-13][00:42:21][WARN][cc_switch_lib::services::usage_stats] 模型 MiniMax-M2.7-highspeed（清洗后: MiniMax-M2.7-highspeed）未找到定价信息，成本将记录为 0
+[2026-04-13][00:42:21][WARN][cc_switch_lib::proxy::usage::logger] [USG-002] 模型定价未找到，成本将记录为 0: MiniMax-M2.7-highspeed
+[2026-04-13][00:42:21][WARN][cc_switch_lib::services::usage_stats] 模型 MiniMax-M2.7-highspeed（清洗后: MiniMax-M2.7-highspeed）未找到定价信息，成本将记录为 0
+[2026-04-13][00:42:21][WARN][cc_switch_lib::proxy::usage::logger] [USG-002] 模型定价未找到，成本将记录为 0: MiniMax-M2.7-highspeed
+[2026-04-13][00:42:31][INFO][cc_switch_lib::proxy::forwarder] [Claude] >>> 请求 URL: https://api.minimaxi.com/anthropic/v1/messages?beta=true (model=MiniMax-M2.7-highspeed)
+[2026-04-13][00:42:33][WARN][cc_switch_lib::services::usage_stats] 模型 MiniMax-M2.7-highspeed（清洗后: MiniMax-M2.7-highspeed）未找到定价信息，成本将记录为 0
+[2026-04-13][00:42:33][WARN][cc_switch_lib::proxy::usage::logger] [USG-002] 模型定价未找到，成本将记录为 0: MiniMax-M2.7-highspeed
+[2026-04-13][00:42:40][INFO][cc_switch_lib::proxy::forwarder] [Claude] >>> 请求 URL: https://api.minimaxi.com/anthropic/v1/messages?beta=true (model=MiniMax-M2.7-highspeed)
+[2026-04-13][00:42:41][INFO][cc_switch_lib::proxy::forwarder] [Claude] >>> 请求 URL: https://api.minimaxi.com/anthropic/v1/messages?beta=true (model=MiniMax-M2.7-highspeed)
+[2026-04-13][00:42:43][WARN][cc_switch_lib::services::usage_stats] 模型 MiniMax-M2.7-highspeed（清洗后: MiniMax-M2.7-highspeed）未找到定价信息，成本将记录为 0
+[2026-04-13][00:42:43][WARN][cc_switch_lib::proxy::usage::logger] [USG-002] 模型定价未找到，成本将记录为 0: MiniMax-M2.7-highspeed
+[2026-04-13][00:42:43][WARN][cc_switch_lib::services::usage_stats] 模型 MiniMax-M2.7-highspeed（清洗后: MiniMax-M2.7-highspeed）未找到定价信息，成本将记录为 0
+[2026-04-13][00:42:43][WARN][cc_switch_lib::proxy::usage::logger] [USG-002] 模型定价未找到，成本将记录为 0: MiniMax-M2.7-highspeed
+[2026-04-13][00:42:43][INFO][cc_switch_lib::proxy::forwarder] [Claude] >>> 请求 URL: https://api.minimaxi.com/anthropic/v1/messages?beta=true (model=MiniMax-M2.7-highspeed)
+[2026-04-13][00:42:45][INFO][cc_switch_lib::proxy::forwarder] [Claude] >>> 请求 URL: https://api.minimaxi.com/anthropic/v1/messages?beta=true (model=MiniMax-M2.7-highspeed)
+[2026-04-13][00:42:48][WARN][cc_switch_lib::services::usage_stats] 模型 MiniMax-M2.7-highspeed（清洗后: MiniMax-M2.7-highspeed）未找到定价信息，成本将记录为 0
+[2026-04-13][00:42:48][WARN][cc_switch_lib::proxy::usage::logger] [USG-002] 模型定价未找到，成本将记录为 0: MiniMax-M2.7-highspeed
+[2026-04-13][00:42:49][WARN][cc_switch_lib::services::usage_stats] 模型 MiniMax-M2.7-highspeed（清洗后: MiniMax-M2.7-highspeed）未找到定价信息，成本将记录为 0
+[2026-04-13][00:42:49][WARN][cc_switch_lib::proxy::usage::logger] [USG-002] 模型定价未找到，成本将记录为 0: MiniMax-M2.7-highspeed
+[2026-04-13][00:42:56][INFO][cc_switch_lib::proxy::forwarder] [Claude] >>> 请求 URL: https://api.minimaxi.com/anthropic/v1/messages?beta=true (model=MiniMax-M2.7-highspeed)
+[2026-04-13][00:42:59][WARN][cc_switch_lib::services::usage_stats] 模型 MiniMax-M2.7-highspeed（清洗后: MiniMax-M2.7-highspeed）未找到定价信息，成本将记录为 0
+[2026-04-13][00:42:59][WARN][cc_switch_lib::proxy::usage::logger] [USG-002] 模型定价未找到，成本将记录为 0: MiniMax-M2.7-highspeed
+[2026-04-13][00:43:01][INFO][cc_switch_lib::proxy::forwarder] [Claude] >>> 请求 URL: https://api.minimaxi.com/anthropic/v1/messages?beta=true (model=MiniMax-M2.7-highspeed)
+[2026-04-13][00:43:05][INFO][cc_switch_lib::proxy::forwarder] [Claude] >>> 请求 URL: https://api.minimaxi.com/anthropic/v1/messages?beta=true (model=MiniMax-M2.7-highspeed)
+[2026-04-13][00:43:08][WARN][cc_switch_lib::services::usage_stats] 模型 MiniMax-M2.7-highspeed（清洗后: MiniMax-M2.7-highspeed）未找到定价信息，成本将记录为 0
+[2026-04-13][00:43:08][WARN][cc_switch_lib::proxy::usage::logger] [USG-002] 模型定价未找到，成本将记录为 0: MiniMax-M2.7-highspeed
+[2026-04-13][00:43:12][WARN][cc_switch_lib::services::usage_stats] 模型 MiniMax-M2.7-highspeed（清洗后: MiniMax-M2.7-highspeed）未找到定价信息，成本将记录为 0
+[2026-04-13][00:43:12][WARN][cc_switch_lib::proxy::usage::logger] [USG-002] 模型定价未找到，成本将记录为 0: MiniMax-M2.7-highspeed
+[2026-04-13][00:43:15][INFO][cc_switch_lib::proxy::forwarder] [Claude] >>> 请求 URL: https://api.minimaxi.com/anthropic/v1/messages?beta=true (model=MiniMax-M2.7-highspeed)
+[2026-04-13][00:43:20][WARN][cc_switch_lib::services::usage_stats] 模型 MiniMax-M2.7-highspeed（清洗后: MiniMax-M2.7-highspeed）未找到定价信息，成本将记录为 0
+[2026-04-13][00:43:20][WARN][cc_switch_lib::proxy::usage::logger] [USG-002] 模型定价未找到，成本将记录为 0: MiniMax-M2.7-highspeed
+[2026-04-13][00:43:27][INFO][cc_switch_lib::proxy::forwarder] [Claude] >>> 请求 URL: https://api.minimaxi.com/anthropic/v1/messages?beta=true (model=MiniMax-M2.7-highspeed)
+[2026-04-13][00:43:32][INFO][cc_switch_lib::proxy::forwarder] [Claude] >>> 请求 URL: https://api.minimaxi.com/anthropic/v1/messages?beta=true (model=MiniMax-M2.7-highspeed)
+[2026-04-13][00:43:34][INFO][cc_switch_lib::proxy::forwarder] [Claude] >>> 请求 URL: https://api.minimaxi.com/anthropic/v1/messages?beta=true (model=MiniMax-M2.7-highspeed)
+[2026-04-13][00:43:35][WARN][cc_switch_lib::services::usage_stats] 模型 MiniMax-M2.7-highspeed（清洗后: MiniMax-M2.7-highspeed）未找到定价信息，成本将记录为 0
+[2026-04-13][00:43:35][WARN][cc_switch_lib::proxy::usage::logger] [USG-002] 模型定价未找到，成本将记录为 0: MiniMax-M2.7-highspeed
+[2026-04-13][00:43:36][WARN][cc_switch_lib::services::usage_stats] 模型 MiniMax-M2.7-highspeed（清洗后: MiniMax-M2.7-highspeed）未找到定价信息，成本将记录为 0
+[2026-04-13][00:43:36][WARN][cc_switch_lib::proxy::usage::logger] [USG-002] 模型定价未找到，成本将记录为 0: MiniMax-M2.7-highspeed
+[2026-04-13][00:43:37][WARN][cc_switch_lib::services::usage_stats] 模型 MiniMax-M2.7-highspeed（清洗后: MiniMax-M2.7-highspeed）未找到定价信息，成本将记录为 0
+[2026-04-13][00:43:37][WARN][cc_switch_lib::proxy::usage::logger] [USG-002] 模型定价未找到，成本将记录为 0: MiniMax-M2.7-highspeed
+[2026-04-13][00:43:41][INFO][cc_switch_lib::proxy::forwarder] [Claude] >>> 请求 URL: https://api.minimaxi.com/anthropic/v1/messages?beta=true (model=MiniMax-M2.7-highspeed)
+[2026-04-13][00:43:43][WARN][cc_switch_lib::services::usage_stats] 模型 MiniMax-M2.7-highspeed（清洗后: MiniMax-M2.7-highspeed）未找到定价信息，成本将记录为 0
+[2026-04-13][00:43:43][WARN][cc_switch_lib::proxy::usage::logger] [USG-002] 模型定价未找到，成本将记录为 0: MiniMax-M2.7-highspeed
+[2026-04-13][00:43:43][INFO][cc_switch_lib::proxy::forwarder] [Claude] >>> 请求 URL: https://api.minimaxi.com/anthropic/v1/messages?beta=true (model=MiniMax-M2.7-highspeed)
+[2026-04-13][00:43:45][INFO][cc_switch_lib::proxy::forwarder] [Claude] >>> 请求 URL: https://api.minimaxi.com/anthropic/v1/messages?beta=true (model=MiniMax-M2.7-highspeed)
+[2026-04-13][00:43:46][WARN][cc_switch_lib::services::usage_stats] 模型 MiniMax-M2.7-highspeed（清洗后: MiniMax-M2.7-highspeed）未找到定价信息，成本将记录为 0
+[2026-04-13][00:43:46][WARN][cc_switch_lib::proxy::usage::logger] [USG-002] 模型定价未找到，成本将记录为 0: MiniMax-M2.7-highspeed
+[2026-04-13][00:43:48][INFO][cc_switch_lib::proxy::forwarder] [Claude] >>> 请求 URL: https://api.minimaxi.com/anthropic/v1/messages?beta=true (model=MiniMax-M2.7-highspeed)
+[2026-04-13][00:43:51][WARN][cc_switch_lib::services::usage_stats] 模型 MiniMax-M2.7-highspeed（清洗后: MiniMax-M2.7-highspeed）未找到定价信息，成本将记录为 0
+[2026-04-13][00:43:51][WARN][cc_switch_lib::proxy::usage::logger] [USG-002] 模型定价未找到，成本将记录为 0: MiniMax-M2.7-highspeed
+[2026-04-13][00:43:52][INFO][cc_switch_lib::proxy::forwarder] [Claude] >>> 请求 URL: https://api.minimaxi.com/anthropic/v1/messages?beta=true (model=MiniMax-M2.7-highspeed)
+[2026-04-13][00:43:53][WARN][cc_switch_lib::services::usage_stats] 模型 MiniMax-M2.7-highspeed（清洗后: MiniMax-M2.7-highspeed）未找到定价信息，成本将记录为 0
+[2026-04-13][00:43:53][WARN][cc_switch_lib::proxy::usage::logger] [USG-002] 模型定价未找到，成本将记录为 0: MiniMax-M2.7-highspeed
+[2026-04-13][00:43:58][WARN][cc_switch_lib::services::usage_stats] 模型 MiniMax-M2.7-highspeed（清洗后: MiniMax-M2.7-highspeed）未找到定价信息，成本将记录为 0
+[2026-04-13][00:43:58][WARN][cc_switch_lib::proxy::usage::logger] [USG-002] 模型定价未找到，成本将记录为 0: MiniMax-M2.7-highspeed
+[2026-04-13][00:43:59][INFO][cc_switch_lib::proxy::forwarder] [Claude] >>> 请求 URL: https://api.minimaxi.com/anthropic/v1/messages?beta=true (model=MiniMax-M2.7-highspeed)
+[2026-04-13][00:44:08][WARN][cc_switch_lib::services::usage_stats] 模型 MiniMax-M2.7-highspeed（清洗后: MiniMax-M2.7-highspeed）未找到定价信息，成本将记录为 0
+[2026-04-13][00:44:08][WARN][cc_switch_lib::proxy::usage::logger] [USG-002] 模型定价未找到，成本将记录为 0: MiniMax-M2.7-highspeed
+[2026-04-13][00:44:09][INFO][cc_switch_lib::proxy::forwarder] [Claude] >>> 请求 URL: https://api.minimaxi.com/anthropic/v1/messages?beta=true (model=MiniMax-M2.7-highspeed)
+[2026-04-13][00:44:10][INFO][cc_switch_lib::proxy::forwarder] [Claude] >>> 请求 URL: https://api.minimaxi.com/anthropic/v1/messages?beta=true (model=MiniMax-M2.7-highspeed)
+[2026-04-13][00:44:14][WARN][cc_switch_lib::services::usage_stats] 模型 MiniMax-M2.7-highspeed（清洗后: MiniMax-M2.7-highspeed）未找到定价信息，成本将记录为 0
+[2026-04-13][00:44:14][WARN][cc_switch_lib::proxy::usage::logger] [USG-002] 模型定价未找到，成本将记录为 0: MiniMax-M2.7-highspeed
+[2026-04-13][00:44:14][WARN][cc_switch_lib::services::usage_stats] 模型 MiniMax-M2.7-highspeed（清洗后: MiniMax-M2.7-highspeed）未找到定价信息，成本将记录为 0
+[2026-04-13][00:44:14][WARN][cc_switch_lib::proxy::usage::logger] [USG-002] 模型定价未找到，成本将记录为 0: MiniMax-M2.7-highspeed
+[2026-04-13][00:44:33][INFO][cc_switch_lib::proxy::forwarder] [Claude] >>> 请求 URL: https://api.minimaxi.com/anthropic/v1/messages?beta=true (model=MiniMax-M2.7-highspeed)
+[2026-04-13][00:44:38][WARN][cc_switch_lib::services::usage_stats] 模型 MiniMax-M2.7-highspeed（清洗后: MiniMax-M2.7-highspeed）未找到定价信息，成本将记录为 0
+[2026-04-13][00:44:38][WARN][cc_switch_lib::proxy::usage::logger] [USG-002] 模型定价未找到，成本将记录为 0: MiniMax-M2.7-highspeed
+[2026-04-13][00:45:54][INFO][cc_switch_lib::proxy::forwarder] [Claude] >>> 请求 URL: https://api.minimaxi.com/anthropic/v1/messages?beta=true (model=MiniMax-M2.7-highspeed)
+[2026-04-13][00:45:57][INFO][cc_switch_lib::proxy::forwarder] [Claude] >>> 请求 URL: https://api.minimaxi.com/anthropic/v1/messages?beta=true (model=MiniMax-M2.7-highspeed)
+[2026-04-13][00:46:01][WARN][cc_switch_lib::services::usage_stats] 模型 MiniMax-M2.7-highspeed（清洗后: MiniMax-M2.7-highspeed）未找到定价信息，成本将记录为 0
+[2026-04-13][00:46:01][WARN][cc_switch_lib::proxy::usage::logger] [USG-002] 模型定价未找到，成本将记录为 0: MiniMax-M2.7-highspeed
+[2026-04-13][00:46:02][WARN][cc_switch_lib::services::usage_stats] 模型 MiniMax-M2.7-highspeed（清洗后: MiniMax-M2.7-highspeed）未找到定价信息，成本将记录为 0
+[2026-04-13][00:46:02][WARN][cc_switch_lib::proxy::usage::logger] [USG-002] 模型定价未找到，成本将记录为 0: MiniMax-M2.7-highspeed
+[2026-04-13][00:46:17][INFO][cc_switch_lib::proxy::forwarder] [Claude] >>> 请求 URL: https://api.minimaxi.com/anthropic/v1/messages?beta=true (model=MiniMax-M2.7-highspeed)
+[2026-04-13][00:46:20][WARN][cc_switch_lib::services::usage_stats] 模型 MiniMax-M2.7-highspeed（清洗后: MiniMax-M2.7-highspeed）未找到定价信息，成本将记录为 0
+[2026-04-13][00:46:20][WARN][cc_switch_lib::proxy::usage::logger] [USG-002] 模型定价未找到，成本将记录为 0: MiniMax-M2.7-highspeed
+[2026-04-13][00:46:33][INFO][cc_switch_lib::proxy::forwarder] [Claude] >>> 请求 URL: https://api.minimaxi.com/anthropic/v1/messages?beta=true (model=MiniMax-M2.7-highspeed)
+[2026-04-13][00:46:35][WARN][cc_switch_lib::services::usage_stats] 模型 MiniMax-M2.7-highspeed（清洗后: MiniMax-M2.7-highspeed）未找到定价信息，成本将记录为 0
+[2026-04-13][00:46:35][WARN][cc_switch_lib::proxy::usage::logger] [USG-002] 模型定价未找到，成本将记录为 0: MiniMax-M2.7-highspeed
+[2026-04-13][00:46:57][INFO][cc_switch_lib::proxy::forwarder] [Claude] >>> 请求 URL: https://api.minimaxi.com/anthropic/v1/messages?beta=true (model=MiniMax-M2.7-highspeed)
+[2026-04-13][00:47:00][WARN][cc_switch_lib::services::usage_stats] 模型 MiniMax-M2.7-highspeed（清洗后: MiniMax-M2.7-highspeed）未找到定价信息，成本将记录为 0
+[2026-04-13][00:47:00][WARN][cc_switch_lib::proxy::usage::logger] [USG-002] 模型定价未找到，成本将记录为 0: MiniMax-M2.7-highspeed
+[2026-04-13][00:47:06][INFO][cc_switch_lib::proxy::forwarder] [Claude] >>> 请求 URL: https://api.minimaxi.com/anthropic/v1/messages?beta=true (model=MiniMax-M2.7-highspeed)
+[2026-04-13][00:47:08][WARN][cc_switch_lib::services::usage_stats] 模型 MiniMax-M2.7-highspeed（清洗后: MiniMax-M2.7-highspeed）未找到定价信息，成本将记录为 0
+[2026-04-13][00:47:08][WARN][cc_switch_lib::proxy::usage::logger] [USG-002] 模型定价未找到，成本将记录为 0: MiniMax-M2.7-highspeed
+[2026-04-13][00:47:14][INFO][cc_switch_lib::proxy::forwarder] [Claude] >>> 请求 URL: https://api.minimaxi.com/anthropic/v1/messages?beta=true (model=MiniMax-M2.7-highspeed)
+[2026-04-13][00:47:17][WARN][cc_switch_lib::services::usage_stats] 模型 MiniMax-M2.7-highspeed（清洗后: MiniMax-M2.7-highspeed）未找到定价信息，成本将记录为 0
+[2026-04-13][00:47:17][WARN][cc_switch_lib::proxy::usage::logger] [USG-002] 模型定价未找到，成本将记录为 0: MiniMax-M2.7-highspeed
+[2026-04-13][00:47:23][INFO][cc_switch_lib::proxy::forwarder] [Claude] >>> 请求 URL: https://api.minimaxi.com/anthropic/v1/messages?beta=true (model=MiniMax-M2.7-highspeed)
+[2026-04-13][00:47:27][WARN][cc_switch_lib::services::usage_stats] 模型 MiniMax-M2.7-highspeed（清洗后: MiniMax-M2.7-highspeed）未找到定价信息，成本将记录为 0
+[2026-04-13][00:47:27][WARN][cc_switch_lib::proxy::usage::logger] [USG-002] 模型定价未找到，成本将记录为 0: MiniMax-M2.7-highspeed
+[2026-04-13][00:47:33][INFO][cc_switch_lib::proxy::forwarder] [Claude] >>> 请求 URL: https://api.minimaxi.com/anthropic/v1/messages?beta=true (model=MiniMax-M2.7-highspeed)
+[2026-04-13][00:47:38][WARN][cc_switch_lib::services::usage_stats] 模型 MiniMax-M2.7-highspeed（清洗后: MiniMax-M2.7-highspeed）未找到定价信息，成本将记录为 0
+[2026-04-13][00:47:38][WARN][cc_switch_lib::proxy::usage::logger] [USG-002] 模型定价未找到，成本将记录为 0: MiniMax-M2.7-highspeed
+[2026-04-13][00:48:49][INFO][cc_switch_lib::proxy::forwarder] [Claude] >>> 请求 URL: https://api.minimaxi.com/anthropic/v1/messages?beta=true (model=MiniMax-M2.7-highspeed)
+[2026-04-13][00:48:51][INFO][cc_switch_lib::proxy::forwarder] [Claude] >>> 请求 URL: https://api.minimaxi.com/anthropic/v1/messages?beta=true (model=MiniMax-M2.7-highspeed)
+[2026-04-13][00:48:51][WARN][cc_switch_lib::services::usage_stats] 模型 MiniMax-M2.7-highspeed（清洗后: MiniMax-M2.7-highspeed）未找到定价信息，成本将记录为 0
+[2026-04-13][00:48:51][WARN][cc_switch_lib::proxy::usage::logger] [USG-002] 模型定价未找到，成本将记录为 0: MiniMax-M2.7-highspeed
+[2026-04-13][00:48:55][WARN][cc_switch_lib::services::usage_stats] 模型 MiniMax-M2.7-highspeed（清洗后: MiniMax-M2.7-highspeed）未找到定价信息，成本将记录为 0
+[2026-04-13][00:48:55][WARN][cc_switch_lib::proxy::usage::logger] [USG-002] 模型定价未找到，成本将记录为 0: MiniMax-M2.7-highspeed
+[2026-04-13][00:48:58][INFO][cc_switch_lib::proxy::forwarder] [Claude] >>> 请求 URL: https://api.minimaxi.com/anthropic/v1/messages?beta=true (model=MiniMax-M2.7-highspeed)
+[2026-04-13][00:49:01][INFO][cc_switch_lib::proxy::forwarder] [Claude] >>> 请求 URL: https://api.minimaxi.com/anthropic/v1/messages?beta=true (model=MiniMax-M2.7-highspeed)
+[2026-04-13][00:49:04][WARN][cc_switch_lib::services::usage_stats] 模型 MiniMax-M2.7-highspeed（清洗后: MiniMax-M2.7-highspeed）未找到定价信息，成本将记录为 0
+[2026-04-13][00:49:04][WARN][cc_switch_lib::proxy::usage::logger] [USG-002] 模型定价未找到，成本将记录为 0: MiniMax-M2.7-highspeed
+[2026-04-13][00:49:04][WARN][cc_switch_lib::services::usage_stats] 模型 MiniMax-M2.7-highspeed（清洗后: MiniMax-M2.7-highspeed）未找到定价信息，成本将记录为 0
+[2026-04-13][00:49:04][WARN][cc_switch_lib::proxy::usage::logger] [USG-002] 模型定价未找到，成本将记录为 0: MiniMax-M2.7-highspeed
+[2026-04-13][00:49:10][INFO][cc_switch_lib::proxy::forwarder] [Claude] >>> 请求 URL: https://api.minimaxi.com/anthropic/v1/messages?beta=true (model=MiniMax-M2.7-highspeed)
+[2026-04-13][00:49:18][WARN][cc_switch_lib::services::usage_stats] 模型 MiniMax-M2.7-highspeed（清洗后: MiniMax-M2.7-highspeed）未找到定价信息，成本将记录为 0
+[2026-04-13][00:49:18][WARN][cc_switch_lib::proxy::usage::logger] [USG-002] 模型定价未找到，成本将记录为 0: MiniMax-M2.7-highspeed
+[2026-04-13][00:49:31][INFO][cc_switch_lib::proxy::forwarder] [Claude] >>> 请求 URL: https://api.minimaxi.com/anthropic/v1/messages?beta=true (model=MiniMax-M2.7-highspeed)
+[2026-04-13][00:49:31][WARN][cc_switch_lib::proxy::forwarder] [claude] [FWD-003] Provider MiniMax 请求失败: 上游 HTTP 400: invalid params
+[2026-04-13][00:49:31][INFO][cc_switch_lib::proxy::forwarder] [Claude] >>> 请求 URL: https://api.minimaxi.com/anthropic/v1/messages?beta=true (model=MiniMax-M2.7-highspeed)
+[2026-04-13][00:49:42][WARN][cc_switch_lib::services::usage_stats] 模型 MiniMax-M2.7-highspeed（清洗后: MiniMax-M2.7-highspeed）未找到定价信息，成本将记录为 0
+[2026-04-13][00:49:42][WARN][cc_switch_lib::proxy::usage::logger] [USG-002] 模型定价未找到，成本将记录为 0: MiniMax-M2.7-highspeed
+[2026-04-13][00:49:43][INFO][cc_switch_lib::proxy::forwarder] [Claude] >>> 请求 URL: https://api.minimaxi.com/anthropic/v1/messages?beta=true (model=MiniMax-M2.7-highspeed)
+[2026-04-13][00:49:45][WARN][cc_switch_lib::services::usage_stats] 模型 MiniMax-M2.7-highspeed（清洗后: MiniMax-M2.7-highspeed）未找到定价信息，成本将记录为 0
+[2026-04-13][00:49:45][WARN][cc_switch_lib::proxy::usage::logger] [USG-002] 模型定价未找到，成本将记录为 0: MiniMax-M2.7-highspeed
+[2026-04-13][00:49:51][INFO][cc_switch_lib::proxy::forwarder] [Claude] >>> 请求 URL: https://api.minimaxi.com/anthropic/v1/messages?beta=true (model=MiniMax-M2.7-highspeed)
+[2026-04-13][00:49:52][INFO][cc_switch_lib::proxy::forwarder] [Claude] >>> 请求 URL: https://api.minimaxi.com/anthropic/v1/messages?beta=true (model=MiniMax-M2.7-highspeed)
+[2026-04-13][00:49:56][WARN][cc_switch_lib::services::usage_stats] 模型 MiniMax-M2.7-highspeed（清洗后: MiniMax-M2.7-highspeed）未找到定价信息，成本将记录为 0
+[2026-04-13][00:49:56][WARN][cc_switch_lib::proxy::usage::logger] [USG-002] 模型定价未找到，成本将记录为 0: MiniMax-M2.7-highspeed
+[2026-04-13][00:49:58][WARN][cc_switch_lib::services::usage_stats] 模型 MiniMax-M2.7-highspeed（清洗后: MiniMax-M2.7-highspeed）未找到定价信息，成本将记录为 0
+[2026-04-13][00:49:58][WARN][cc_switch_lib::proxy::usage::logger] [USG-002] 模型定价未找到，成本将记录为 0: MiniMax-M2.7-highspeed
+[2026-04-13][00:50:17][INFO][cc_switch_lib::proxy::forwarder] [Claude] >>> 请求 URL: https://api.minimaxi.com/anthropic/v1/messages?beta=true (model=MiniMax-M2.7-highspeed)
+[2026-04-13][00:50:27][WARN][cc_switch_lib::services::usage_stats] 模型 MiniMax-M2.7-highspeed（清洗后: MiniMax-M2.7-highspeed）未找到定价信息，成本将记录为 0
+[2026-04-13][00:50:27][WARN][cc_switch_lib::proxy::usage::logger] [USG-002] 模型定价未找到，成本将记录为 0: MiniMax-M2.7-highspeed
+[2026-04-13][00:50:30][INFO][cc_switch_lib::proxy::forwarder] [Claude] >>> 请求 URL: https://api.minimaxi.com/anthropic/v1/messages?beta=true (model=MiniMax-M2.7-highspeed)
+[2026-04-13][00:50:30][INFO][cc_switch_lib::proxy::forwarder] [Claude] >>> 请求 URL: https://api.minimaxi.com/anthropic/v1/messages?beta=true (model=MiniMax-M2.7-highspeed)
+[2026-04-13][00:50:30][WARN][cc_switch_lib::proxy::forwarder] [claude] [FWD-003] Provider MiniMax 请求失败: 上游 HTTP 400: invalid params
+[2026-04-13][00:50:32][WARN][cc_switch_lib::services::usage_stats] 模型 MiniMax-M2.7-highspeed（清洗后: MiniMax-M2.7-highspeed）未找到定价信息，成本将记录为 0
+[2026-04-13][00:50:32][WARN][cc_switch_lib::proxy::usage::logger] [USG-002] 模型定价未找到，成本将记录为 0: MiniMax-M2.7-highspeed
+[2026-04-13][00:50:39][INFO][cc_switch_lib::proxy::forwarder] [Claude] >>> 请求 URL: https://api.minimaxi.com/anthropic/v1/messages?beta=true (model=MiniMax-M2.7-highspeed)
+[2026-04-13][00:50:42][WARN][cc_switch_lib::services::usage_stats] 模型 MiniMax-M2.7-highspeed（清洗后: MiniMax-M2.7-highspeed）未找到定价信息，成本将记录为 0
+[2026-04-13][00:50:42][WARN][cc_switch_lib::proxy::usage::logger] [USG-002] 模型定价未找到，成本将记录为 0: MiniMax-M2.7-highspeed
+[2026-04-13][00:50:44][INFO][cc_switch_lib::proxy::forwarder] [Claude] >>> 请求 URL: https://api.minimaxi.com/anthropic/v1/messages?beta=true (model=MiniMax-M2.7-highspeed)
+[2026-04-13][00:50:46][INFO][cc_switch_lib::proxy::forwarder] [Claude] >>> 请求 URL: https://api.minimaxi.com/anthropic/v1/messages?beta=true (model=MiniMax-M2.7-highspeed)
+[2026-04-13][00:50:49][INFO][cc_switch_lib::proxy::forwarder] [Claude] >>> 请求 URL: https://api.minimaxi.com/anthropic/v1/messages?beta=true (model=MiniMax-M2.7-highspeed)
+[2026-04-13][00:50:49][WARN][cc_switch_lib::services::usage_stats] 模型 MiniMax-M2.7-highspeed（清洗后: MiniMax-M2.7-highspeed）未找到定价信息，成本将记录为 0
+[2026-04-13][00:50:49][WARN][cc_switch_lib::proxy::usage::logger] [USG-002] 模型定价未找到，成本将记录为 0: MiniMax-M2.7-highspeed
+[2026-04-13][00:50:52][WARN][cc_switch_lib::services::usage_stats] 模型 MiniMax-M2.7-highspeed（清洗后: MiniMax-M2.7-highspeed）未找到定价信息，成本将记录为 0
+[2026-04-13][00:50:52][WARN][cc_switch_lib::proxy::usage::logger] [USG-002] 模型定价未找到，成本将记录为 0: MiniMax-M2.7-highspeed
+[2026-04-13][00:50:57][WARN][cc_switch_lib::services::usage_stats] 模型 MiniMax-M2.7-highspeed（清洗后: MiniMax-M2.7-highspeed）未找到定价信息，成本将记录为 0
+[2026-04-13][00:50:57][WARN][cc_switch_lib::proxy::usage::logger] [USG-002] 模型定价未找到，成本将记录为 0: MiniMax-M2.7-highspeed

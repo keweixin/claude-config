@@ -1,0 +1,17 @@
+{
+  "version": 1,
+  "entries": [
+    {
+      "sessionId": "9bae347c-2236-4895-b765-9eb2d3037cf0",
+      "fullPath": "C:\\Users\\Administrator\\.claude\\projects\\C--WINDOWS-system32\\9bae347c-2236-4895-b765-9eb2d3037cf0.jsonl",
+      "fileMtime": 1771421469437,
+      "firstPrompt": "No prompt",
+      "messageCount": 10,
+      "created": "2026-02-18T13:26:23.951Z",
+      "modified": "2026-02-18T13:31:09.383Z",
+      "gitBranch": "",
+      "projectPath": "C:\\WINDOWS\\system32",
+      "isSidechain": false
+    }
+  ]
+}

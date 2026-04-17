@@ -1,0 +1,1415 @@
+Stopping Windows Search...
+Deleting profile directory...
+Remove-Item : 无法删除项 C:\Users\Administrator\.gemini\antigravity-browser-profile\Default\Cache\No_Vary_Search\journa
+l.baj: 文件“journal.baj”正由另一进程使用，因此该进程无法访问此文件。
+所在位置 C:\Users\Administrator\cleanup_aggressive.ps1:16 字符: 5
++     Remove-Item -Path $profileDir -Recurse -Force -ErrorAction Contin ...
++     ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+    + CategoryInfo          : WriteError: (journal.baj:FileInfo) [Remove-Item], IOException
+    + FullyQualifiedErrorId : RemoveFileSystemItemIOError,Microsoft.PowerShell.Commands.RemoveItemCommand
+Remove-Item : 无法删除项 C:\Users\Administrator\.gemini\antigravity-browser-profile\Default\Cache\No_Vary_Search: 目录
+不是空的。
+所在位置 C:\Users\Administrator\cleanup_aggressive.ps1:16 字符: 5
++     Remove-Item -Path $profileDir -Recurse -Force -ErrorAction Contin ...
++     ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+    + CategoryInfo          : WriteError: (No_Vary_Search:DirectoryInfo) [Remove-Item], IOException
+    + FullyQualifiedErrorId : RemoveFileSystemItemIOError,Microsoft.PowerShell.Commands.RemoveItemCommand
+Remove-Item : 无法删除项 C:\Users\Administrator\.gemini\antigravity-browser-profile\Default\Cache: 目录不是空的。
+所在位置 C:\Users\Administrator\cleanup_aggressive.ps1:16 字符: 5
++     Remove-Item -Path $profileDir -Recurse -Force -ErrorAction Contin ...
++     ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+    + CategoryInfo          : WriteError: (Cache:DirectoryInfo) [Remove-Item], IOException
+    + FullyQualifiedErrorId : RemoveFileSystemItemIOError,Microsoft.PowerShell.Commands.RemoveItemCommand
+Remove-Item : 无法删除项 C:\Users\Administrator\.gemini\antigravity-browser-profile\Default\Extension Rules\000003.log:
+ 文件“000003.log”正由另一进程使用，因此该进程无法访问此文件。
+所在位置 C:\Users\Administrator\cleanup_aggressive.ps1:16 字符: 5
++     Remove-Item -Path $profileDir -Recurse -Force -ErrorAction Contin ...
++     ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+    + CategoryInfo          : WriteError: (000003.log:FileInfo) [Remove-Item], IOException
+    + FullyQualifiedErrorId : RemoveFileSystemItemIOError,Microsoft.PowerShell.Commands.RemoveItemCommand
+Remove-Item : 无法删除项 C:\Users\Administrator\.gemini\antigravity-browser-profile\Default\Extension Rules\LOCK: 文件“
+LOCK”正由另一进程使用，因此该进程无法访问此文件。
+所在位置 C:\Users\Administrator\cleanup_aggressive.ps1:16 字符: 5
++     Remove-Item -Path $profileDir -Recurse -Force -ErrorAction Contin ...
++     ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+    + CategoryInfo          : WriteError: (LOCK:FileInfo) [Remove-Item], IOException
+    + FullyQualifiedErrorId : RemoveFileSystemItemIOError,Microsoft.PowerShell.Commands.RemoveItemCommand
+Remove-Item : 无法删除项 C:\Users\Administrator\.gemini\antigravity-browser-profile\Default\Extension Rules\LOG: 文件“L
+OG”正由另一进程使用，因此该进程无法访问此文件。
+所在位置 C:\Users\Administrator\cleanup_aggressive.ps1:16 字符: 5
++     Remove-Item -Path $profileDir -Recurse -Force -ErrorAction Contin ...
++     ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+    + CategoryInfo          : WriteError: (LOG:FileInfo) [Remove-Item], IOException
+    + FullyQualifiedErrorId : RemoveFileSystemItemIOError,Microsoft.PowerShell.Commands.RemoveItemCommand
+Remove-Item : 无法删除项 C:\Users\Administrator\.gemini\antigravity-browser-profile\Default\Extension Rules\MANIFEST-00
+0001: 文件“MANIFEST-000001”正由另一进程使用，因此该进程无法访问此文件。
+所在位置 C:\Users\Administrator\cleanup_aggressive.ps1:16 字符: 5
++     Remove-Item -Path $profileDir -Recurse -Force -ErrorAction Contin ...
++     ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+    + CategoryInfo          : WriteError: (MANIFEST-000001:FileInfo) [Remove-Item], IOException
+    + FullyQualifiedErrorId : RemoveFileSystemItemIOError,Microsoft.PowerShell.Commands.RemoveItemCommand
+Remove-Item : 无法删除项 C:\Users\Administrator\.gemini\antigravity-browser-profile\Default\Extension Rules: 目录不是空
+的。
+所在位置 C:\Users\Administrator\cleanup_aggressive.ps1:16 字符: 5
++     Remove-Item -Path $profileDir -Recurse -Force -ErrorAction Contin ...
++     ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+    + CategoryInfo          : WriteError: (Extension Rules:DirectoryInfo) [Remove-Item], IOException
+    + FullyQualifiedErrorId : RemoveFileSystemItemIOError,Microsoft.PowerShell.Commands.RemoveItemCommand
+Remove-Item : 无法删除项 C:\Users\Administrator\.gemini\antigravity-browser-profile\Default\Extension Scripts\000003.lo
+g: 文件“000003.log”正由另一进程使用，因此该进程无法访问此文件。
+所在位置 C:\Users\Administrator\cleanup_aggressive.ps1:16 字符: 5
++     Remove-Item -Path $profileDir -Recurse -Force -ErrorAction Contin ...
++     ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+    + CategoryInfo          : WriteError: (000003.log:FileInfo) [Remove-Item], IOException
+    + FullyQualifiedErrorId : RemoveFileSystemItemIOError,Microsoft.PowerShell.Commands.RemoveItemCommand
+Remove-Item : 无法删除项 C:\Users\Administrator\.gemini\antigravity-browser-profile\Default\Extension Scripts\LOCK: 文
+件“LOCK”正由另一进程使用，因此该进程无法访问此文件。
+所在位置 C:\Users\Administrator\cleanup_aggressive.ps1:16 字符: 5
++     Remove-Item -Path $profileDir -Recurse -Force -ErrorAction Contin ...
++     ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+    + CategoryInfo          : WriteError: (LOCK:FileInfo) [Remove-Item], IOException
+    + FullyQualifiedErrorId : RemoveFileSystemItemIOError,Microsoft.PowerShell.Commands.RemoveItemCommand
+Remove-Item : 无法删除项 C:\Users\Administrator\.gemini\antigravity-browser-profile\Default\Extension Scripts\LOG: 文件
+“LOG”正由另一进程使用，因此该进程无法访问此文件。
+所在位置 C:\Users\Administrator\cleanup_aggressive.ps1:16 字符: 5
++     Remove-Item -Path $profileDir -Recurse -Force -ErrorAction Contin ...
++     ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+    + CategoryInfo          : WriteError: (LOG:FileInfo) [Remove-Item], IOException
+    + FullyQualifiedErrorId : RemoveFileSystemItemIOError,Microsoft.PowerShell.Commands.RemoveItemCommand
+Remove-Item : 无法删除项 C:\Users\Administrator\.gemini\antigravity-browser-profile\Default\Extension Scripts\MANIFEST-
+000001: 文件“MANIFEST-000001”正由另一进程使用，因此该进程无法访问此文件。
+所在位置 C:\Users\Administrator\cleanup_aggressive.ps1:16 字符: 5
++     Remove-Item -Path $profileDir -Recurse -Force -ErrorAction Contin ...
++     ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+    + CategoryInfo          : WriteError: (MANIFEST-000001:FileInfo) [Remove-Item], IOException
+    + FullyQualifiedErrorId : RemoveFileSystemItemIOError,Microsoft.PowerShell.Commands.RemoveItemCommand
+Remove-Item : 无法删除项 C:\Users\Administrator\.gemini\antigravity-browser-profile\Default\Extension Scripts: 目录不是
+空的。
+所在位置 C:\Users\Administrator\cleanup_aggressive.ps1:16 字符: 5
++     Remove-Item -Path $profileDir -Recurse -Force -ErrorAction Contin ...
++     ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+    + CategoryInfo          : WriteError: (Extension Scripts:DirectoryInfo) [Remove-Item], IOException
+    + FullyQualifiedErrorId : RemoveFileSystemItemIOError,Microsoft.PowerShell.Commands.RemoveItemCommand
+Remove-Item : 无法删除项 C:\Users\Administrator\.gemini\antigravity-browser-profile\Default\Extension State\000003.log:
+ 文件“000003.log”正由另一进程使用，因此该进程无法访问此文件。
+所在位置 C:\Users\Administrator\cleanup_aggressive.ps1:16 字符: 5
++     Remove-Item -Path $profileDir -Recurse -Force -ErrorAction Contin ...
++     ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+    + CategoryInfo          : WriteError: (000003.log:FileInfo) [Remove-Item], IOException
+    + FullyQualifiedErrorId : RemoveFileSystemItemIOError,Microsoft.PowerShell.Commands.RemoveItemCommand
+Remove-Item : 无法删除项 C:\Users\Administrator\.gemini\antigravity-browser-profile\Default\Extension State\LOCK: 文件“
+LOCK”正由另一进程使用，因此该进程无法访问此文件。
+所在位置 C:\Users\Administrator\cleanup_aggressive.ps1:16 字符: 5
++     Remove-Item -Path $profileDir -Recurse -Force -ErrorAction Contin ...
++     ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+    + CategoryInfo          : WriteError: (LOCK:FileInfo) [Remove-Item], IOException
+    + FullyQualifiedErrorId : RemoveFileSystemItemIOError,Microsoft.PowerShell.Commands.RemoveItemCommand
+Remove-Item : 无法删除项 C:\Users\Administrator\.gemini\antigravity-browser-profile\Default\Extension State\LOG: 文件“L
+OG”正由另一进程使用，因此该进程无法访问此文件。
+所在位置 C:\Users\Administrator\cleanup_aggressive.ps1:16 字符: 5
++     Remove-Item -Path $profileDir -Recurse -Force -ErrorAction Contin ...
++     ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+    + CategoryInfo          : WriteError: (LOG:FileInfo) [Remove-Item], IOException
+    + FullyQualifiedErrorId : RemoveFileSystemItemIOError,Microsoft.PowerShell.Commands.RemoveItemCommand
+Remove-Item : 无法删除项 C:\Users\Administrator\.gemini\antigravity-browser-profile\Default\Extension State\MANIFEST-00
+0001: 文件“MANIFEST-000001”正由另一进程使用，因此该进程无法访问此文件。
+所在位置 C:\Users\Administrator\cleanup_aggressive.ps1:16 字符: 5
++     Remove-Item -Path $profileDir -Recurse -Force -ErrorAction Contin ...
++     ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+    + CategoryInfo          : WriteError: (MANIFEST-000001:FileInfo) [Remove-Item], IOException
+    + FullyQualifiedErrorId : RemoveFileSystemItemIOError,Microsoft.PowerShell.Commands.RemoveItemCommand
+Remove-Item : 无法删除项 C:\Users\Administrator\.gemini\antigravity-browser-profile\Default\Extension State: 目录不是空
+的。
+所在位置 C:\Users\Administrator\cleanup_aggressive.ps1:16 字符: 5
++     Remove-Item -Path $profileDir -Recurse -Force -ErrorAction Contin ...
++     ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+    + CategoryInfo          : WriteError: (Extension State:DirectoryInfo) [Remove-Item], IOException
+    + FullyQualifiedErrorId : RemoveFileSystemItemIOError,Microsoft.PowerShell.Commands.RemoveItemCommand
+Remove-Item : 无法删除项 C:\Users\Administrator\.gemini\antigravity-browser-profile\Default\GCM Store\Encryption\000003
+.log: 文件“000003.log”正由另一进程使用，因此该进程无法访问此文件。
+所在位置 C:\Users\Administrator\cleanup_aggressive.ps1:16 字符: 5
++     Remove-Item -Path $profileDir -Recurse -Force -ErrorAction Contin ...
++     ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+    + CategoryInfo          : WriteError: (000003.log:FileInfo) [Remove-Item], IOException
+    + FullyQualifiedErrorId : RemoveFileSystemItemIOError,Microsoft.PowerShell.Commands.RemoveItemCommand
+Remove-Item : 无法删除项 C:\Users\Administrator\.gemini\antigravity-browser-profile\Default\GCM Store\Encryption\LOCK: 
+文件“LOCK”正由另一进程使用，因此该进程无法访问此文件。
+所在位置 C:\Users\Administrator\cleanup_aggressive.ps1:16 字符: 5
++     Remove-Item -Path $profileDir -Recurse -Force -ErrorAction Contin ...
++     ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+    + CategoryInfo          : WriteError: (LOCK:FileInfo) [Remove-Item], IOException
+    + FullyQualifiedErrorId : RemoveFileSystemItemIOError,Microsoft.PowerShell.Commands.RemoveItemCommand
+Remove-Item : 无法删除项 C:\Users\Administrator\.gemini\antigravity-browser-profile\Default\GCM Store\Encryption\LOG: 
+文件“LOG”正由另一进程使用，因此该进程无法访问此文件。
+所在位置 C:\Users\Administrator\cleanup_aggressive.ps1:16 字符: 5
++     Remove-Item -Path $profileDir -Recurse -Force -ErrorAction Contin ...
++     ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+    + CategoryInfo          : WriteError: (LOG:FileInfo) [Remove-Item], IOException
+    + FullyQualifiedErrorId : RemoveFileSystemItemIOError,Microsoft.PowerShell.Commands.RemoveItemCommand
+Remove-Item : 无法删除项 C:\Users\Administrator\.gemini\antigravity-browser-profile\Default\GCM Store\Encryption\MANIFE
+ST-000001: 文件“MANIFEST-000001”正由另一进程使用，因此该进程无法访问此文件。
+所在位置 C:\Users\Administrator\cleanup_aggressive.ps1:16 字符: 5
++     Remove-Item -Path $profileDir -Recurse -Force -ErrorAction Contin ...
++     ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+    + CategoryInfo          : WriteError: (MANIFEST-000001:FileInfo) [Remove-Item], IOException
+    + FullyQualifiedErrorId : RemoveFileSystemItemIOError,Microsoft.PowerShell.Commands.RemoveItemCommand
+Remove-Item : 无法删除项 C:\Users\Administrator\.gemini\antigravity-browser-profile\Default\GCM Store\Encryption: 目录
+不是空的。
+所在位置 C:\Users\Administrator\cleanup_aggressive.ps1:16 字符: 5
++     Remove-Item -Path $profileDir -Recurse -Force -ErrorAction Contin ...
++     ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+    + CategoryInfo          : WriteError: (Encryption:DirectoryInfo) [Remove-Item], IOException
+    + FullyQualifiedErrorId : RemoveFileSystemItemIOError,Microsoft.PowerShell.Commands.RemoveItemCommand
+Remove-Item : 无法删除项 C:\Users\Administrator\.gemini\antigravity-browser-profile\Default\GCM Store\000003.log: 文件“
+000003.log”正由另一进程使用，因此该进程无法访问此文件。
+所在位置 C:\Users\Administrator\cleanup_aggressive.ps1:16 字符: 5
++     Remove-Item -Path $profileDir -Recurse -Force -ErrorAction Contin ...
++     ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+    + CategoryInfo          : WriteError: (000003.log:FileInfo) [Remove-Item], IOException
+    + FullyQualifiedErrorId : RemoveFileSystemItemIOError,Microsoft.PowerShell.Commands.RemoveItemCommand
+Remove-Item : 无法删除项 C:\Users\Administrator\.gemini\antigravity-browser-profile\Default\GCM Store\LOCK: 文件“LOCK”
+正由另一进程使用，因此该进程无法访问此文件。
+所在位置 C:\Users\Administrator\cleanup_aggressive.ps1:16 字符: 5
++     Remove-Item -Path $profileDir -Recurse -Force -ErrorAction Contin ...
++     ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+    + CategoryInfo          : WriteError: (LOCK:FileInfo) [Remove-Item], IOException
+    + FullyQualifiedErrorId : RemoveFileSystemItemIOError,Microsoft.PowerShell.Commands.RemoveItemCommand
+Remove-Item : 无法删除项 C:\Users\Administrator\.gemini\antigravity-browser-profile\Default\GCM Store\LOG: 文件“LOG”正
+由另一进程使用，因此该进程无法访问此文件。
+所在位置 C:\Users\Administrator\cleanup_aggressive.ps1:16 字符: 5
++     Remove-Item -Path $profileDir -Recurse -Force -ErrorAction Contin ...
++     ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+    + CategoryInfo          : WriteError: (LOG:FileInfo) [Remove-Item], IOException
+    + FullyQualifiedErrorId : RemoveFileSystemItemIOError,Microsoft.PowerShell.Commands.RemoveItemCommand
+Remove-Item : 无法删除项 C:\Users\Administrator\.gemini\antigravity-browser-profile\Default\GCM Store\MANIFEST-000001: 
+文件“MANIFEST-000001”正由另一进程使用，因此该进程无法访问此文件。
+所在位置 C:\Users\Administrator\cleanup_aggressive.ps1:16 字符: 5
++     Remove-Item -Path $profileDir -Recurse -Force -ErrorAction Contin ...
++     ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+    + CategoryInfo          : WriteError: (MANIFEST-000001:FileInfo) [Remove-Item], IOException
+    + FullyQualifiedErrorId : RemoveFileSystemItemIOError,Microsoft.PowerShell.Commands.RemoveItemCommand
+Remove-Item : 无法删除项 C:\Users\Administrator\.gemini\antigravity-browser-profile\Default\GCM Store: 目录不是空的。
+所在位置 C:\Users\Administrator\cleanup_aggressive.ps1:16 字符: 5
++     Remove-Item -Path $profileDir -Recurse -Force -ErrorAction Contin ...
++     ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+    + CategoryInfo          : WriteError: (GCM Store:DirectoryInfo) [Remove-Item], IOException
+    + FullyQualifiedErrorId : RemoveFileSystemItemIOError,Microsoft.PowerShell.Commands.RemoveItemCommand
+Remove-Item : 无法删除项 C:\Users\Administrator\.gemini\antigravity-browser-profile\Default\IndexedDB\https_activity.ad
+spower.com_0.indexeddb.leveldb\000003.log: 文件“000003.log”正由另一进程使用，因此该进程无法访问此文件。
+所在位置 C:\Users\Administrator\cleanup_aggressive.ps1:16 字符: 5
++     Remove-Item -Path $profileDir -Recurse -Force -ErrorAction Contin ...
++     ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+    + CategoryInfo          : WriteError: (000003.log:FileInfo) [Remove-Item], IOException
+    + FullyQualifiedErrorId : RemoveFileSystemItemIOError,Microsoft.PowerShell.Commands.RemoveItemCommand
+Remove-Item : 无法删除项 C:\Users\Administrator\.gemini\antigravity-browser-profile\Default\IndexedDB\https_activity.ad
+spower.com_0.indexeddb.leveldb\LOCK: 文件“LOCK”正由另一进程使用，因此该进程无法访问此文件。
+所在位置 C:\Users\Administrator\cleanup_aggressive.ps1:16 字符: 5
++     Remove-Item -Path $profileDir -Recurse -Force -ErrorAction Contin ...
++     ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+    + CategoryInfo          : WriteError: (LOCK:FileInfo) [Remove-Item], IOException
+    + FullyQualifiedErrorId : RemoveFileSystemItemIOError,Microsoft.PowerShell.Commands.RemoveItemCommand
+Remove-Item : 无法删除项 C:\Users\Administrator\.gemini\antigravity-browser-profile\Default\IndexedDB\https_activity.ad
+spower.com_0.indexeddb.leveldb\LOG: 文件“LOG”正由另一进程使用，因此该进程无法访问此文件。
+所在位置 C:\Users\Administrator\cleanup_aggressive.ps1:16 字符: 5
++     Remove-Item -Path $profileDir -Recurse -Force -ErrorAction Contin ...
++     ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+    + CategoryInfo          : WriteError: (LOG:FileInfo) [Remove-Item], IOException
+    + FullyQualifiedErrorId : RemoveFileSystemItemIOError,Microsoft.PowerShell.Commands.RemoveItemCommand
+Remove-Item : 无法删除项 C:\Users\Administrator\.gemini\antigravity-browser-profile\Default\IndexedDB\https_activity.ad
+spower.com_0.indexeddb.leveldb\MANIFEST-000001: 文件“MANIFEST-000001”正由另一进程使用，因此该进程无法访问此文件。
+所在位置 C:\Users\Administrator\cleanup_aggressive.ps1:16 字符: 5
++     Remove-Item -Path $profileDir -Recurse -Force -ErrorAction Contin ...
++     ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+    + CategoryInfo          : WriteError: (MANIFEST-000001:FileInfo) [Remove-Item], IOException
+    + FullyQualifiedErrorId : RemoveFileSystemItemIOError,Microsoft.PowerShell.Commands.RemoveItemCommand
+Remove-Item : 无法删除项 C:\Users\Administrator\.gemini\antigravity-browser-profile\Default\IndexedDB\https_activity.ad
+spower.com_0.indexeddb.leveldb: 目录不是空的。
+所在位置 C:\Users\Administrator\cleanup_aggressive.ps1:16 字符: 5
++     Remove-Item -Path $profileDir -Recurse -Force -ErrorAction Contin ...
++     ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+    + CategoryInfo          : WriteError: (https_activity....dexeddb.leveldb:DirectoryInfo) [Remove-Item], IOException
+    + FullyQualifiedErrorId : RemoveFileSystemItemIOError,Microsoft.PowerShell.Commands.RemoveItemCommand
+Remove-Item : 无法删除项 C:\Users\Administrator\.gemini\antigravity-browser-profile\Default\IndexedDB: 目录不是空的。
+所在位置 C:\Users\Administrator\cleanup_aggressive.ps1:16 字符: 5
++     Remove-Item -Path $profileDir -Recurse -Force -ErrorAction Contin ...
++     ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+    + CategoryInfo          : WriteError: (IndexedDB:DirectoryInfo) [Remove-Item], IOException
+    + FullyQualifiedErrorId : RemoveFileSystemItemIOError,Microsoft.PowerShell.Commands.RemoveItemCommand
+Remove-Item : 无法删除项 C:\Users\Administrator\.gemini\antigravity-browser-profile\Default\Local Storage\leveldb\00000
+3.log: 文件“000003.log”正由另一进程使用，因此该进程无法访问此文件。
+所在位置 C:\Users\Administrator\cleanup_aggressive.ps1:16 字符: 5
++     Remove-Item -Path $profileDir -Recurse -Force -ErrorAction Contin ...
++     ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+    + CategoryInfo          : WriteError: (000003.log:FileInfo) [Remove-Item], IOException
+    + FullyQualifiedErrorId : RemoveFileSystemItemIOError,Microsoft.PowerShell.Commands.RemoveItemCommand
+Remove-Item : 无法删除项 C:\Users\Administrator\.gemini\antigravity-browser-profile\Default\Local Storage\leveldb\LOCK:
+ 文件“LOCK”正由另一进程使用，因此该进程无法访问此文件。
+所在位置 C:\Users\Administrator\cleanup_aggressive.ps1:16 字符: 5
++     Remove-Item -Path $profileDir -Recurse -Force -ErrorAction Contin ...
++     ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+    + CategoryInfo          : WriteError: (LOCK:FileInfo) [Remove-Item], IOException
+    + FullyQualifiedErrorId : RemoveFileSystemItemIOError,Microsoft.PowerShell.Commands.RemoveItemCommand
+Remove-Item : 无法删除项 C:\Users\Administrator\.gemini\antigravity-browser-profile\Default\Local Storage\leveldb\LOG: 
+文件“LOG”正由另一进程使用，因此该进程无法访问此文件。
+所在位置 C:\Users\Administrator\cleanup_aggressive.ps1:16 字符: 5
++     Remove-Item -Path $profileDir -Recurse -Force -ErrorAction Contin ...
++     ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+    + CategoryInfo          : WriteError: (LOG:FileInfo) [Remove-Item], IOException
+    + FullyQualifiedErrorId : RemoveFileSystemItemIOError,Microsoft.PowerShell.Commands.RemoveItemCommand
+Remove-Item : 无法删除项 C:\Users\Administrator\.gemini\antigravity-browser-profile\Default\Local Storage\leveldb\MANIF
+EST-000001: 文件“MANIFEST-000001”正由另一进程使用，因此该进程无法访问此文件。
+所在位置 C:\Users\Administrator\cleanup_aggressive.ps1:16 字符: 5
++     Remove-Item -Path $profileDir -Recurse -Force -ErrorAction Contin ...
++     ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+    + CategoryInfo          : WriteError: (MANIFEST-000001:FileInfo) [Remove-Item], IOException
+    + FullyQualifiedErrorId : RemoveFileSystemItemIOError,Microsoft.PowerShell.Commands.RemoveItemCommand
+Remove-Item : 无法删除项 C:\Users\Administrator\.gemini\antigravity-browser-profile\Default\Local Storage\leveldb: 目录
+不是空的。
+所在位置 C:\Users\Administrator\cleanup_aggressive.ps1:16 字符: 5
++     Remove-Item -Path $profileDir -Recurse -Force -ErrorAction Contin ...
++     ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+    + CategoryInfo          : WriteError: (leveldb:DirectoryInfo) [Remove-Item], IOException
+    + FullyQualifiedErrorId : RemoveFileSystemItemIOError,Microsoft.PowerShell.Commands.RemoveItemCommand
+Remove-Item : 无法删除项 C:\Users\Administrator\.gemini\antigravity-browser-profile\Default\Local Storage: 目录不是空的
+。
+所在位置 C:\Users\Administrator\cleanup_aggressive.ps1:16 字符: 5
++     Remove-Item -Path $profileDir -Recurse -Force -ErrorAction Contin ...
++     ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+    + CategoryInfo          : WriteError: (Local Storage:DirectoryInfo) [Remove-Item], IOException
+    + FullyQualifiedErrorId : RemoveFileSystemItemIOError,Microsoft.PowerShell.Commands.RemoveItemCommand
+Remove-Item : 无法删除项 C:\Users\Administrator\.gemini\antigravity-browser-profile\Default\Network\Cookies: 文件“Cooki
+es”正由另一进程使用，因此该进程无法访问此文件。
+所在位置 C:\Users\Administrator\cleanup_aggressive.ps1:16 字符: 5
++     Remove-Item -Path $profileDir -Recurse -Force -ErrorAction Contin ...
++     ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+    + CategoryInfo          : WriteError: (Cookies:FileInfo) [Remove-Item], IOException
+    + FullyQualifiedErrorId : RemoveFileSystemItemIOError,Microsoft.PowerShell.Commands.RemoveItemCommand
+Remove-Item : 无法删除项 C:\Users\Administrator\.gemini\antigravity-browser-profile\Default\Network\Cookies-journal: 文
+件“Cookies-journal”正由另一进程使用，因此该进程无法访问此文件。
+所在位置 C:\Users\Administrator\cleanup_aggressive.ps1:16 字符: 5
++     Remove-Item -Path $profileDir -Recurse -Force -ErrorAction Contin ...
++     ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+    + CategoryInfo          : WriteError: (Cookies-journal:FileInfo) [Remove-Item], IOException
+    + FullyQualifiedErrorId : RemoveFileSystemItemIOError,Microsoft.PowerShell.Commands.RemoveItemCommand
+Remove-Item : 无法删除项 C:\Users\Administrator\.gemini\antigravity-browser-profile\Default\Network\Reporting and NEL: 
+文件“Reporting and NEL”正由另一进程使用，因此该进程无法访问此文件。
+所在位置 C:\Users\Administrator\cleanup_aggressive.ps1:16 字符: 5
++     Remove-Item -Path $profileDir -Recurse -Force -ErrorAction Contin ...
++     ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+    + CategoryInfo          : WriteError: (Reporting and NEL:FileInfo) [Remove-Item], IOException
+    + FullyQualifiedErrorId : RemoveFileSystemItemIOError,Microsoft.PowerShell.Commands.RemoveItemCommand
+Remove-Item : 无法删除项 C:\Users\Administrator\.gemini\antigravity-browser-profile\Default\Network\Reporting and NEL-j
+ournal: 文件“Reporting and NEL-journal”正由另一进程使用，因此该进程无法访问此文件。
+所在位置 C:\Users\Administrator\cleanup_aggressive.ps1:16 字符: 5
++     Remove-Item -Path $profileDir -Recurse -Force -ErrorAction Contin ...
++     ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+    + CategoryInfo          : WriteError: (Reporting and NEL-journal:FileInfo) [Remove-Item], IOException
+    + FullyQualifiedErrorId : RemoveFileSystemItemIOError,Microsoft.PowerShell.Commands.RemoveItemCommand
+Remove-Item : 无法删除项 C:\Users\Administrator\.gemini\antigravity-browser-profile\Default\Network\Trust Tokens: 文件“
+Trust Tokens”正由另一进程使用，因此该进程无法访问此文件。
+所在位置 C:\Users\Administrator\cleanup_aggressive.ps1:16 字符: 5
++     Remove-Item -Path $profileDir -Recurse -Force -ErrorAction Contin ...
++     ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+    + CategoryInfo          : WriteError: (Trust Tokens:FileInfo) [Remove-Item], IOException
+    + FullyQualifiedErrorId : RemoveFileSystemItemIOError,Microsoft.PowerShell.Commands.RemoveItemCommand
+Remove-Item : 无法删除项 C:\Users\Administrator\.gemini\antigravity-browser-profile\Default\Network\Trust Tokens-journa
+l: 文件“Trust Tokens-journal”正由另一进程使用，因此该进程无法访问此文件。
+所在位置 C:\Users\Administrator\cleanup_aggressive.ps1:16 字符: 5
++     Remove-Item -Path $profileDir -Recurse -Force -ErrorAction Contin ...
++     ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+    + CategoryInfo          : WriteError: (Trust Tokens-journal:FileInfo) [Remove-Item], IOException
+    + FullyQualifiedErrorId : RemoveFileSystemItemIOError,Microsoft.PowerShell.Commands.RemoveItemCommand
+Remove-Item : 无法删除项 C:\Users\Administrator\.gemini\antigravity-browser-profile\Default\Network: 目录不是空的。
+所在位置 C:\Users\Administrator\cleanup_aggressive.ps1:16 字符: 5
++     Remove-Item -Path $profileDir -Recurse -Force -ErrorAction Contin ...
++     ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+    + CategoryInfo          : WriteError: (Network:DirectoryInfo) [Remove-Item], IOException
+    + FullyQualifiedErrorId : RemoveFileSystemItemIOError,Microsoft.PowerShell.Commands.RemoveItemCommand
+Remove-Item : 无法删除项 C:\Users\Administrator\.gemini\antigravity-browser-profile\Default\Safe Browsing Network\Safe 
+Browsing Cookies: 文件“Safe Browsing Cookies”正由另一进程使用，因此该进程无法访问此文件。
+所在位置 C:\Users\Administrator\cleanup_aggressive.ps1:16 字符: 5
++     Remove-Item -Path $profileDir -Recurse -Force -ErrorAction Contin ...
++     ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+    + CategoryInfo          : WriteError: (Safe Browsing Cookies:FileInfo) [Remove-Item], IOException
+    + FullyQualifiedErrorId : RemoveFileSystemItemIOError,Microsoft.PowerShell.Commands.RemoveItemCommand
+Remove-Item : 无法删除项 C:\Users\Administrator\.gemini\antigravity-browser-profile\Default\Safe Browsing Network\Safe 
+Browsing Cookies-journal: 文件“Safe Browsing Cookies-journal”正由另一进程使用，因此该进程无法访问此文件。
+所在位置 C:\Users\Administrator\cleanup_aggressive.ps1:16 字符: 5
++     Remove-Item -Path $profileDir -Recurse -Force -ErrorAction Contin ...
++     ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+    + CategoryInfo          : WriteError: (Safe Browsing Cookies-journal:FileInfo) [Remove-Item], IOException
+    + FullyQualifiedErrorId : RemoveFileSystemItemIOError,Microsoft.PowerShell.Commands.RemoveItemCommand
+Remove-Item : 无法删除项 C:\Users\Administrator\.gemini\antigravity-browser-profile\Default\Safe Browsing Network: 目录
+不是空的。
+所在位置 C:\Users\Administrator\cleanup_aggressive.ps1:16 字符: 5
++     Remove-Item -Path $profileDir -Recurse -Force -ErrorAction Contin ...
++     ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+    + CategoryInfo          : WriteError: (Safe Browsing Network:DirectoryInfo) [Remove-Item], IOException
+    + FullyQualifiedErrorId : RemoveFileSystemItemIOError,Microsoft.PowerShell.Commands.RemoveItemCommand
+Remove-Item : 无法删除项 C:\Users\Administrator\.gemini\antigravity-browser-profile\Default\Service Worker\Database\000
+003.log: 文件“000003.log”正由另一进程使用，因此该进程无法访问此文件。
+所在位置 C:\Users\Administrator\cleanup_aggressive.ps1:16 字符: 5
++     Remove-Item -Path $profileDir -Recurse -Force -ErrorAction Contin ...
++     ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+    + CategoryInfo          : WriteError: (000003.log:FileInfo) [Remove-Item], IOException
+    + FullyQualifiedErrorId : RemoveFileSystemItemIOError,Microsoft.PowerShell.Commands.RemoveItemCommand
+Remove-Item : 无法删除项 C:\Users\Administrator\.gemini\antigravity-browser-profile\Default\Service Worker\Database\LOC
+K: 文件“LOCK”正由另一进程使用，因此该进程无法访问此文件。
+所在位置 C:\Users\Administrator\cleanup_aggressive.ps1:16 字符: 5
++     Remove-Item -Path $profileDir -Recurse -Force -ErrorAction Contin ...
++     ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+    + CategoryInfo          : WriteError: (LOCK:FileInfo) [Remove-Item], IOException
+    + FullyQualifiedErrorId : RemoveFileSystemItemIOError,Microsoft.PowerShell.Commands.RemoveItemCommand
+Remove-Item : 无法删除项 C:\Users\Administrator\.gemini\antigravity-browser-profile\Default\Service Worker\Database\LOG
+: 文件“LOG”正由另一进程使用，因此该进程无法访问此文件。
+所在位置 C:\Users\Administrator\cleanup_aggressive.ps1:16 字符: 5
++     Remove-Item -Path $profileDir -Recurse -Force -ErrorAction Contin ...
++     ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+    + CategoryInfo          : WriteError: (LOG:FileInfo) [Remove-Item], IOException
+    + FullyQualifiedErrorId : RemoveFileSystemItemIOError,Microsoft.PowerShell.Commands.RemoveItemCommand
+Remove-Item : 无法删除项 C:\Users\Administrator\.gemini\antigravity-browser-profile\Default\Service Worker\Database\MAN
+IFEST-000001: 文件“MANIFEST-000001”正由另一进程使用，因此该进程无法访问此文件。
+所在位置 C:\Users\Administrator\cleanup_aggressive.ps1:16 字符: 5
++     Remove-Item -Path $profileDir -Recurse -Force -ErrorAction Contin ...
++     ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+    + CategoryInfo          : WriteError: (MANIFEST-000001:FileInfo) [Remove-Item], IOException
+    + FullyQualifiedErrorId : RemoveFileSystemItemIOError,Microsoft.PowerShell.Commands.RemoveItemCommand
+Remove-Item : 无法删除项 C:\Users\Administrator\.gemini\antigravity-browser-profile\Default\Service Worker\Database: 目
+录不是空的。
+所在位置 C:\Users\Administrator\cleanup_aggressive.ps1:16 字符: 5
++     Remove-Item -Path $profileDir -Recurse -Force -ErrorAction Contin ...
++     ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+    + CategoryInfo          : WriteError: (Database:DirectoryInfo) [Remove-Item], IOException
+    + FullyQualifiedErrorId : RemoveFileSystemItemIOError,Microsoft.PowerShell.Commands.RemoveItemCommand
+Remove-Item : 无法删除项 C:\Users\Administrator\.gemini\antigravity-browser-profile\Default\Service Worker: 目录不是空
+的。
+所在位置 C:\Users\Administrator\cleanup_aggressive.ps1:16 字符: 5
++     Remove-Item -Path $profileDir -Recurse -Force -ErrorAction Contin ...
++     ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+    + CategoryInfo          : WriteError: (Service Worker:DirectoryInfo) [Remove-Item], IOException
+    + FullyQualifiedErrorId : RemoveFileSystemItemIOError,Microsoft.PowerShell.Commands.RemoveItemCommand
+Remove-Item : 无法删除项 C:\Users\Administrator\.gemini\antigravity-browser-profile\Default\Session Storage\000003.log:
+ 文件“000003.log”正由另一进程使用，因此该进程无法访问此文件。
+所在位置 C:\Users\Administrator\cleanup_aggressive.ps1:16 字符: 5
++     Remove-Item -Path $profileDir -Recurse -Force -ErrorAction Contin ...
++     ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+    + CategoryInfo          : WriteError: (000003.log:FileInfo) [Remove-Item], IOException
+    + FullyQualifiedErrorId : RemoveFileSystemItemIOError,Microsoft.PowerShell.Commands.RemoveItemCommand
+Remove-Item : 无法删除项 C:\Users\Administrator\.gemini\antigravity-browser-profile\Default\Session Storage\LOCK: 文件“
+LOCK”正由另一进程使用，因此该进程无法访问此文件。
+所在位置 C:\Users\Administrator\cleanup_aggressive.ps1:16 字符: 5
++     Remove-Item -Path $profileDir -Recurse -Force -ErrorAction Contin ...
++     ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+    + CategoryInfo          : WriteError: (LOCK:FileInfo) [Remove-Item], IOException
+    + FullyQualifiedErrorId : RemoveFileSystemItemIOError,Microsoft.PowerShell.Commands.RemoveItemCommand
+Remove-Item : 无法删除项 C:\Users\Administrator\.gemini\antigravity-browser-profile\Default\Session Storage\LOG: 文件“L
+OG”正由另一进程使用，因此该进程无法访问此文件。
+所在位置 C:\Users\Administrator\cleanup_aggressive.ps1:16 字符: 5
++     Remove-Item -Path $profileDir -Recurse -Force -ErrorAction Contin ...
++     ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+    + CategoryInfo          : WriteError: (LOG:FileInfo) [Remove-Item], IOException
+    + FullyQualifiedErrorId : RemoveFileSystemItemIOError,Microsoft.PowerShell.Commands.RemoveItemCommand
+Remove-Item : 无法删除项 C:\Users\Administrator\.gemini\antigravity-browser-profile\Default\Session Storage\MANIFEST-00
+0001: 文件“MANIFEST-000001”正由另一进程使用，因此该进程无法访问此文件。
+所在位置 C:\Users\Administrator\cleanup_aggressive.ps1:16 字符: 5
++     Remove-Item -Path $profileDir -Recurse -Force -ErrorAction Contin ...
++     ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+    + CategoryInfo          : WriteError: (MANIFEST-000001:FileInfo) [Remove-Item], IOException
+    + FullyQualifiedErrorId : RemoveFileSystemItemIOError,Microsoft.PowerShell.Commands.RemoveItemCommand
+Remove-Item : 无法删除项 C:\Users\Administrator\.gemini\antigravity-browser-profile\Default\Session Storage: 目录不是空
+的。
+所在位置 C:\Users\Administrator\cleanup_aggressive.ps1:16 字符: 5
++     Remove-Item -Path $profileDir -Recurse -Force -ErrorAction Contin ...
++     ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+    + CategoryInfo          : WriteError: (Session Storage:DirectoryInfo) [Remove-Item], IOException
+    + FullyQualifiedErrorId : RemoveFileSystemItemIOError,Microsoft.PowerShell.Commands.RemoveItemCommand
+Remove-Item : 无法删除项 C:\Users\Administrator\.gemini\antigravity-browser-profile\Default\Sessions\Session_1341873407
+4246627: 文件“Session_13418734074246627”正由另一进程使用，因此该进程无法访问此文件。
+所在位置 C:\Users\Administrator\cleanup_aggressive.ps1:16 字符: 5
++     Remove-Item -Path $profileDir -Recurse -Force -ErrorAction Contin ...
++     ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+    + CategoryInfo          : WriteError: (Session_13418734074246627:FileInfo) [Remove-Item], IOException
+    + FullyQualifiedErrorId : RemoveFileSystemItemIOError,Microsoft.PowerShell.Commands.RemoveItemCommand
+Remove-Item : 无法删除项 C:\Users\Administrator\.gemini\antigravity-browser-profile\Default\Sessions: 目录不是空的。
+所在位置 C:\Users\Administrator\cleanup_aggressive.ps1:16 字符: 5
++     Remove-Item -Path $profileDir -Recurse -Force -ErrorAction Contin ...
++     ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+    + CategoryInfo          : WriteError: (Sessions:DirectoryInfo) [Remove-Item], IOException
+    + FullyQualifiedErrorId : RemoveFileSystemItemIOError,Microsoft.PowerShell.Commands.RemoveItemCommand
+Remove-Item : 无法删除项 C:\Users\Administrator\.gemini\antigravity-browser-profile\Default\Shared Dictionary\db: 文件“
+db”正由另一进程使用，因此该进程无法访问此文件。
+所在位置 C:\Users\Administrator\cleanup_aggressive.ps1:16 字符: 5
++     Remove-Item -Path $profileDir -Recurse -Force -ErrorAction Contin ...
++     ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+    + CategoryInfo          : WriteError: (db:FileInfo) [Remove-Item], IOException
+    + FullyQualifiedErrorId : RemoveFileSystemItemIOError,Microsoft.PowerShell.Commands.RemoveItemCommand
+Remove-Item : 无法删除项 C:\Users\Administrator\.gemini\antigravity-browser-profile\Default\Shared Dictionary\db-journa
+l: 文件“db-journal”正由另一进程使用，因此该进程无法访问此文件。
+所在位置 C:\Users\Administrator\cleanup_aggressive.ps1:16 字符: 5
++     Remove-Item -Path $profileDir -Recurse -Force -ErrorAction Contin ...
++     ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+    + CategoryInfo          : WriteError: (db-journal:FileInfo) [Remove-Item], IOException
+    + FullyQualifiedErrorId : RemoveFileSystemItemIOError,Microsoft.PowerShell.Commands.RemoveItemCommand
+Remove-Item : 无法删除项 C:\Users\Administrator\.gemini\antigravity-browser-profile\Default\Shared Dictionary: 目录不是
+空的。
+所在位置 C:\Users\Administrator\cleanup_aggressive.ps1:16 字符: 5
++     Remove-Item -Path $profileDir -Recurse -Force -ErrorAction Contin ...
++     ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+    + CategoryInfo          : WriteError: (Shared Dictionary:DirectoryInfo) [Remove-Item], IOException
+    + FullyQualifiedErrorId : RemoveFileSystemItemIOError,Microsoft.PowerShell.Commands.RemoveItemCommand
+Remove-Item : 无法删除项 C:\Users\Administrator\.gemini\antigravity-browser-profile\Default\shared_proto_db\metadata\00
+0003.log: 文件“000003.log”正由另一进程使用，因此该进程无法访问此文件。
+所在位置 C:\Users\Administrator\cleanup_aggressive.ps1:16 字符: 5
++     Remove-Item -Path $profileDir -Recurse -Force -ErrorAction Contin ...
++     ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+    + CategoryInfo          : WriteError: (000003.log:FileInfo) [Remove-Item], IOException
+    + FullyQualifiedErrorId : RemoveFileSystemItemIOError,Microsoft.PowerShell.Commands.RemoveItemCommand
+Remove-Item : 无法删除项 C:\Users\Administrator\.gemini\antigravity-browser-profile\Default\shared_proto_db\metadata\LO
+CK: 文件“LOCK”正由另一进程使用，因此该进程无法访问此文件。
+所在位置 C:\Users\Administrator\cleanup_aggressive.ps1:16 字符: 5
++     Remove-Item -Path $profileDir -Recurse -Force -ErrorAction Contin ...
++     ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+    + CategoryInfo          : WriteError: (LOCK:FileInfo) [Remove-Item], IOException
+    + FullyQualifiedErrorId : RemoveFileSystemItemIOError,Microsoft.PowerShell.Commands.RemoveItemCommand
+Remove-Item : 无法删除项 C:\Users\Administrator\.gemini\antigravity-browser-profile\Default\shared_proto_db\metadata\LO
+G: 文件“LOG”正由另一进程使用，因此该进程无法访问此文件。
+所在位置 C:\Users\Administrator\cleanup_aggressive.ps1:16 字符: 5
++     Remove-Item -Path $profileDir -Recurse -Force -ErrorAction Contin ...
++     ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+    + CategoryInfo          : WriteError: (LOG:FileInfo) [Remove-Item], IOException
+    + FullyQualifiedErrorId : RemoveFileSystemItemIOError,Microsoft.PowerShell.Commands.RemoveItemCommand
+Remove-Item : 无法删除项 C:\Users\Administrator\.gemini\antigravity-browser-profile\Default\shared_proto_db\metadata\MA
+NIFEST-000001: 文件“MANIFEST-000001”正由另一进程使用，因此该进程无法访问此文件。
+所在位置 C:\Users\Administrator\cleanup_aggressive.ps1:16 字符: 5
++     Remove-Item -Path $profileDir -Recurse -Force -ErrorAction Contin ...
++     ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+    + CategoryInfo          : WriteError: (MANIFEST-000001:FileInfo) [Remove-Item], IOException
+    + FullyQualifiedErrorId : RemoveFileSystemItemIOError,Microsoft.PowerShell.Commands.RemoveItemCommand
+Remove-Item : 无法删除项 C:\Users\Administrator\.gemini\antigravity-browser-profile\Default\shared_proto_db\metadata: 
+目录不是空的。
+所在位置 C:\Users\Administrator\cleanup_aggressive.ps1:16 字符: 5
++     Remove-Item -Path $profileDir -Recurse -Force -ErrorAction Contin ...
++     ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+    + CategoryInfo          : WriteError: (metadata:DirectoryInfo) [Remove-Item], IOException
+    + FullyQualifiedErrorId : RemoveFileSystemItemIOError,Microsoft.PowerShell.Commands.RemoveItemCommand
+Remove-Item : 无法删除项 C:\Users\Administrator\.gemini\antigravity-browser-profile\Default\shared_proto_db\000003.log:
+ 文件“000003.log”正由另一进程使用，因此该进程无法访问此文件。
+所在位置 C:\Users\Administrator\cleanup_aggressive.ps1:16 字符: 5
++     Remove-Item -Path $profileDir -Recurse -Force -ErrorAction Contin ...
++     ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+    + CategoryInfo          : WriteError: (000003.log:FileInfo) [Remove-Item], IOException
+    + FullyQualifiedErrorId : RemoveFileSystemItemIOError,Microsoft.PowerShell.Commands.RemoveItemCommand
+Remove-Item : 无法删除项 C:\Users\Administrator\.gemini\antigravity-browser-profile\Default\shared_proto_db\LOCK: 文件“
+LOCK”正由另一进程使用，因此该进程无法访问此文件。
+所在位置 C:\Users\Administrator\cleanup_aggressive.ps1:16 字符: 5
++     Remove-Item -Path $profileDir -Recurse -Force -ErrorAction Contin ...
++     ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+    + CategoryInfo          : WriteError: (LOCK:FileInfo) [Remove-Item], IOException
+    + FullyQualifiedErrorId : RemoveFileSystemItemIOError,Microsoft.PowerShell.Commands.RemoveItemCommand
+Remove-Item : 无法删除项 C:\Users\Administrator\.gemini\antigravity-browser-profile\Default\shared_proto_db\LOG: 文件“L
+OG”正由另一进程使用，因此该进程无法访问此文件。
+所在位置 C:\Users\Administrator\cleanup_aggressive.ps1:16 字符: 5
++     Remove-Item -Path $profileDir -Recurse -Force -ErrorAction Contin ...
++     ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+    + CategoryInfo          : WriteError: (LOG:FileInfo) [Remove-Item], IOException
+    + FullyQualifiedErrorId : RemoveFileSystemItemIOError,Microsoft.PowerShell.Commands.RemoveItemCommand
+Remove-Item : 无法删除项 C:\Users\Administrator\.gemini\antigravity-browser-profile\Default\shared_proto_db\MANIFEST-00
+0001: 文件“MANIFEST-000001”正由另一进程使用，因此该进程无法访问此文件。
+所在位置 C:\Users\Administrator\cleanup_aggressive.ps1:16 字符: 5
++     Remove-Item -Path $profileDir -Recurse -Force -ErrorAction Contin ...
++     ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+    + CategoryInfo          : WriteError: (MANIFEST-000001:FileInfo) [Remove-Item], IOException
+    + FullyQualifiedErrorId : RemoveFileSystemItemIOError,Microsoft.PowerShell.Commands.RemoveItemCommand
+Remove-Item : 无法删除项 C:\Users\Administrator\.gemini\antigravity-browser-profile\Default\shared_proto_db: 目录不是空
+的。
+所在位置 C:\Users\Administrator\cleanup_aggressive.ps1:16 字符: 5
++     Remove-Item -Path $profileDir -Recurse -Force -ErrorAction Contin ...
++     ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+    + CategoryInfo          : WriteError: (shared_proto_db:DirectoryInfo) [Remove-Item], IOException
+    + FullyQualifiedErrorId : RemoveFileSystemItemIOError,Microsoft.PowerShell.Commands.RemoveItemCommand
+Remove-Item : 无法删除项 C:\Users\Administrator\.gemini\antigravity-browser-profile\Default\Site Characteristics Databa
+se\000003.log: 文件“000003.log”正由另一进程使用，因此该进程无法访问此文件。
+所在位置 C:\Users\Administrator\cleanup_aggressive.ps1:16 字符: 5
++     Remove-Item -Path $profileDir -Recurse -Force -ErrorAction Contin ...
++     ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+    + CategoryInfo          : WriteError: (000003.log:FileInfo) [Remove-Item], IOException
+    + FullyQualifiedErrorId : RemoveFileSystemItemIOError,Microsoft.PowerShell.Commands.RemoveItemCommand
+Remove-Item : 无法删除项 C:\Users\Administrator\.gemini\antigravity-browser-profile\Default\Site Characteristics Databa
+se\LOCK: 文件“LOCK”正由另一进程使用，因此该进程无法访问此文件。
+所在位置 C:\Users\Administrator\cleanup_aggressive.ps1:16 字符: 5
++     Remove-Item -Path $profileDir -Recurse -Force -ErrorAction Contin ...
++     ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+    + CategoryInfo          : WriteError: (LOCK:FileInfo) [Remove-Item], IOException
+    + FullyQualifiedErrorId : RemoveFileSystemItemIOError,Microsoft.PowerShell.Commands.RemoveItemCommand
+Remove-Item : 无法删除项 C:\Users\Administrator\.gemini\antigravity-browser-profile\Default\Site Characteristics Databa
+se\LOG: 文件“LOG”正由另一进程使用，因此该进程无法访问此文件。
+所在位置 C:\Users\Administrator\cleanup_aggressive.ps1:16 字符: 5
++     Remove-Item -Path $profileDir -Recurse -Force -ErrorAction Contin ...
++     ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+    + CategoryInfo          : WriteError: (LOG:FileInfo) [Remove-Item], IOException
+    + FullyQualifiedErrorId : RemoveFileSystemItemIOError,Microsoft.PowerShell.Commands.RemoveItemCommand
+Remove-Item : 无法删除项 C:\Users\Administrator\.gemini\antigravity-browser-profile\Default\Site Characteristics Databa
+se\MANIFEST-000001: 文件“MANIFEST-000001”正由另一进程使用，因此该进程无法访问此文件。
+所在位置 C:\Users\Administrator\cleanup_aggressive.ps1:16 字符: 5
++     Remove-Item -Path $profileDir -Recurse -Force -ErrorAction Contin ...
++     ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+    + CategoryInfo          : WriteError: (MANIFEST-000001:FileInfo) [Remove-Item], IOException
+    + FullyQualifiedErrorId : RemoveFileSystemItemIOError,Microsoft.PowerShell.Commands.RemoveItemCommand
+Remove-Item : 无法删除项 C:\Users\Administrator\.gemini\antigravity-browser-profile\Default\Site Characteristics Databa
+se: 目录不是空的。
+所在位置 C:\Users\Administrator\cleanup_aggressive.ps1:16 字符: 5
++     Remove-Item -Path $profileDir -Recurse -Force -ErrorAction Contin ...
++     ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+    + CategoryInfo          : WriteError: (Site Characteristics Database:DirectoryInfo) [Remove-Item], IOException
+    + FullyQualifiedErrorId : RemoveFileSystemItemIOError,Microsoft.PowerShell.Commands.RemoveItemCommand
+Remove-Item : 无法删除项 C:\Users\Administrator\.gemini\antigravity-browser-profile\Default\Storage\ext\nmmhkkegccagdld
+giimedpiccmgmieda\def\Local Storage\leveldb\000003.log: 文件“000003.log”正由另一进程使用，因此该进程无法访问此文件。
+所在位置 C:\Users\Administrator\cleanup_aggressive.ps1:16 字符: 5
++     Remove-Item -Path $profileDir -Recurse -Force -ErrorAction Contin ...
++     ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+    + CategoryInfo          : WriteError: (000003.log:FileInfo) [Remove-Item], IOException
+    + FullyQualifiedErrorId : RemoveFileSystemItemIOError,Microsoft.PowerShell.Commands.RemoveItemCommand
+Remove-Item : 无法删除项 C:\Users\Administrator\.gemini\antigravity-browser-profile\Default\Storage\ext\nmmhkkegccagdld
+giimedpiccmgmieda\def\Local Storage\leveldb\LOCK: 文件“LOCK”正由另一进程使用，因此该进程无法访问此文件。
+所在位置 C:\Users\Administrator\cleanup_aggressive.ps1:16 字符: 5
++     Remove-Item -Path $profileDir -Recurse -Force -ErrorAction Contin ...
++     ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+    + CategoryInfo          : WriteError: (LOCK:FileInfo) [Remove-Item], IOException
+    + FullyQualifiedErrorId : RemoveFileSystemItemIOError,Microsoft.PowerShell.Commands.RemoveItemCommand
+Remove-Item : 无法删除项 C:\Users\Administrator\.gemini\antigravity-browser-profile\Default\Storage\ext\nmmhkkegccagdld
+giimedpiccmgmieda\def\Local Storage\leveldb\LOG: 文件“LOG”正由另一进程使用，因此该进程无法访问此文件。
+所在位置 C:\Users\Administrator\cleanup_aggressive.ps1:16 字符: 5
++     Remove-Item -Path $profileDir -Recurse -Force -ErrorAction Contin ...
++     ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+    + CategoryInfo          : WriteError: (LOG:FileInfo) [Remove-Item], IOException
+    + FullyQualifiedErrorId : RemoveFileSystemItemIOError,Microsoft.PowerShell.Commands.RemoveItemCommand
+Remove-Item : 无法删除项 C:\Users\Administrator\.gemini\antigravity-browser-profile\Default\Storage\ext\nmmhkkegccagdld
+giimedpiccmgmieda\def\Local Storage\leveldb\MANIFEST-000001: 文件“MANIFEST-000001”正由另一进程使用，因此该进程无法访问
+此文件。
+所在位置 C:\Users\Administrator\cleanup_aggressive.ps1:16 字符: 5
++     Remove-Item -Path $profileDir -Recurse -Force -ErrorAction Contin ...
++     ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+    + CategoryInfo          : WriteError: (MANIFEST-000001:FileInfo) [Remove-Item], IOException
+    + FullyQualifiedErrorId : RemoveFileSystemItemIOError,Microsoft.PowerShell.Commands.RemoveItemCommand
+Remove-Item : 无法删除项 C:\Users\Administrator\.gemini\antigravity-browser-profile\Default\Storage\ext\nmmhkkegccagdld
+giimedpiccmgmieda\def\Local Storage\leveldb: 目录不是空的。
+所在位置 C:\Users\Administrator\cleanup_aggressive.ps1:16 字符: 5
++     Remove-Item -Path $profileDir -Recurse -Force -ErrorAction Contin ...
++     ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+    + CategoryInfo          : WriteError: (leveldb:DirectoryInfo) [Remove-Item], IOException
+    + FullyQualifiedErrorId : RemoveFileSystemItemIOError,Microsoft.PowerShell.Commands.RemoveItemCommand
+Remove-Item : 无法删除项 C:\Users\Administrator\.gemini\antigravity-browser-profile\Default\Storage\ext\nmmhkkegccagdld
+giimedpiccmgmieda\def\Local Storage: 目录不是空的。
+所在位置 C:\Users\Administrator\cleanup_aggressive.ps1:16 字符: 5
++     Remove-Item -Path $profileDir -Recurse -Force -ErrorAction Contin ...
++     ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+    + CategoryInfo          : WriteError: (Local Storage:DirectoryInfo) [Remove-Item], IOException
+    + FullyQualifiedErrorId : RemoveFileSystemItemIOError,Microsoft.PowerShell.Commands.RemoveItemCommand
+Remove-Item : 无法删除项 C:\Users\Administrator\.gemini\antigravity-browser-profile\Default\Storage\ext\nmmhkkegccagdld
+giimedpiccmgmieda\def\Network\Trust Tokens: 文件“Trust Tokens”正由另一进程使用，因此该进程无法访问此文件。
+所在位置 C:\Users\Administrator\cleanup_aggressive.ps1:16 字符: 5
++     Remove-Item -Path $profileDir -Recurse -Force -ErrorAction Contin ...
++     ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+    + CategoryInfo          : WriteError: (Trust Tokens:FileInfo) [Remove-Item], IOException
+    + FullyQualifiedErrorId : RemoveFileSystemItemIOError,Microsoft.PowerShell.Commands.RemoveItemCommand
+Remove-Item : 无法删除项 C:\Users\Administrator\.gemini\antigravity-browser-profile\Default\Storage\ext\nmmhkkegccagdld
+giimedpiccmgmieda\def\Network\Trust Tokens-journal: 文件“Trust Tokens-journal”正由另一进程使用，因此该进程无法访问此文
+件。
+所在位置 C:\Users\Administrator\cleanup_aggressive.ps1:16 字符: 5
++     Remove-Item -Path $profileDir -Recurse -Force -ErrorAction Contin ...
++     ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+    + CategoryInfo          : WriteError: (Trust Tokens-journal:FileInfo) [Remove-Item], IOException
+    + FullyQualifiedErrorId : RemoveFileSystemItemIOError,Microsoft.PowerShell.Commands.RemoveItemCommand
+Remove-Item : 无法删除项 C:\Users\Administrator\.gemini\antigravity-browser-profile\Default\Storage\ext\nmmhkkegccagdld
+giimedpiccmgmieda\def\Network: 目录不是空的。
+所在位置 C:\Users\Administrator\cleanup_aggressive.ps1:16 字符: 5
++     Remove-Item -Path $profileDir -Recurse -Force -ErrorAction Contin ...
++     ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+    + CategoryInfo          : WriteError: (Network:DirectoryInfo) [Remove-Item], IOException
+    + FullyQualifiedErrorId : RemoveFileSystemItemIOError,Microsoft.PowerShell.Commands.RemoveItemCommand
+Remove-Item : 无法删除项 C:\Users\Administrator\.gemini\antigravity-browser-profile\Default\Storage\ext\nmmhkkegccagdld
+giimedpiccmgmieda\def\Session Storage\000003.log: 文件“000003.log”正由另一进程使用，因此该进程无法访问此文件。
+所在位置 C:\Users\Administrator\cleanup_aggressive.ps1:16 字符: 5
++     Remove-Item -Path $profileDir -Recurse -Force -ErrorAction Contin ...
++     ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+    + CategoryInfo          : WriteError: (000003.log:FileInfo) [Remove-Item], IOException
+    + FullyQualifiedErrorId : RemoveFileSystemItemIOError,Microsoft.PowerShell.Commands.RemoveItemCommand
+Remove-Item : 无法删除项 C:\Users\Administrator\.gemini\antigravity-browser-profile\Default\Storage\ext\nmmhkkegccagdld
+giimedpiccmgmieda\def\Session Storage\LOCK: 文件“LOCK”正由另一进程使用，因此该进程无法访问此文件。
+所在位置 C:\Users\Administrator\cleanup_aggressive.ps1:16 字符: 5
++     Remove-Item -Path $profileDir -Recurse -Force -ErrorAction Contin ...
++     ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+    + CategoryInfo          : WriteError: (LOCK:FileInfo) [Remove-Item], IOException
+    + FullyQualifiedErrorId : RemoveFileSystemItemIOError,Microsoft.PowerShell.Commands.RemoveItemCommand
+Remove-Item : 无法删除项 C:\Users\Administrator\.gemini\antigravity-browser-profile\Default\Storage\ext\nmmhkkegccagdld
+giimedpiccmgmieda\def\Session Storage\LOG: 文件“LOG”正由另一进程使用，因此该进程无法访问此文件。
+所在位置 C:\Users\Administrator\cleanup_aggressive.ps1:16 字符: 5
++     Remove-Item -Path $profileDir -Recurse -Force -ErrorAction Contin ...
++     ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+    + CategoryInfo          : WriteError: (LOG:FileInfo) [Remove-Item], IOException
+    + FullyQualifiedErrorId : RemoveFileSystemItemIOError,Microsoft.PowerShell.Commands.RemoveItemCommand
+Remove-Item : 无法删除项 C:\Users\Administrator\.gemini\antigravity-browser-profile\Default\Storage\ext\nmmhkkegccagdld
+giimedpiccmgmieda\def\Session Storage\MANIFEST-000001: 文件“MANIFEST-000001”正由另一进程使用，因此该进程无法访问此文件。
+所在位置 C:\Users\Administrator\cleanup_aggressive.ps1:16 字符: 5
++     Remove-Item -Path $profileDir -Recurse -Force -ErrorAction Contin ...
++     ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+    + CategoryInfo          : WriteError: (MANIFEST-000001:FileInfo) [Remove-Item], IOException
+    + FullyQualifiedErrorId : RemoveFileSystemItemIOError,Microsoft.PowerShell.Commands.RemoveItemCommand
+Remove-Item : 无法删除项 C:\Users\Administrator\.gemini\antigravity-browser-profile\Default\Storage\ext\nmmhkkegccagdld
+giimedpiccmgmieda\def\Session Storage: 目录不是空的。
+所在位置 C:\Users\Administrator\cleanup_aggressive.ps1:16 字符: 5
++     Remove-Item -Path $profileDir -Recurse -Force -ErrorAction Contin ...
++     ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+    + CategoryInfo          : WriteError: (Session Storage:DirectoryInfo) [Remove-Item], IOException
+    + FullyQualifiedErrorId : RemoveFileSystemItemIOError,Microsoft.PowerShell.Commands.RemoveItemCommand
+Remove-Item : 无法删除项 C:\Users\Administrator\.gemini\antigravity-browser-profile\Default\Storage\ext\nmmhkkegccagdld
+giimedpiccmgmieda\def\Shared Dictionary\db: 文件“db”正由另一进程使用，因此该进程无法访问此文件。
+所在位置 C:\Users\Administrator\cleanup_aggressive.ps1:16 字符: 5
++     Remove-Item -Path $profileDir -Recurse -Force -ErrorAction Contin ...
++     ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+    + CategoryInfo          : WriteError: (db:FileInfo) [Remove-Item], IOException
+    + FullyQualifiedErrorId : RemoveFileSystemItemIOError,Microsoft.PowerShell.Commands.RemoveItemCommand
+Remove-Item : 无法删除项 C:\Users\Administrator\.gemini\antigravity-browser-profile\Default\Storage\ext\nmmhkkegccagdld
+giimedpiccmgmieda\def\Shared Dictionary\db-journal: 文件“db-journal”正由另一进程使用，因此该进程无法访问此文件。
+所在位置 C:\Users\Administrator\cleanup_aggressive.ps1:16 字符: 5
++     Remove-Item -Path $profileDir -Recurse -Force -ErrorAction Contin ...
++     ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+    + CategoryInfo          : WriteError: (db-journal:FileInfo) [Remove-Item], IOException
+    + FullyQualifiedErrorId : RemoveFileSystemItemIOError,Microsoft.PowerShell.Commands.RemoveItemCommand
+Remove-Item : 无法删除项 C:\Users\Administrator\.gemini\antigravity-browser-profile\Default\Storage\ext\nmmhkkegccagdld
+giimedpiccmgmieda\def\Shared Dictionary: 目录不是空的。
+所在位置 C:\Users\Administrator\cleanup_aggressive.ps1:16 字符: 5
++     Remove-Item -Path $profileDir -Recurse -Force -ErrorAction Contin ...
++     ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+    + CategoryInfo          : WriteError: (Shared Dictionary:DirectoryInfo) [Remove-Item], IOException
+    + FullyQualifiedErrorId : RemoveFileSystemItemIOError,Microsoft.PowerShell.Commands.RemoveItemCommand
+Remove-Item : 无法删除项 C:\Users\Administrator\.gemini\antigravity-browser-profile\Default\Storage\ext\nmmhkkegccagdld
+giimedpiccmgmieda\def\SharedStorage: 文件“SharedStorage”正由另一进程使用，因此该进程无法访问此文件。
+所在位置 C:\Users\Administrator\cleanup_aggressive.ps1:16 字符: 5
++     Remove-Item -Path $profileDir -Recurse -Force -ErrorAction Contin ...
++     ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+    + CategoryInfo          : WriteError: (SharedStorage:FileInfo) [Remove-Item], IOException
+    + FullyQualifiedErrorId : RemoveFileSystemItemIOError,Microsoft.PowerShell.Commands.RemoveItemCommand
+Remove-Item : 无法删除项 C:\Users\Administrator\.gemini\antigravity-browser-profile\Default\Storage\ext\nmmhkkegccagdld
+giimedpiccmgmieda\def\SharedStorage-wal: 文件“SharedStorage-wal”正由另一进程使用，因此该进程无法访问此文件。
+所在位置 C:\Users\Administrator\cleanup_aggressive.ps1:16 字符: 5
++     Remove-Item -Path $profileDir -Recurse -Force -ErrorAction Contin ...
++     ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+    + CategoryInfo          : WriteError: (SharedStorage-wal:FileInfo) [Remove-Item], IOException
+    + FullyQualifiedErrorId : RemoveFileSystemItemIOError,Microsoft.PowerShell.Commands.RemoveItemCommand
+Remove-Item : 无法删除项 C:\Users\Administrator\.gemini\antigravity-browser-profile\Default\Storage\ext\nmmhkkegccagdld
+giimedpiccmgmieda\def: 目录不是空的。
+所在位置 C:\Users\Administrator\cleanup_aggressive.ps1:16 字符: 5
++     Remove-Item -Path $profileDir -Recurse -Force -ErrorAction Contin ...
++     ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+    + CategoryInfo          : WriteError: (def:DirectoryInfo) [Remove-Item], IOException
+    + FullyQualifiedErrorId : RemoveFileSystemItemIOError,Microsoft.PowerShell.Commands.RemoveItemCommand
+Remove-Item : 无法删除项 C:\Users\Administrator\.gemini\antigravity-browser-profile\Default\Storage\ext\nmmhkkegccagdld
+giimedpiccmgmieda: 目录不是空的。
+所在位置 C:\Users\Administrator\cleanup_aggressive.ps1:16 字符: 5
++     Remove-Item -Path $profileDir -Recurse -Force -ErrorAction Contin ...
++     ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+    + CategoryInfo          : WriteError: (nmmhkkegccagdldgiimedpiccmgmieda:DirectoryInfo) [Remove-Item], IOException
+    + FullyQualifiedErrorId : RemoveFileSystemItemIOError,Microsoft.PowerShell.Commands.RemoveItemCommand
+Remove-Item : 无法删除项 C:\Users\Administrator\.gemini\antigravity-browser-profile\Default\Storage\ext: 目录不是空的。
+所在位置 C:\Users\Administrator\cleanup_aggressive.ps1:16 字符: 5
++     Remove-Item -Path $profileDir -Recurse -Force -ErrorAction Contin ...
++     ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+    + CategoryInfo          : WriteError: (ext:DirectoryInfo) [Remove-Item], IOException
+    + FullyQualifiedErrorId : RemoveFileSystemItemIOError,Microsoft.PowerShell.Commands.RemoveItemCommand
+Remove-Item : 无法删除项 C:\Users\Administrator\.gemini\antigravity-browser-profile\Default\Storage: 目录不是空的。
+所在位置 C:\Users\Administrator\cleanup_aggressive.ps1:16 字符: 5
++     Remove-Item -Path $profileDir -Recurse -Force -ErrorAction Contin ...
++     ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+    + CategoryInfo          : WriteError: (Storage:DirectoryInfo) [Remove-Item], IOException
+    + FullyQualifiedErrorId : RemoveFileSystemItemIOError,Microsoft.PowerShell.Commands.RemoveItemCommand
+Remove-Item : 无法删除项 C:\Users\Administrator\.gemini\antigravity-browser-profile\Default\Sync Data\LevelDB\000003.lo
+g: 文件“000003.log”正由另一进程使用，因此该进程无法访问此文件。
+所在位置 C:\Users\Administrator\cleanup_aggressive.ps1:16 字符: 5
++     Remove-Item -Path $profileDir -Recurse -Force -ErrorAction Contin ...
++     ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+    + CategoryInfo          : WriteError: (000003.log:FileInfo) [Remove-Item], IOException
+    + FullyQualifiedErrorId : RemoveFileSystemItemIOError,Microsoft.PowerShell.Commands.RemoveItemCommand
+Remove-Item : 无法删除项 C:\Users\Administrator\.gemini\antigravity-browser-profile\Default\Sync Data\LevelDB\LOCK: 文
+件“LOCK”正由另一进程使用，因此该进程无法访问此文件。
+所在位置 C:\Users\Administrator\cleanup_aggressive.ps1:16 字符: 5
++     Remove-Item -Path $profileDir -Recurse -Force -ErrorAction Contin ...
++     ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+    + CategoryInfo          : WriteError: (LOCK:FileInfo) [Remove-Item], IOException
+    + FullyQualifiedErrorId : RemoveFileSystemItemIOError,Microsoft.PowerShell.Commands.RemoveItemCommand
+Remove-Item : 无法删除项 C:\Users\Administrator\.gemini\antigravity-browser-profile\Default\Sync Data\LevelDB\LOG: 文件
+“LOG”正由另一进程使用，因此该进程无法访问此文件。
+所在位置 C:\Users\Administrator\cleanup_aggressive.ps1:16 字符: 5
++     Remove-Item -Path $profileDir -Recurse -Force -ErrorAction Contin ...
++     ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+    + CategoryInfo          : WriteError: (LOG:FileInfo) [Remove-Item], IOException
+    + FullyQualifiedErrorId : RemoveFileSystemItemIOError,Microsoft.PowerShell.Commands.RemoveItemCommand
+Remove-Item : 无法删除项 C:\Users\Administrator\.gemini\antigravity-browser-profile\Default\Sync Data\LevelDB\MANIFEST-
+000001: 文件“MANIFEST-000001”正由另一进程使用，因此该进程无法访问此文件。
+所在位置 C:\Users\Administrator\cleanup_aggressive.ps1:16 字符: 5
++     Remove-Item -Path $profileDir -Recurse -Force -ErrorAction Contin ...
++     ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+    + CategoryInfo          : WriteError: (MANIFEST-000001:FileInfo) [Remove-Item], IOException
+    + FullyQualifiedErrorId : RemoveFileSystemItemIOError,Microsoft.PowerShell.Commands.RemoveItemCommand
+Remove-Item : 无法删除项 C:\Users\Administrator\.gemini\antigravity-browser-profile\Default\Sync Data\LevelDB: 目录不是
+空的。
+所在位置 C:\Users\Administrator\cleanup_aggressive.ps1:16 字符: 5
++     Remove-Item -Path $profileDir -Recurse -Force -ErrorAction Contin ...
++     ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+    + CategoryInfo          : WriteError: (LevelDB:DirectoryInfo) [Remove-Item], IOException
+    + FullyQualifiedErrorId : RemoveFileSystemItemIOError,Microsoft.PowerShell.Commands.RemoveItemCommand
+Remove-Item : 无法删除项 C:\Users\Administrator\.gemini\antigravity-browser-profile\Default\Sync Data: 目录不是空的。
+所在位置 C:\Users\Administrator\cleanup_aggressive.ps1:16 字符: 5
++     Remove-Item -Path $profileDir -Recurse -Force -ErrorAction Contin ...
++     ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+    + CategoryInfo          : WriteError: (Sync Data:DirectoryInfo) [Remove-Item], IOException
+    + FullyQualifiedErrorId : RemoveFileSystemItemIOError,Microsoft.PowerShell.Commands.RemoveItemCommand
+Remove-Item : 无法删除项 C:\Users\Administrator\.gemini\antigravity-browser-profile\Default\WebStorage\QuotaManager: 文
+件“QuotaManager”正由另一进程使用，因此该进程无法访问此文件。
+所在位置 C:\Users\Administrator\cleanup_aggressive.ps1:16 字符: 5
++     Remove-Item -Path $profileDir -Recurse -Force -ErrorAction Contin ...
++     ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+    + CategoryInfo          : WriteError: (QuotaManager:FileInfo) [Remove-Item], IOException
+    + FullyQualifiedErrorId : RemoveFileSystemItemIOError,Microsoft.PowerShell.Commands.RemoveItemCommand
+Remove-Item : 无法删除项 C:\Users\Administrator\.gemini\antigravity-browser-profile\Default\WebStorage\QuotaManager-jou
+rnal: 文件“QuotaManager-journal”正由另一进程使用，因此该进程无法访问此文件。
+所在位置 C:\Users\Administrator\cleanup_aggressive.ps1:16 字符: 5
++     Remove-Item -Path $profileDir -Recurse -Force -ErrorAction Contin ...
++     ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+    + CategoryInfo          : WriteError: (QuotaManager-journal:FileInfo) [Remove-Item], IOException
+    + FullyQualifiedErrorId : RemoveFileSystemItemIOError,Microsoft.PowerShell.Commands.RemoveItemCommand
+Remove-Item : 无法删除项 C:\Users\Administrator\.gemini\antigravity-browser-profile\Default\WebStorage: 目录不是空的。
+所在位置 C:\Users\Administrator\cleanup_aggressive.ps1:16 字符: 5
++     Remove-Item -Path $profileDir -Recurse -Force -ErrorAction Contin ...
++     ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+    + CategoryInfo          : WriteError: (WebStorage:DirectoryInfo) [Remove-Item], IOException
+    + FullyQualifiedErrorId : RemoveFileSystemItemIOError,Microsoft.PowerShell.Commands.RemoveItemCommand
+Remove-Item : 无法删除项 C:\Users\Administrator\.gemini\antigravity-browser-profile\Default\Account Web Data: 文件“Acco
+unt Web Data”正由另一进程使用，因此该进程无法访问此文件。
+所在位置 C:\Users\Administrator\cleanup_aggressive.ps1:16 字符: 5
++     Remove-Item -Path $profileDir -Recurse -Force -ErrorAction Contin ...
++     ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+    + CategoryInfo          : WriteError: (Account Web Data:FileInfo) [Remove-Item], IOException
+    + FullyQualifiedErrorId : RemoveFileSystemItemIOError,Microsoft.PowerShell.Commands.RemoveItemCommand
+Remove-Item : 无法删除项 C:\Users\Administrator\.gemini\antigravity-browser-profile\Default\Account Web Data-journal: 
+文件“Account Web Data-journal”正由另一进程使用，因此该进程无法访问此文件。
+所在位置 C:\Users\Administrator\cleanup_aggressive.ps1:16 字符: 5
++     Remove-Item -Path $profileDir -Recurse -Force -ErrorAction Contin ...
++     ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+    + CategoryInfo          : WriteError: (Account Web Data-journal:FileInfo) [Remove-Item], IOException
+    + FullyQualifiedErrorId : RemoveFileSystemItemIOError,Microsoft.PowerShell.Commands.RemoveItemCommand
+Remove-Item : 无法删除项 C:\Users\Administrator\.gemini\antigravity-browser-profile\Default\Affiliation Database: 文件“
+Affiliation Database”正由另一进程使用，因此该进程无法访问此文件。
+所在位置 C:\Users\Administrator\cleanup_aggressive.ps1:16 字符: 5
++     Remove-Item -Path $profileDir -Recurse -Force -ErrorAction Contin ...
++     ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+    + CategoryInfo          : WriteError: (Affiliation Database:FileInfo) [Remove-Item], IOException
+    + FullyQualifiedErrorId : RemoveFileSystemItemIOError,Microsoft.PowerShell.Commands.RemoveItemCommand
+Remove-Item : 无法删除项 C:\Users\Administrator\.gemini\antigravity-browser-profile\Default\Affiliation Database-journa
+l: 文件“Affiliation Database-journal”正由另一进程使用，因此该进程无法访问此文件。
+所在位置 C:\Users\Administrator\cleanup_aggressive.ps1:16 字符: 5
++     Remove-Item -Path $profileDir -Recurse -Force -ErrorAction Contin ...
++     ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+    + CategoryInfo          : WriteError: (Affiliation Database-journal:FileInfo) [Remove-Item], IOException
+    + FullyQualifiedErrorId : RemoveFileSystemItemIOError,Microsoft.PowerShell.Commands.RemoveItemCommand
+Remove-Item : 无法删除项 C:\Users\Administrator\.gemini\antigravity-browser-profile\Default\BrowsingTopicsSiteData: 文
+件“BrowsingTopicsSiteData”正由另一进程使用，因此该进程无法访问此文件。
+所在位置 C:\Users\Administrator\cleanup_aggressive.ps1:16 字符: 5
++     Remove-Item -Path $profileDir -Recurse -Force -ErrorAction Contin ...
++     ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+    + CategoryInfo          : WriteError: (BrowsingTopicsSiteData:FileInfo) [Remove-Item], IOException
+    + FullyQualifiedErrorId : RemoveFileSystemItemIOError,Microsoft.PowerShell.Commands.RemoveItemCommand
+Remove-Item : 无法删除项 C:\Users\Administrator\.gemini\antigravity-browser-profile\Default\BrowsingTopicsSiteData-jour
+nal: 文件“BrowsingTopicsSiteData-journal”正由另一进程使用，因此该进程无法访问此文件。
+所在位置 C:\Users\Administrator\cleanup_aggressive.ps1:16 字符: 5
++     Remove-Item -Path $profileDir -Recurse -Force -ErrorAction Contin ...
++     ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+    + CategoryInfo          : WriteError: (BrowsingTopicsSiteData-journal:FileInfo) [Remove-Item], IOException
+    + FullyQualifiedErrorId : RemoveFileSystemItemIOError,Microsoft.PowerShell.Commands.RemoveItemCommand
+Remove-Item : 无法删除项 C:\Users\Administrator\.gemini\antigravity-browser-profile\Default\DIPS: 文件“DIPS”正由另一进
+程使用，因此该进程无法访问此文件。
+所在位置 C:\Users\Administrator\cleanup_aggressive.ps1:16 字符: 5
++     Remove-Item -Path $profileDir -Recurse -Force -ErrorAction Contin ...
++     ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+    + CategoryInfo          : WriteError: (DIPS:FileInfo) [Remove-Item], IOException
+    + FullyQualifiedErrorId : RemoveFileSystemItemIOError,Microsoft.PowerShell.Commands.RemoveItemCommand
+Remove-Item : 无法删除项 C:\Users\Administrator\.gemini\antigravity-browser-profile\Default\DIPS-wal: 文件“DIPS-wal”正
+由另一进程使用，因此该进程无法访问此文件。
+所在位置 C:\Users\Administrator\cleanup_aggressive.ps1:16 字符: 5
++     Remove-Item -Path $profileDir -Recurse -Force -ErrorAction Contin ...
++     ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+    + CategoryInfo          : WriteError: (DIPS-wal:FileInfo) [Remove-Item], IOException
+    + FullyQualifiedErrorId : RemoveFileSystemItemIOError,Microsoft.PowerShell.Commands.RemoveItemCommand
+Remove-Item : 无法删除项 C:\Users\Administrator\.gemini\antigravity-browser-profile\Default\Favicons: 文件“Favicons”正
+由另一进程使用，因此该进程无法访问此文件。
+所在位置 C:\Users\Administrator\cleanup_aggressive.ps1:16 字符: 5
++     Remove-Item -Path $profileDir -Recurse -Force -ErrorAction Contin ...
++     ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+    + CategoryInfo          : WriteError: (Favicons:FileInfo) [Remove-Item], IOException
+    + FullyQualifiedErrorId : RemoveFileSystemItemIOError,Microsoft.PowerShell.Commands.RemoveItemCommand
+Remove-Item : 无法删除项 C:\Users\Administrator\.gemini\antigravity-browser-profile\Default\Favicons-journal: 文件“Favi
+cons-journal”正由另一进程使用，因此该进程无法访问此文件。
+所在位置 C:\Users\Administrator\cleanup_aggressive.ps1:16 字符: 5
++     Remove-Item -Path $profileDir -Recurse -Force -ErrorAction Contin ...
++     ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+    + CategoryInfo          : WriteError: (Favicons-journal:FileInfo) [Remove-Item], IOException
+    + FullyQualifiedErrorId : RemoveFileSystemItemIOError,Microsoft.PowerShell.Commands.RemoveItemCommand
+Remove-Item : 无法删除项 C:\Users\Administrator\.gemini\antigravity-browser-profile\Default\heavy_ad_intervention_opt_o
+ut.db: 文件“heavy_ad_intervention_opt_out.db”正由另一进程使用，因此该进程无法访问此文件。
+所在位置 C:\Users\Administrator\cleanup_aggressive.ps1:16 字符: 5
++     Remove-Item -Path $profileDir -Recurse -Force -ErrorAction Contin ...
++     ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+    + CategoryInfo          : WriteError: (heavy_ad_intervention_opt_out.db:FileInfo) [Remove-Item], IOException
+    + FullyQualifiedErrorId : RemoveFileSystemItemIOError,Microsoft.PowerShell.Commands.RemoveItemCommand
+Remove-Item : 无法删除项 C:\Users\Administrator\.gemini\antigravity-browser-profile\Default\heavy_ad_intervention_opt_o
+ut.db-journal: 文件“heavy_ad_intervention_opt_out.db-journal”正由另一进程使用，因此该进程无法访问此文件。
+所在位置 C:\Users\Administrator\cleanup_aggressive.ps1:16 字符: 5
++     Remove-Item -Path $profileDir -Recurse -Force -ErrorAction Contin ...
++     ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+    + CategoryInfo          : WriteError: (heavy_ad_intervention_opt_out.db-journal:FileInfo) [Remove-Item], IOExcepti 
+   on
+    + FullyQualifiedErrorId : RemoveFileSystemItemIOError,Microsoft.PowerShell.Commands.RemoveItemCommand
+Remove-Item : 无法删除项 C:\Users\Administrator\.gemini\antigravity-browser-profile\Default\History: 文件“History”正由
+另一进程使用，因此该进程无法访问此文件。
+所在位置 C:\Users\Administrator\cleanup_aggressive.ps1:16 字符: 5
++     Remove-Item -Path $profileDir -Recurse -Force -ErrorAction Contin ...
++     ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+    + CategoryInfo          : WriteError: (History:FileInfo) [Remove-Item], IOException
+    + FullyQualifiedErrorId : RemoveFileSystemItemIOError,Microsoft.PowerShell.Commands.RemoveItemCommand
+Remove-Item : 无法删除项 C:\Users\Administrator\.gemini\antigravity-browser-profile\Default\History-journal: 文件“Histo
+ry-journal”正由另一进程使用，因此该进程无法访问此文件。
+所在位置 C:\Users\Administrator\cleanup_aggressive.ps1:16 字符: 5
++     Remove-Item -Path $profileDir -Recurse -Force -ErrorAction Contin ...
++     ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+    + CategoryInfo          : WriteError: (History-journal:FileInfo) [Remove-Item], IOException
+    + FullyQualifiedErrorId : RemoveFileSystemItemIOError,Microsoft.PowerShell.Commands.RemoveItemCommand
+Remove-Item : 无法删除项 C:\Users\Administrator\.gemini\antigravity-browser-profile\Default\Login Data: 文件“Login Data
+”正由另一进程使用，因此该进程无法访问此文件。
+所在位置 C:\Users\Administrator\cleanup_aggressive.ps1:16 字符: 5
++     Remove-Item -Path $profileDir -Recurse -Force -ErrorAction Contin ...
++     ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+    + CategoryInfo          : WriteError: (Login Data:FileInfo) [Remove-Item], IOException
+    + FullyQualifiedErrorId : RemoveFileSystemItemIOError,Microsoft.PowerShell.Commands.RemoveItemCommand
+Remove-Item : 无法删除项 C:\Users\Administrator\.gemini\antigravity-browser-profile\Default\Login Data For Account: 文
+件“Login Data For Account”正由另一进程使用，因此该进程无法访问此文件。
+所在位置 C:\Users\Administrator\cleanup_aggressive.ps1:16 字符: 5
++     Remove-Item -Path $profileDir -Recurse -Force -ErrorAction Contin ...
++     ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+    + CategoryInfo          : WriteError: (Login Data For Account:FileInfo) [Remove-Item], IOException
+    + FullyQualifiedErrorId : RemoveFileSystemItemIOError,Microsoft.PowerShell.Commands.RemoveItemCommand
+Remove-Item : 无法删除项 C:\Users\Administrator\.gemini\antigravity-browser-profile\Default\Login Data For Account-jour
+nal: 文件“Login Data For Account-journal”正由另一进程使用，因此该进程无法访问此文件。
+所在位置 C:\Users\Administrator\cleanup_aggressive.ps1:16 字符: 5
++     Remove-Item -Path $profileDir -Recurse -Force -ErrorAction Contin ...
++     ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+    + CategoryInfo          : WriteError: (Login Data For Account-journal:FileInfo) [Remove-Item], IOException
+    + FullyQualifiedErrorId : RemoveFileSystemItemIOError,Microsoft.PowerShell.Commands.RemoveItemCommand
+Remove-Item : 无法删除项 C:\Users\Administrator\.gemini\antigravity-browser-profile\Default\Login Data-journal: 文件“Lo
+gin Data-journal”正由另一进程使用，因此该进程无法访问此文件。
+所在位置 C:\Users\Administrator\cleanup_aggressive.ps1:16 字符: 5
++     Remove-Item -Path $profileDir -Recurse -Force -ErrorAction Contin ...
++     ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+    + CategoryInfo          : WriteError: (Login Data-journal:FileInfo) [Remove-Item], IOException
+    + FullyQualifiedErrorId : RemoveFileSystemItemIOError,Microsoft.PowerShell.Commands.RemoveItemCommand
+Remove-Item : 无法删除项 C:\Users\Administrator\.gemini\antigravity-browser-profile\Default\MediaDeviceSalts: 文件“Medi
+aDeviceSalts”正由另一进程使用，因此该进程无法访问此文件。
+所在位置 C:\Users\Administrator\cleanup_aggressive.ps1:16 字符: 5
++     Remove-Item -Path $profileDir -Recurse -Force -ErrorAction Contin ...
++     ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+    + CategoryInfo          : WriteError: (MediaDeviceSalts:FileInfo) [Remove-Item], IOException
+    + FullyQualifiedErrorId : RemoveFileSystemItemIOError,Microsoft.PowerShell.Commands.RemoveItemCommand
+Remove-Item : 无法删除项 C:\Users\Administrator\.gemini\antigravity-browser-profile\Default\MediaDeviceSalts-journal: 
+文件“MediaDeviceSalts-journal”正由另一进程使用，因此该进程无法访问此文件。
+所在位置 C:\Users\Administrator\cleanup_aggressive.ps1:16 字符: 5
++     Remove-Item -Path $profileDir -Recurse -Force -ErrorAction Contin ...
++     ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+    + CategoryInfo          : WriteError: (MediaDeviceSalts-journal:FileInfo) [Remove-Item], IOException
+    + FullyQualifiedErrorId : RemoveFileSystemItemIOError,Microsoft.PowerShell.Commands.RemoveItemCommand
+Remove-Item : 无法删除项 C:\Users\Administrator\.gemini\antigravity-browser-profile\Default\Network Action Predictor: 
+文件“Network Action Predictor”正由另一进程使用，因此该进程无法访问此文件。
+所在位置 C:\Users\Administrator\cleanup_aggressive.ps1:16 字符: 5
++     Remove-Item -Path $profileDir -Recurse -Force -ErrorAction Contin ...
++     ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+    + CategoryInfo          : WriteError: (Network Action Predictor:FileInfo) [Remove-Item], IOException
+    + FullyQualifiedErrorId : RemoveFileSystemItemIOError,Microsoft.PowerShell.Commands.RemoveItemCommand
+Remove-Item : 无法删除项 C:\Users\Administrator\.gemini\antigravity-browser-profile\Default\Network Action Predictor-jo
+urnal: 文件“Network Action Predictor-journal”正由另一进程使用，因此该进程无法访问此文件。
+所在位置 C:\Users\Administrator\cleanup_aggressive.ps1:16 字符: 5
++     Remove-Item -Path $profileDir -Recurse -Force -ErrorAction Contin ...
++     ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+    + CategoryInfo          : WriteError: (Network Action Predictor-journal:FileInfo) [Remove-Item], IOException
+    + FullyQualifiedErrorId : RemoveFileSystemItemIOError,Microsoft.PowerShell.Commands.RemoveItemCommand
+Remove-Item : 无法删除项 C:\Users\Administrator\.gemini\antigravity-browser-profile\Default\ServerCertificate: 文件“Ser
+verCertificate”正由另一进程使用，因此该进程无法访问此文件。
+所在位置 C:\Users\Administrator\cleanup_aggressive.ps1:16 字符: 5
++     Remove-Item -Path $profileDir -Recurse -Force -ErrorAction Contin ...
++     ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+    + CategoryInfo          : WriteError: (ServerCertificate:FileInfo) [Remove-Item], IOException
+    + FullyQualifiedErrorId : RemoveFileSystemItemIOError,Microsoft.PowerShell.Commands.RemoveItemCommand
+Remove-Item : 无法删除项 C:\Users\Administrator\.gemini\antigravity-browser-profile\Default\ServerCertificate-journal: 
+文件“ServerCertificate-journal”正由另一进程使用，因此该进程无法访问此文件。
+所在位置 C:\Users\Administrator\cleanup_aggressive.ps1:16 字符: 5
++     Remove-Item -Path $profileDir -Recurse -Force -ErrorAction Contin ...
++     ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+    + CategoryInfo          : WriteError: (ServerCertificate-journal:FileInfo) [Remove-Item], IOException
+    + FullyQualifiedErrorId : RemoveFileSystemItemIOError,Microsoft.PowerShell.Commands.RemoveItemCommand
+Remove-Item : 无法删除项 C:\Users\Administrator\.gemini\antigravity-browser-profile\Default\SharedStorage: 文件“SharedS
+torage”正由另一进程使用，因此该进程无法访问此文件。
+所在位置 C:\Users\Administrator\cleanup_aggressive.ps1:16 字符: 5
++     Remove-Item -Path $profileDir -Recurse -Force -ErrorAction Contin ...
++     ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+    + CategoryInfo          : WriteError: (SharedStorage:FileInfo) [Remove-Item], IOException
+    + FullyQualifiedErrorId : RemoveFileSystemItemIOError,Microsoft.PowerShell.Commands.RemoveItemCommand
+Remove-Item : 无法删除项 C:\Users\Administrator\.gemini\antigravity-browser-profile\Default\SharedStorage-wal: 文件“Sha
+redStorage-wal”正由另一进程使用，因此该进程无法访问此文件。
+所在位置 C:\Users\Administrator\cleanup_aggressive.ps1:16 字符: 5
++     Remove-Item -Path $profileDir -Recurse -Force -ErrorAction Contin ...
++     ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+    + CategoryInfo          : WriteError: (SharedStorage-wal:FileInfo) [Remove-Item], IOException
+    + FullyQualifiedErrorId : RemoveFileSystemItemIOError,Microsoft.PowerShell.Commands.RemoveItemCommand
+Remove-Item : 无法删除项 C:\Users\Administrator\.gemini\antigravity-browser-profile\Default\Shortcuts: 文件“Shortcuts”
+正由另一进程使用，因此该进程无法访问此文件。
+所在位置 C:\Users\Administrator\cleanup_aggressive.ps1:16 字符: 5
++     Remove-Item -Path $profileDir -Recurse -Force -ErrorAction Contin ...
++     ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+    + CategoryInfo          : WriteError: (Shortcuts:FileInfo) [Remove-Item], IOException
+    + FullyQualifiedErrorId : RemoveFileSystemItemIOError,Microsoft.PowerShell.Commands.RemoveItemCommand
+Remove-Item : 无法删除项 C:\Users\Administrator\.gemini\antigravity-browser-profile\Default\Shortcuts-journal: 文件“Sho
+rtcuts-journal”正由另一进程使用，因此该进程无法访问此文件。
+所在位置 C:\Users\Administrator\cleanup_aggressive.ps1:16 字符: 5
++     Remove-Item -Path $profileDir -Recurse -Force -ErrorAction Contin ...
++     ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+    + CategoryInfo          : WriteError: (Shortcuts-journal:FileInfo) [Remove-Item], IOException
+    + FullyQualifiedErrorId : RemoveFileSystemItemIOError,Microsoft.PowerShell.Commands.RemoveItemCommand
+Remove-Item : 无法删除项 C:\Users\Administrator\.gemini\antigravity-browser-profile\Default\Top Sites: 文件“Top Sites”
+正由另一进程使用，因此该进程无法访问此文件。
+所在位置 C:\Users\Administrator\cleanup_aggressive.ps1:16 字符: 5
++     Remove-Item -Path $profileDir -Recurse -Force -ErrorAction Contin ...
++     ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+    + CategoryInfo          : WriteError: (Top Sites:FileInfo) [Remove-Item], IOException
+    + FullyQualifiedErrorId : RemoveFileSystemItemIOError,Microsoft.PowerShell.Commands.RemoveItemCommand
+Remove-Item : 无法删除项 C:\Users\Administrator\.gemini\antigravity-browser-profile\Default\Top Sites-journal: 文件“Top
+ Sites-journal”正由另一进程使用，因此该进程无法访问此文件。
+所在位置 C:\Users\Administrator\cleanup_aggressive.ps1:16 字符: 5
++     Remove-Item -Path $profileDir -Recurse -Force -ErrorAction Contin ...
++     ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+    + CategoryInfo          : WriteError: (Top Sites-journal:FileInfo) [Remove-Item], IOException
+    + FullyQualifiedErrorId : RemoveFileSystemItemIOError,Microsoft.PowerShell.Commands.RemoveItemCommand
+Remove-Item : 无法删除项 C:\Users\Administrator\.gemini\antigravity-browser-profile\Default\Web Data: 文件“Web Data”正
+由另一进程使用，因此该进程无法访问此文件。
+所在位置 C:\Users\Administrator\cleanup_aggressive.ps1:16 字符: 5
++     Remove-Item -Path $profileDir -Recurse -Force -ErrorAction Contin ...
++     ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+    + CategoryInfo          : WriteError: (Web Data:FileInfo) [Remove-Item], IOException
+    + FullyQualifiedErrorId : RemoveFileSystemItemIOError,Microsoft.PowerShell.Commands.RemoveItemCommand
+Remove-Item : 无法删除项 C:\Users\Administrator\.gemini\antigravity-browser-profile\Default\Web Data-journal: 文件“Web 
+Data-journal”正由另一进程使用，因此该进程无法访问此文件。
+所在位置 C:\Users\Administrator\cleanup_aggressive.ps1:16 字符: 5
++     Remove-Item -Path $profileDir -Recurse -Force -ErrorAction Contin ...
++     ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+    + CategoryInfo          : WriteError: (Web Data-journal:FileInfo) [Remove-Item], IOException
+    + FullyQualifiedErrorId : RemoveFileSystemItemIOError,Microsoft.PowerShell.Commands.RemoveItemCommand
+Remove-Item : 无法删除项 C:\Users\Administrator\.gemini\antigravity-browser-profile\Default: 目录不是空的。
+所在位置 C:\Users\Administrator\cleanup_aggressive.ps1:16 字符: 5
++     Remove-Item -Path $profileDir -Recurse -Force -ErrorAction Contin ...
++     ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+    + CategoryInfo          : WriteError: (Default:DirectoryInfo) [Remove-Item], IOException
+    + FullyQualifiedErrorId : RemoveFileSystemItemIOError,Microsoft.PowerShell.Commands.RemoveItemCommand
+Remove-Item : 无法删除项 C:\Users\Administrator\.gemini\antigravity-browser-profile\optimization_guide_model_store\2\63
+922A0C010C80A5\6D5A93F0E7A1102F\model.tflite: 文件“model.tflite”正由另一进程使用，因此该进程无法访问此文件。
+所在位置 C:\Users\Administrator\cleanup_aggressive.ps1:16 字符: 5
++     Remove-Item -Path $profileDir -Recurse -Force -ErrorAction Contin ...
++     ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+    + CategoryInfo          : WriteError: (model.tflite:FileInfo) [Remove-Item], IOException
+    + FullyQualifiedErrorId : RemoveFileSystemItemIOError,Microsoft.PowerShell.Commands.RemoveItemCommand
+Remove-Item : 无法删除项 C:\Users\Administrator\.gemini\antigravity-browser-profile\optimization_guide_model_store\2\63
+922A0C010C80A5\6D5A93F0E7A1102F: 目录不是空的。
+所在位置 C:\Users\Administrator\cleanup_aggressive.ps1:16 字符: 5
++     Remove-Item -Path $profileDir -Recurse -Force -ErrorAction Contin ...
++     ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+    + CategoryInfo          : WriteError: (6D5A93F0E7A1102F:DirectoryInfo) [Remove-Item], IOException
+    + FullyQualifiedErrorId : RemoveFileSystemItemIOError,Microsoft.PowerShell.Commands.RemoveItemCommand
+Remove-Item : 无法删除项 C:\Users\Administrator\.gemini\antigravity-browser-profile\optimization_guide_model_store\2\63
+922A0C010C80A5: 目录不是空的。
+所在位置 C:\Users\Administrator\cleanup_aggressive.ps1:16 字符: 5
++     Remove-Item -Path $profileDir -Recurse -Force -ErrorAction Contin ...
++     ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+    + CategoryInfo          : WriteError: (63922A0C010C80A5:DirectoryInfo) [Remove-Item], IOException
+    + FullyQualifiedErrorId : RemoveFileSystemItemIOError,Microsoft.PowerShell.Commands.RemoveItemCommand
+Remove-Item : 无法删除项 C:\Users\Administrator\.gemini\antigravity-browser-profile\optimization_guide_model_store\2: 
+目录不是空的。
+所在位置 C:\Users\Administrator\cleanup_aggressive.ps1:16 字符: 5
++     Remove-Item -Path $profileDir -Recurse -Force -ErrorAction Contin ...
++     ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+    + CategoryInfo          : WriteError: (2:DirectoryInfo) [Remove-Item], IOException
+    + FullyQualifiedErrorId : RemoveFileSystemItemIOError,Microsoft.PowerShell.Commands.RemoveItemCommand
+Remove-Item : 无法删除项 C:\Users\Administrator\.gemini\antigravity-browser-profile\optimization_guide_model_store\25\6
+3922A0C010C80A5\FF14C6883B7EF3F7\visual_model_desktop.tflite: 文件“visual_model_desktop.tflite”正由另一进程使用，因此该
+进程无法访问此文件。
+所在位置 C:\Users\Administrator\cleanup_aggressive.ps1:16 字符: 5
++     Remove-Item -Path $profileDir -Recurse -Force -ErrorAction Contin ...
++     ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+    + CategoryInfo          : WriteError: (visual_model_desktop.tflite:FileInfo) [Remove-Item], IOException
+    + FullyQualifiedErrorId : RemoveFileSystemItemIOError,Microsoft.PowerShell.Commands.RemoveItemCommand
+Remove-Item : 无法删除项 C:\Users\Administrator\.gemini\antigravity-browser-profile\optimization_guide_model_store\25\6
+3922A0C010C80A5\FF14C6883B7EF3F7: 目录不是空的。
+所在位置 C:\Users\Administrator\cleanup_aggressive.ps1:16 字符: 5
++     Remove-Item -Path $profileDir -Recurse -Force -ErrorAction Contin ...
++     ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+    + CategoryInfo          : WriteError: (FF14C6883B7EF3F7:DirectoryInfo) [Remove-Item], IOException
+    + FullyQualifiedErrorId : RemoveFileSystemItemIOError,Microsoft.PowerShell.Commands.RemoveItemCommand
+Remove-Item : 无法删除项 C:\Users\Administrator\.gemini\antigravity-browser-profile\optimization_guide_model_store\25\6
+3922A0C010C80A5: 目录不是空的。
+所在位置 C:\Users\Administrator\cleanup_aggressive.ps1:16 字符: 5
++     Remove-Item -Path $profileDir -Recurse -Force -ErrorAction Contin ...
++     ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+    + CategoryInfo          : WriteError: (63922A0C010C80A5:DirectoryInfo) [Remove-Item], IOException
+    + FullyQualifiedErrorId : RemoveFileSystemItemIOError,Microsoft.PowerShell.Commands.RemoveItemCommand
+Remove-Item : 无法删除项 C:\Users\Administrator\.gemini\antigravity-browser-profile\optimization_guide_model_store\25: 
+目录不是空的。
+所在位置 C:\Users\Administrator\cleanup_aggressive.ps1:16 字符: 5
++     Remove-Item -Path $profileDir -Recurse -Force -ErrorAction Contin ...
++     ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+    + CategoryInfo          : WriteError: (25:DirectoryInfo) [Remove-Item], IOException
+    + FullyQualifiedErrorId : RemoveFileSystemItemIOError,Microsoft.PowerShell.Commands.RemoveItemCommand
+Remove-Item : 无法删除项 C:\Users\Administrator\.gemini\antigravity-browser-profile\optimization_guide_model_store\26\6
+3922A0C010C80A5\F3036A04829C08AD\model.tflite: 文件“model.tflite”正由另一进程使用，因此该进程无法访问此文件。
+所在位置 C:\Users\Administrator\cleanup_aggressive.ps1:16 字符: 5
++     Remove-Item -Path $profileDir -Recurse -Force -ErrorAction Contin ...
++     ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+    + CategoryInfo          : WriteError: (model.tflite:FileInfo) [Remove-Item], IOException
+    + FullyQualifiedErrorId : RemoveFileSystemItemIOError,Microsoft.PowerShell.Commands.RemoveItemCommand
+Remove-Item : 无法删除项 C:\Users\Administrator\.gemini\antigravity-browser-profile\optimization_guide_model_store\26\6
+3922A0C010C80A5\F3036A04829C08AD: 目录不是空的。
+所在位置 C:\Users\Administrator\cleanup_aggressive.ps1:16 字符: 5
++     Remove-Item -Path $profileDir -Recurse -Force -ErrorAction Contin ...
++     ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+    + CategoryInfo          : WriteError: (F3036A04829C08AD:DirectoryInfo) [Remove-Item], IOException
+    + FullyQualifiedErrorId : RemoveFileSystemItemIOError,Microsoft.PowerShell.Commands.RemoveItemCommand
+Remove-Item : 无法删除项 C:\Users\Administrator\.gemini\antigravity-browser-profile\optimization_guide_model_store\26\6
+3922A0C010C80A5: 目录不是空的。
+所在位置 C:\Users\Administrator\cleanup_aggressive.ps1:16 字符: 5
++     Remove-Item -Path $profileDir -Recurse -Force -ErrorAction Contin ...
++     ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+    + CategoryInfo          : WriteError: (63922A0C010C80A5:DirectoryInfo) [Remove-Item], IOException
+    + FullyQualifiedErrorId : RemoveFileSystemItemIOError,Microsoft.PowerShell.Commands.RemoveItemCommand
+Remove-Item : 无法删除项 C:\Users\Administrator\.gemini\antigravity-browser-profile\optimization_guide_model_store\26: 
+目录不是空的。
+所在位置 C:\Users\Administrator\cleanup_aggressive.ps1:16 字符: 5
++     Remove-Item -Path $profileDir -Recurse -Force -ErrorAction Contin ...
++     ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+    + CategoryInfo          : WriteError: (26:DirectoryInfo) [Remove-Item], IOException
+    + FullyQualifiedErrorId : RemoveFileSystemItemIOError,Microsoft.PowerShell.Commands.RemoveItemCommand
+Remove-Item : 无法删除项 C:\Users\Administrator\.gemini\antigravity-browser-profile\optimization_guide_model_store: 目
+录不是空的。
+所在位置 C:\Users\Administrator\cleanup_aggressive.ps1:16 字符: 5
++     Remove-Item -Path $profileDir -Recurse -Force -ErrorAction Contin ...
++     ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+    + CategoryInfo          : WriteError: (optimization_guide_model_store:DirectoryInfo) [Remove-Item], IOException
+    + FullyQualifiedErrorId : RemoveFileSystemItemIOError,Microsoft.PowerShell.Commands.RemoveItemCommand
+Remove-Item : 无法删除项 C:\Users\Administrator\.gemini\antigravity-browser-profile\segmentation_platform\ukm_db: 文件“
+ukm_db”正由另一进程使用，因此该进程无法访问此文件。
+所在位置 C:\Users\Administrator\cleanup_aggressive.ps1:16 字符: 5
++     Remove-Item -Path $profileDir -Recurse -Force -ErrorAction Contin ...
++     ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+    + CategoryInfo          : WriteError: (ukm_db:FileInfo) [Remove-Item], IOException
+    + FullyQualifiedErrorId : RemoveFileSystemItemIOError,Microsoft.PowerShell.Commands.RemoveItemCommand
+Remove-Item : 无法删除项 C:\Users\Administrator\.gemini\antigravity-browser-profile\segmentation_platform\ukm_db-wal: 
+文件“ukm_db-wal”正由另一进程使用，因此该进程无法访问此文件。
+所在位置 C:\Users\Administrator\cleanup_aggressive.ps1:16 字符: 5
++     Remove-Item -Path $profileDir -Recurse -Force -ErrorAction Contin ...
++     ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+    + CategoryInfo          : WriteError: (ukm_db-wal:FileInfo) [Remove-Item], IOException
+    + FullyQualifiedErrorId : RemoveFileSystemItemIOError,Microsoft.PowerShell.Commands.RemoveItemCommand
+Remove-Item : 无法删除项 C:\Users\Administrator\.gemini\antigravity-browser-profile\segmentation_platform: 目录不是空的
+。
+所在位置 C:\Users\Administrator\cleanup_aggressive.ps1:16 字符: 5
++     Remove-Item -Path $profileDir -Recurse -Force -ErrorAction Contin ...
++     ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+    + CategoryInfo          : WriteError: (segmentation_platform:DirectoryInfo) [Remove-Item], IOException
+    + FullyQualifiedErrorId : RemoveFileSystemItemIOError,Microsoft.PowerShell.Commands.RemoveItemCommand
+Remove-Item : 无法删除项 C:\Users\Administrator\.gemini\antigravity-browser-profile\ZxcvbnData\3\ranked_dicts: 文件“ran
+ked_dicts”正由另一进程使用，因此该进程无法访问此文件。
+所在位置 C:\Users\Administrator\cleanup_aggressive.ps1:16 字符: 5
++     Remove-Item -Path $profileDir -Recurse -Force -ErrorAction Contin ...
++     ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+    + CategoryInfo          : WriteError: (ranked_dicts:FileInfo) [Remove-Item], IOException
+    + FullyQualifiedErrorId : RemoveFileSystemItemIOError,Microsoft.PowerShell.Commands.RemoveItemCommand
+Remove-Item : 无法删除项 C:\Users\Administrator\.gemini\antigravity-browser-profile\ZxcvbnData\3: 目录不是空的。
+所在位置 C:\Users\Administrator\cleanup_aggressive.ps1:16 字符: 5
++     Remove-Item -Path $profileDir -Recurse -Force -ErrorAction Contin ...
++     ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+    + CategoryInfo          : WriteError: (3:DirectoryInfo) [Remove-Item], IOException
+    + FullyQualifiedErrorId : RemoveFileSystemItemIOError,Microsoft.PowerShell.Commands.RemoveItemCommand
+Remove-Item : 无法删除项 C:\Users\Administrator\.gemini\antigravity-browser-profile\ZxcvbnData: 目录不是空的。
+所在位置 C:\Users\Administrator\cleanup_aggressive.ps1:16 字符: 5
++     Remove-Item -Path $profileDir -Recurse -Force -ErrorAction Contin ...
++     ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+    + CategoryInfo          : WriteError: (ZxcvbnData:DirectoryInfo) [Remove-Item], IOException
+    + FullyQualifiedErrorId : RemoveFileSystemItemIOError,Microsoft.PowerShell.Commands.RemoveItemCommand
+Remove-Item : 无法删除项 C:\Users\Administrator\.gemini\antigravity-browser-profile\first_party_sets.db: 文件“first_par
+ty_sets.db”正由另一进程使用，因此该进程无法访问此文件。
+所在位置 C:\Users\Administrator\cleanup_aggressive.ps1:16 字符: 5
++     Remove-Item -Path $profileDir -Recurse -Force -ErrorAction Contin ...
++     ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+    + CategoryInfo          : WriteError: (first_party_sets.db:FileInfo) [Remove-Item], IOException
+    + FullyQualifiedErrorId : RemoveFileSystemItemIOError,Microsoft.PowerShell.Commands.RemoveItemCommand
+Remove-Item : 无法删除项 C:\Users\Administrator\.gemini\antigravity-browser-profile\first_party_sets.db-journal: 文件“f
+irst_party_sets.db-journal”正由另一进程使用，因此该进程无法访问此文件。
+所在位置 C:\Users\Administrator\cleanup_aggressive.ps1:16 字符: 5
++     Remove-Item -Path $profileDir -Recurse -Force -ErrorAction Contin ...
++     ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+    + CategoryInfo          : WriteError: (first_party_sets.db-journal:FileInfo) [Remove-Item], IOException
+    + FullyQualifiedErrorId : RemoveFileSystemItemIOError,Microsoft.PowerShell.Commands.RemoveItemCommand
+Remove-Item : 无法删除项 C:\Users\Administrator\.gemini\antigravity-browser-profile\lockfile: 文件“lockfile”正由另一进
+程使用，因此该进程无法访问此文件。
+所在位置 C:\Users\Administrator\cleanup_aggressive.ps1:16 字符: 5
++     Remove-Item -Path $profileDir -Recurse -Force -ErrorAction Contin ...
++     ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+    + CategoryInfo          : WriteError: (lockfile:FileInfo) [Remove-Item], IOException
+    + FullyQualifiedErrorId : RemoveFileSystemItemIOError,Microsoft.PowerShell.Commands.RemoveItemCommand
+Remove-Item : 无法删除项 C:\Users\Administrator\.gemini\antigravity-browser-profile: 目录不是空的。
+所在位置 C:\Users\Administrator\cleanup_aggressive.ps1:16 字符: 5
++     Remove-Item -Path $profileDir -Recurse -Force -ErrorAction Contin ...
++     ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+    + CategoryInfo          : WriteError: (C:\Users\Admini...browser-profile:DirectoryInfo) [Remove-Item], IOException
+    + FullyQualifiedErrorId : RemoveFileSystemItemIOError,Microsoft.PowerShell.Commands.RemoveItemCommand
+  Still exists, trying cmd...
+Deleting app directory...
+Remove-Item : 无法删除项 C:\Users\Administrator\AppData\Roaming\Antigravity\logs\20260323T132132\window1\exthost\google
+.antigravity\Antigravity Crash Logs.log: 文件“Antigravity Crash Logs.log”正由另一进程使用，因此该进程无法访问此文件。
+所在位置 C:\Users\Administrator\cleanup_aggressive.ps1:25 字符: 5
++     Remove-Item -Path $appDir -Recurse -Force -ErrorAction Continue
++     ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+    + CategoryInfo          : WriteError: (Antigravity Crash Logs.log:FileInfo) [Remove-Item], IOException
+    + FullyQualifiedErrorId : RemoveFileSystemItemIOError,Microsoft.PowerShell.Commands.RemoveItemCommand
+Remove-Item : 无法删除项 C:\Users\Administrator\AppData\Roaming\Antigravity\logs\20260323T132132\window1\exthost\google
+.antigravity\Antigravity.log: 文件“Antigravity.log”正由另一进程使用，因此该进程无法访问此文件。
+所在位置 C:\Users\Administrator\cleanup_aggressive.ps1:25 字符: 5
++     Remove-Item -Path $appDir -Recurse -Force -ErrorAction Continue
++     ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+    + CategoryInfo          : WriteError: (Antigravity.log:FileInfo) [Remove-Item], IOException
+    + FullyQualifiedErrorId : RemoveFileSystemItemIOError,Microsoft.PowerShell.Commands.RemoveItemCommand
+Remove-Item : 无法删除项 C:\Users\Administrator\AppData\Roaming\Antigravity\logs\20260323T132132\window1\exthost\google
+.antigravity: 目录不是空的。
+所在位置 C:\Users\Administrator\cleanup_aggressive.ps1:25 字符: 5
++     Remove-Item -Path $appDir -Recurse -Force -ErrorAction Continue
++     ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+    + CategoryInfo          : WriteError: (google.antigravity:DirectoryInfo) [Remove-Item], IOException
+    + FullyQualifiedErrorId : RemoveFileSystemItemIOError,Microsoft.PowerShell.Commands.RemoveItemCommand
+Remove-Item : 无法删除项 C:\Users\Administrator\AppData\Roaming\Antigravity\logs\20260323T132132\window1\exthost\google
+.antigravity-browser-launcher\Browser Launcher.log: 文件“Browser Launcher.log”正由另一进程使用，因此该进程无法访问此文
+件。
+所在位置 C:\Users\Administrator\cleanup_aggressive.ps1:25 字符: 5
++     Remove-Item -Path $appDir -Recurse -Force -ErrorAction Continue
++     ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+    + CategoryInfo          : WriteError: (Browser Launcher.log:FileInfo) [Remove-Item], IOException
+    + FullyQualifiedErrorId : RemoveFileSystemItemIOError,Microsoft.PowerShell.Commands.RemoveItemCommand
+Remove-Item : 无法删除项 C:\Users\Administrator\AppData\Roaming\Antigravity\logs\20260323T132132\window1\exthost\google
+.antigravity-browser-launcher: 目录不是空的。
+所在位置 C:\Users\Administrator\cleanup_aggressive.ps1:25 字符: 5
++     Remove-Item -Path $appDir -Recurse -Force -ErrorAction Continue
++     ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+    + CategoryInfo          : WriteError: (google.antigravity-browser-launcher:DirectoryInfo) [Remove-Item], IOExcepti 
+   on
+    + FullyQualifiedErrorId : RemoveFileSystemItemIOError,Microsoft.PowerShell.Commands.RemoveItemCommand
+Remove-Item : 无法删除项 C:\Users\Administrator\AppData\Roaming\Antigravity\logs\20260323T132132\window1\exthost\google
+.chrome-devtools-mcp\Chrome DevTools MCP.log: 文件“Chrome DevTools MCP.log”正由另一进程使用，因此该进程无法访问此文件。
+所在位置 C:\Users\Administrator\cleanup_aggressive.ps1:25 字符: 5
++     Remove-Item -Path $appDir -Recurse -Force -ErrorAction Continue
++     ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+    + CategoryInfo          : WriteError: (Chrome DevTools MCP.log:FileInfo) [Remove-Item], IOException
+    + FullyQualifiedErrorId : RemoveFileSystemItemIOError,Microsoft.PowerShell.Commands.RemoveItemCommand
+Remove-Item : 无法删除项 C:\Users\Administrator\AppData\Roaming\Antigravity\logs\20260323T132132\window1\exthost\google
+.chrome-devtools-mcp: 目录不是空的。
+所在位置 C:\Users\Administrator\cleanup_aggressive.ps1:25 字符: 5
++     Remove-Item -Path $appDir -Recurse -Force -ErrorAction Continue
++     ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+    + CategoryInfo          : WriteError: (google.chrome-devtools-mcp:DirectoryInfo) [Remove-Item], IOException
+    + FullyQualifiedErrorId : RemoveFileSystemItemIOError,Microsoft.PowerShell.Commands.RemoveItemCommand
+Remove-Item : 无法删除项 C:\Users\Administrator\AppData\Roaming\Antigravity\logs\20260323T132132\window1\exthost\ms-pyt
+hon.debugpy\Python Debugger.log: 文件“Python Debugger.log”正由另一进程使用，因此该进程无法访问此文件。
+所在位置 C:\Users\Administrator\cleanup_aggressive.ps1:25 字符: 5
++     Remove-Item -Path $appDir -Recurse -Force -ErrorAction Continue
++     ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+    + CategoryInfo          : WriteError: (Python Debugger.log:FileInfo) [Remove-Item], IOException
+    + FullyQualifiedErrorId : RemoveFileSystemItemIOError,Microsoft.PowerShell.Commands.RemoveItemCommand
+Remove-Item : 无法删除项 C:\Users\Administrator\AppData\Roaming\Antigravity\logs\20260323T132132\window1\exthost\ms-pyt
+hon.debugpy: 目录不是空的。
+所在位置 C:\Users\Administrator\cleanup_aggressive.ps1:25 字符: 5
++     Remove-Item -Path $appDir -Recurse -Force -ErrorAction Continue
++     ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+    + CategoryInfo          : WriteError: (ms-python.debugpy:DirectoryInfo) [Remove-Item], IOException
+    + FullyQualifiedErrorId : RemoveFileSystemItemIOError,Microsoft.PowerShell.Commands.RemoveItemCommand
+Remove-Item : 无法删除项 C:\Users\Administrator\AppData\Roaming\Antigravity\logs\20260323T132132\window1\exthost\ms-pyt
+hon.python\Python.log: 文件“Python.log”正由另一进程使用，因此该进程无法访问此文件。
+所在位置 C:\Users\Administrator\cleanup_aggressive.ps1:25 字符: 5
++     Remove-Item -Path $appDir -Recurse -Force -ErrorAction Continue
++     ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+    + CategoryInfo          : WriteError: (Python.log:FileInfo) [Remove-Item], IOException
+    + FullyQualifiedErrorId : RemoveFileSystemItemIOError,Microsoft.PowerShell.Commands.RemoveItemCommand
+Remove-Item : 无法删除项 C:\Users\Administrator\AppData\Roaming\Antigravity\logs\20260323T132132\window1\exthost\ms-pyt
+hon.python: 目录不是空的。
+所在位置 C:\Users\Administrator\cleanup_aggressive.ps1:25 字符: 5
++     Remove-Item -Path $appDir -Recurse -Force -ErrorAction Continue
++     ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+    + CategoryInfo          : WriteError: (ms-python.python:DirectoryInfo) [Remove-Item], IOException
+    + FullyQualifiedErrorId : RemoveFileSystemItemIOError,Microsoft.PowerShell.Commands.RemoveItemCommand
+Remove-Item : 无法删除项 C:\Users\Administrator\AppData\Roaming\Antigravity\logs\20260323T132132\window1\exthost\ms-pyt
+hon.vscode-python-envs\Python Environments.log: 文件“Python Environments.log”正由另一进程使用，因此该进程无法访问此文件
+。
+所在位置 C:\Users\Administrator\cleanup_aggressive.ps1:25 字符: 5
++     Remove-Item -Path $appDir -Recurse -Force -ErrorAction Continue
++     ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+    + CategoryInfo          : WriteError: (Python Environments.log:FileInfo) [Remove-Item], IOException
+    + FullyQualifiedErrorId : RemoveFileSystemItemIOError,Microsoft.PowerShell.Commands.RemoveItemCommand
+Remove-Item : 无法删除项 C:\Users\Administrator\AppData\Roaming\Antigravity\logs\20260323T132132\window1\exthost\ms-pyt
+hon.vscode-python-envs: 目录不是空的。
+所在位置 C:\Users\Administrator\cleanup_aggressive.ps1:25 字符: 5
++     Remove-Item -Path $appDir -Recurse -Force -ErrorAction Continue
++     ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+    + CategoryInfo          : WriteError: (ms-python.vscode-python-envs:DirectoryInfo) [Remove-Item], IOException
+    + FullyQualifiedErrorId : RemoveFileSystemItemIOError,Microsoft.PowerShell.Commands.RemoveItemCommand
+Remove-Item : 无法删除项 C:\Users\Administrator\AppData\Roaming\Antigravity\logs\20260323T132132\window1\exthost\output
+_logging_20260323T132133\1-Remote - Dev Containers (Antigravity).log: 文件“1-Remote - Dev Containers (Antigravity).log”
+正由另一进程使用，因此该进程无法访问此文件。
+所在位置 C:\Users\Administrator\cleanup_aggressive.ps1:25 字符: 5
++     Remove-Item -Path $appDir -Recurse -Force -ErrorAction Continue
++     ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+    + CategoryInfo          : WriteError: (1-Remote - Dev ...ntigravity).log:FileInfo) [Remove-Item], IOException
+    + FullyQualifiedErrorId : RemoveFileSystemItemIOError,Microsoft.PowerShell.Commands.RemoveItemCommand
+Remove-Item : 无法删除项 C:\Users\Administrator\AppData\Roaming\Antigravity\logs\20260323T132132\window1\exthost\output
+_logging_20260323T132133\2-Pyre2 language server.log: 文件“2-Pyre2 language server.log”正由另一进程使用，因此该进程无法
+访问此文件。
+所在位置 C:\Users\Administrator\cleanup_aggressive.ps1:25 字符: 5
++     Remove-Item -Path $appDir -Recurse -Force -ErrorAction Continue
++     ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+    + CategoryInfo          : WriteError: (2-Pyre2 language server.log:FileInfo) [Remove-Item], IOException
+    + FullyQualifiedErrorId : RemoveFileSystemItemIOError,Microsoft.PowerShell.Commands.RemoveItemCommand
+Remove-Item : 无法删除项 C:\Users\Administrator\AppData\Roaming\Antigravity\logs\20260323T132132\window1\exthost\output
+_logging_20260323T132133\3-Markdown 语言服务器.log: 文件“3-Markdown 语言服务器.log”正由另一进程使用，因此该进程无法访问
+此文件。
+所在位置 C:\Users\Administrator\cleanup_aggressive.ps1:25 字符: 5
++     Remove-Item -Path $appDir -Recurse -Force -ErrorAction Continue
++     ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+    + CategoryInfo          : WriteError: (3-Markdown 语言服务器.log:FileInfo) [Remove-Item], IOException
+    + FullyQualifiedErrorId : RemoveFileSystemItemIOError,Microsoft.PowerShell.Commands.RemoveItemCommand
+Remove-Item : 无法删除项 C:\Users\Administrator\AppData\Roaming\Antigravity\logs\20260323T132132\window1\exthost\output
+_logging_20260323T132133: 目录不是空的。
+所在位置 C:\Users\Administrator\cleanup_aggressive.ps1:25 字符: 5
++     Remove-Item -Path $appDir -Recurse -Force -ErrorAction Continue
++     ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+    + CategoryInfo          : WriteError: (output_logging_20260323T132133:DirectoryInfo) [Remove-Item], IOException
+    + FullyQualifiedErrorId : RemoveFileSystemItemIOError,Microsoft.PowerShell.Commands.RemoveItemCommand
+Remove-Item : 无法删除项 C:\Users\Administrator\AppData\Roaming\Antigravity\logs\20260323T132132\window1\exthost\vscode
+.git\Git.log: 文件“Git.log”正由另一进程使用，因此该进程无法访问此文件。
+所在位置 C:\Users\Administrator\cleanup_aggressive.ps1:25 字符: 5
++     Remove-Item -Path $appDir -Recurse -Force -ErrorAction Continue
++     ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+    + CategoryInfo          : WriteError: (Git.log:FileInfo) [Remove-Item], IOException
+    + FullyQualifiedErrorId : RemoveFileSystemItemIOError,Microsoft.PowerShell.Commands.RemoveItemCommand
+Remove-Item : 无法删除项 C:\Users\Administrator\AppData\Roaming\Antigravity\logs\20260323T132132\window1\exthost\vscode
+.git: 目录不是空的。
+所在位置 C:\Users\Administrator\cleanup_aggressive.ps1:25 字符: 5
++     Remove-Item -Path $appDir -Recurse -Force -ErrorAction Continue
++     ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+    + CategoryInfo          : WriteError: (vscode.git:DirectoryInfo) [Remove-Item], IOException
+    + FullyQualifiedErrorId : RemoveFileSystemItemIOError,Microsoft.PowerShell.Commands.RemoveItemCommand
+Remove-Item : 无法删除项 C:\Users\Administrator\AppData\Roaming\Antigravity\logs\20260323T132132\window1\exthost\vscode
+.github\GitHub.log: 文件“GitHub.log”正由另一进程使用，因此该进程无法访问此文件。
+所在位置 C:\Users\Administrator\cleanup_aggressive.ps1:25 字符: 5
++     Remove-Item -Path $appDir -Recurse -Force -ErrorAction Continue
++     ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+    + CategoryInfo          : WriteError: (GitHub.log:FileInfo) [Remove-Item], IOException
+    + FullyQualifiedErrorId : RemoveFileSystemItemIOError,Microsoft.PowerShell.Commands.RemoveItemCommand
+Remove-Item : 无法删除项 C:\Users\Administrator\AppData\Roaming\Antigravity\logs\20260323T132132\window1\exthost\vscode
+.github: 目录不是空的。
+所在位置 C:\Users\Administrator\cleanup_aggressive.ps1:25 字符: 5
++     Remove-Item -Path $appDir -Recurse -Force -ErrorAction Continue
++     ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+    + CategoryInfo          : WriteError: (vscode.github:DirectoryInfo) [Remove-Item], IOException
+    + FullyQualifiedErrorId : RemoveFileSystemItemIOError,Microsoft.PowerShell.Commands.RemoveItemCommand
+Remove-Item : 无法删除项 C:\Users\Administrator\AppData\Roaming\Antigravity\logs\20260323T132132\window1\exthost\vscode
+.json-language-features\JSON 语言服务器.log: 文件“JSON 语言服务器.log”正由另一进程使用，因此该进程无法访问此文件。
+所在位置 C:\Users\Administrator\cleanup_aggressive.ps1:25 字符: 5
++     Remove-Item -Path $appDir -Recurse -Force -ErrorAction Continue
++     ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+    + CategoryInfo          : WriteError: (JSON 语言服务器.log:FileInfo) [Remove-Item], IOException
+    + FullyQualifiedErrorId : RemoveFileSystemItemIOError,Microsoft.PowerShell.Commands.RemoveItemCommand
+Remove-Item : 无法删除项 C:\Users\Administrator\AppData\Roaming\Antigravity\logs\20260323T132132\window1\exthost\vscode
+.json-language-features: 目录不是空的。
+所在位置 C:\Users\Administrator\cleanup_aggressive.ps1:25 字符: 5
++     Remove-Item -Path $appDir -Recurse -Force -ErrorAction Continue
++     ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+    + CategoryInfo          : WriteError: (vscode.json-language-features:DirectoryInfo) [Remove-Item], IOException
+    + FullyQualifiedErrorId : RemoveFileSystemItemIOError,Microsoft.PowerShell.Commands.RemoveItemCommand
+Remove-Item : 无法删除项 C:\Users\Administrator\AppData\Roaming\Antigravity\logs\20260323T132132\window1\exthost\vscode
+.typescript-language-features\TypeScript.log: 文件“TypeScript.log”正由另一进程使用，因此该进程无法访问此文件。
+所在位置 C:\Users\Administrator\cleanup_aggressive.ps1:25 字符: 5
++     Remove-Item -Path $appDir -Recurse -Force -ErrorAction Continue
++     ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+    + CategoryInfo          : WriteError: (TypeScript.log:FileInfo) [Remove-Item], IOException
+    + FullyQualifiedErrorId : RemoveFileSystemItemIOError,Microsoft.PowerShell.Commands.RemoveItemCommand
+Remove-Item : 无法删除项 C:\Users\Administrator\AppData\Roaming\Antigravity\logs\20260323T132132\window1\exthost\vscode
+.typescript-language-features: 目录不是空的。
+所在位置 C:\Users\Administrator\cleanup_aggressive.ps1:25 字符: 5
++     Remove-Item -Path $appDir -Recurse -Force -ErrorAction Continue
++     ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+    + CategoryInfo          : WriteError: (vscode.typescript-language-features:DirectoryInfo) [Remove-Item], IOExcepti 
+   on
+    + FullyQualifiedErrorId : RemoveFileSystemItemIOError,Microsoft.PowerShell.Commands.RemoveItemCommand
+Remove-Item : 无法删除项 C:\Users\Administrator\AppData\Roaming\Antigravity\logs\20260323T132132\window1\exthost\exthos
+t.log: 文件“exthost.log”正由另一进程使用，因此该进程无法访问此文件。
+所在位置 C:\Users\Administrator\cleanup_aggressive.ps1:25 字符: 5
++     Remove-Item -Path $appDir -Recurse -Force -ErrorAction Continue
++     ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+    + CategoryInfo          : WriteError: (exthost.log:FileInfo) [Remove-Item], IOException
+    + FullyQualifiedErrorId : RemoveFileSystemItemIOError,Microsoft.PowerShell.Commands.RemoveItemCommand
+Remove-Item : 无法删除项 C:\Users\Administrator\AppData\Roaming\Antigravity\logs\20260323T132132\window1\exthost\extHos
+tTelemetry.log: 文件“extHostTelemetry.log”正由另一进程使用，因此该进程无法访问此文件。
+所在位置 C:\Users\Administrator\cleanup_aggressive.ps1:25 字符: 5
++     Remove-Item -Path $appDir -Recurse -Force -ErrorAction Continue
++     ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+    + CategoryInfo          : WriteError: (extHostTelemetry.log:FileInfo) [Remove-Item], IOException
+    + FullyQualifiedErrorId : RemoveFileSystemItemIOError,Microsoft.PowerShell.Commands.RemoveItemCommand
+Remove-Item : 无法删除项 C:\Users\Administrator\AppData\Roaming\Antigravity\logs\20260323T132132\window1\exthost: 目录
+不是空的。
+所在位置 C:\Users\Administrator\cleanup_aggressive.ps1:25 字符: 5
++     Remove-Item -Path $appDir -Recurse -Force -ErrorAction Continue
++     ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+    + CategoryInfo          : WriteError: (exthost:DirectoryInfo) [Remove-Item], IOException
+    + FullyQualifiedErrorId : RemoveFileSystemItemIOError,Microsoft.PowerShell.Commands.RemoveItemCommand
+Remove-Item : 无法删除项 C:\Users\Administrator\AppData\Roaming\Antigravity\logs\20260323T132132\window1: 目录不是空的。
+所在位置 C:\Users\Administrator\cleanup_aggressive.ps1:25 字符: 5
++     Remove-Item -Path $appDir -Recurse -Force -ErrorAction Continue
++     ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+    + CategoryInfo          : WriteError: (window1:DirectoryInfo) [Remove-Item], IOException
+    + FullyQualifiedErrorId : RemoveFileSystemItemIOError,Microsoft.PowerShell.Commands.RemoveItemCommand
+Remove-Item : 无法删除项 C:\Users\Administrator\AppData\Roaming\Antigravity\logs\20260323T132132: 目录不是空的。
+所在位置 C:\Users\Administrator\cleanup_aggressive.ps1:25 字符: 5
++     Remove-Item -Path $appDir -Recurse -Force -ErrorAction Continue
++     ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+    + CategoryInfo          : WriteError: (20260323T132132:DirectoryInfo) [Remove-Item], IOException
+    + FullyQualifiedErrorId : RemoveFileSystemItemIOError,Microsoft.PowerShell.Commands.RemoveItemCommand
+Remove-Item : 无法删除项 C:\Users\Administrator\AppData\Roaming\Antigravity\logs: 目录不是空的。
+所在位置 C:\Users\Administrator\cleanup_aggressive.ps1:25 字符: 5
++     Remove-Item -Path $appDir -Recurse -Force -ErrorAction Continue
++     ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+    + CategoryInfo          : WriteError: (logs:DirectoryInfo) [Remove-Item], IOException
+    + FullyQualifiedErrorId : RemoveFileSystemItemIOError,Microsoft.PowerShell.Commands.RemoveItemCommand
+Remove-Item : 无法删除项 C:\Users\Administrator\AppData\Roaming\Antigravity: 目录不是空的。
+所在位置 C:\Users\Administrator\cleanup_aggressive.ps1:25 字符: 5
++     Remove-Item -Path $appDir -Recurse -Force -ErrorAction Continue
++     ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+    + CategoryInfo          : WriteError: (C:\Users\Admini...ing\Antigravity:DirectoryInfo) [Remove-Item], IOException
+    + FullyQualifiedErrorId : RemoveFileSystemItemIOError,Microsoft.PowerShell.Commands.RemoveItemCommand
+  Still exists, trying cmd...
+Deleting manager directory...
+Restarting Windows Search...
+
+=== Final Status ===
+Profile dir: True
+App dir: True
+Manager dir: False
+
+Done!

@@ -1,0 +1,32 @@
+{
+  "version": 1,
+  "entries": [
+    {
+      "sessionId": "00e026fd-46df-43c9-b184-ba60141e0d6a",
+      "fullPath": "C:\\Users\\Administrator\\.claude\\projects\\E----\\00e026fd-46df-43c9-b184-ba60141e0d6a.jsonl",
+      "fileMtime": 1771643711146,
+      "firstPrompt": "登录功能测试用例设计（至少30条）   - 使用AI辅助生成初稿   - 人工优化补充   - 包含完整测试场景 你需要功能需求吗，要的话说一下",
+      "summary": "API Error: 401 {\"error\":{\"code\":\"\",\"message\":\"无效的令牌 (request id: 20260221031510872687341bBXiHRBd)\",\"type\":\"new_api_error\"}} · Please run /login",
+      "messageCount": 3,
+      "created": "2026-02-21T03:06:33.036Z",
+      "modified": "2026-02-21T03:07:59.408Z",
+      "gitBranch": "",
+      "projectPath": "E:\\练习",
+      "isSidechain": false
+    },
+    {
+      "sessionId": "36938cee-1667-49e6-8349-4e520a25b14d",
+      "fullPath": "C:\\Users\\Administrator\\.claude\\projects\\E----\\36938cee-1667-49e6-8349-4e520a25b14d.jsonl",
+      "fileMtime": 1771643897052,
+      "firstPrompt": "你好",
+      "summary": "API Error: 401 {\"error\":{\"code\":\"\",\"message\":\"无效的令牌 (request id: 20260221031816789648871BCkoiiRN)\",\"type\":\"new_api_error\"}} · Please run /login",
+      "messageCount": 1,
+      "created": "2026-02-21T03:08:43.875Z",
+      "modified": "2026-02-21T03:08:45.155Z",
+      "gitBranch": "",
+      "projectPath": "E:\\练习",
+      "isSidechain": false
+    }
+  ],
+  "originalPath": "E:\\练习"
+}

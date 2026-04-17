@@ -1,0 +1,28 @@
+{
+  "name": "strict",
+  "model": "opus",
+  "hooks": "strict",
+  "rules": [
+    "common-*",
+    "typescript-*",
+    "security-*"
+  ],
+  "description": "严格模式，适用于生产环境和安全敏感任务",
+  "timeout": 180000,
+  "maxTokens": 16000,
+  "temperature": 0.5,
+  "tools": {
+    "read": true,
+    "write": true,
+    "edit": true,
+    "bash": true,
+    "glob": true,
+    "grep": true,
+    "taskCreate": true
+  },
+  "security": {
+    "requireApprovalForDestructive": true,
+    "enableAuditLog": true,
+    "scanSecrets": true
+  }
+}

@@ -1,0 +1,19 @@
+{
+  "version": 1,
+  "entries": [
+    {
+      "sessionId": "b59e8e6e-5e06-4746-b607-4c43b550cb08",
+      "fullPath": "C:\\Users\\Administrator\\.claude\\projects\\E--skills\\b59e8e6e-5e06-4746-b607-4c43b550cb08.jsonl",
+      "fileMtime": 1771463241152,
+      "firstPrompt": "2，再详细规划，我每天学习8小时，具体知识点具体练习具体项目",
+      "summary": "Create 13-Module DOCX Skills Learning Plan Document",
+      "messageCount": 2,
+      "created": "2026-02-18T14:18:12.696Z",
+      "modified": "2026-02-18T14:34:20.825Z",
+      "gitBranch": "",
+      "projectPath": "E:\\skills",
+      "isSidechain": false
+    }
+  ],
+  "originalPath": "E:\\skills"
+}

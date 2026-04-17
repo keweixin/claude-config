@@ -1,0 +1,54 @@
+# Credentials - NEVER upload
+.credentials.json
+
+# Session & history
+history.jsonl
+sessions/
+session-data/
+session-env/
+shell-snapshots/
+
+# Project session records (large .jsonl files)
+projects/**/*.jsonl
+
+# Logs
+*.log
+bash-commands.log
+cost-tracker.log
+mcp-chrome.log
+
+# Cache & temp
+paste-cache/
+stats-cache.json
+statsig/
+telemetry/
+downloads/
+file-history/
+debug/
+plugins/cache/
+plugins/marketplaces/
+
+# Backups
+backups/
+settings.json.bak-*
+settings.local.json.bak-*
+
+# Large binaries
+*.zip
+*.tar.gz
+mcp-chrome-extension/
+mcp-chrome-extracted/
+
+# Session-specific
+plans/
+tasks/
+teams/
+todos/
+metrics/
+agent-memory/
+homunculus/
+ide/
+
+# OS files
+Thumbs.db
+.DS_Store

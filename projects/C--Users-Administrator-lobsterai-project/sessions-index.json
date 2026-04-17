@@ -1,0 +1,113 @@
+{
+  "version": 1,
+  "entries": [
+    {
+      "sessionId": "c747184d-22d2-4e3d-aa58-aed59ff41ae2",
+      "fullPath": "C:\\Users\\Administrator\\.claude\\projects\\C--Users-Administrator-lobsterai-project\\c747184d-22d2-4e3d-aa58-aed59ff41ae2.jsonl",
+      "fileMtime": 1771984372053,
+      "firstPrompt": "我该怎么做  输入文件: C:\\Users\\Administrator\\lobsterai\\project\\.cowork-temp\\attachments\\manual\\image-1771984225833-axe8s5.png",
+      "messageCount": 5,
+      "created": "2026-02-25T01:50:45.620Z",
+      "modified": "2026-02-25T01:52:51.997Z",
+      "gitBranch": "",
+      "projectPath": "C:\\Users\\Administrator\\lobsterai\\project",
+      "isSidechain": false
+    },
+    {
+      "sessionId": "87b47373-feec-47a3-873d-ed1d9780993d",
+      "fullPath": "C:\\Users\\Administrator\\.claude\\projects\\C--Users-Administrator-lobsterai-project\\87b47373-feec-47a3-873d-ed1d9780993d.jsonl",
+      "fileMtime": 1772000910591,
+      "firstPrompt": "你好",
+      "messageCount": 62,
+      "created": "2026-02-25T02:22:43.251Z",
+      "modified": "2026-02-25T06:28:30.538Z",
+      "gitBranch": "",
+      "projectPath": "C:\\Users\\Administrator\\lobsterai\\project",
+      "isSidechain": false
+    },
+    {
+      "sessionId": "7963f0a7-5957-4b2b-89b7-4170a81b854b",
+      "fullPath": "C:\\Users\\Administrator\\.claude\\projects\\C--Users-Administrator-lobsterai-project\\7963f0a7-5957-4b2b-89b7-4170a81b854b.jsonl",
+      "fileMtime": 1772022664199,
+      "firstPrompt": "你好",
+      "messageCount": 26,
+      "created": "2026-02-25T01:32:59.640Z",
+      "modified": "2026-02-25T12:31:04.147Z",
+      "gitBranch": "",
+      "projectPath": "C:\\Users\\Administrator\\lobsterai\\project",
+      "isSidechain": false
+    },
+    {
+      "sessionId": "945dd06f-d1d1-4578-ae5f-acf503b73944",
+      "fullPath": "C:\\Users\\Administrator\\.claude\\projects\\C--Users-Administrator-lobsterai-project\\945dd06f-d1d1-4578-ae5f-acf503b73944.jsonl",
+      "fileMtime": 1772027175187,
+      "firstPrompt": "每天定时爬取软件测试相关的就业机会。搜索要求：1. 搜索重庆和成都地区的软件测试工程师招聘信息；2. 重点关注应届生/经验不限的岗位；3. 整理成表格形式，包含公司名称、岗位、薪资、地点、学历要求、福利待遇等信息；4. 筛选出5-10个符合条件的优质岗位；5. 将结果保存到工作区的「软件测试就业机会」文件夹中，文件名格式：日期.md（如2026-02-25.md）",
+      "messageCount": 15,
+      "created": "2026-02-25T05:12:00.766Z",
+      "modified": "2026-02-25T13:46:15.137Z",
+      "gitBranch": "",
+      "projectPath": "C:\\Users\\Administrator\\lobsterai\\project",
+      "isSidechain": false
+    },
+    {
+      "sessionId": "6c403682-beba-4ad6-a443-d22adf806399",
+      "fullPath": "C:\\Users\\Administrator\\.claude\\projects\\C--Users-Administrator-lobsterai-project\\6c403682-beba-4ad6-a443-d22adf806399.jsonl",
+      "fileMtime": 1772082321423,
+      "firstPrompt": "https://github.com/macrozheng/mall-admin-web 将这个项目部署在docker中，放在e盘中",
+      "messageCount": 5,
+      "created": "2026-02-26T05:01:31.778Z",
+      "modified": "2026-02-26T05:05:21.383Z",
+      "gitBranch": "",
+      "projectPath": "C:\\Users\\Administrator\\lobsterai\\project",
+      "isSidechain": false
+    },
+    {
+      "sessionId": "7ed812f4-d66d-45e0-9109-48effec4e475",
+      "fullPath": "C:\\Users\\Administrator\\.claude\\projects\\C--Users-Administrator-lobsterai-project\\7ed812f4-d66d-45e0-9109-48effec4e475.jsonl",
+      "fileMtime": 1772088500557,
+      "firstPrompt": "把刚才的输出再输出给我",
+      "messageCount": 28,
+      "created": "2026-02-25T06:40:11.286Z",
+      "modified": "2026-02-26T06:48:20.513Z",
+      "gitBranch": "",
+      "projectPath": "C:\\Users\\Administrator\\lobsterai\\project",
+      "isSidechain": false
+    },
+    {
+      "sessionId": "87082a09-dea2-4a83-85eb-3badb5437ac9",
+      "fullPath": "C:\\Users\\Administrator\\.claude\\projects\\C--Users-Administrator-lobsterai-project\\87082a09-dea2-4a83-85eb-3badb5437ac9.jsonl",
+      "fileMtime": 1772091796327,
+      "firstPrompt": "每天定时爬取软件测试相关的就业机会。搜索要求：1. 搜索重庆和成都地区的软件测试工程师招聘信息；2. 重点关注应届生/经验不限的岗位；3. 整理成表格形式，包含公司名称、岗位、薪资、地点、学历要求、福利待遇等信息；4. 筛选出5-10个符合条件的优质岗位；5. 将结果保存到工作区的「软件测试就业机会」文件夹中，文件名格式：日期.md（如2026-02-25.md）",
+      "messageCount": 20,
+      "created": "2026-02-26T05:12:00.748Z",
+      "modified": "2026-02-26T07:43:16.282Z",
+      "gitBranch": "",
+      "projectPath": "C:\\Users\\Administrator\\lobsterai\\project",
+      "isSidechain": false
+    },
+    {
+      "sessionId": "c3abcbe0-020f-4025-b32d-670a29cd476a",
+      "fullPath": "C:\\Users\\Administrator\\.claude\\projects\\C--Users-Administrator-lobsterai-project\\c3abcbe0-020f-4025-b32d-670a29cd476a.jsonl",
+      "fileMtime": 1772119278029,
+      "firstPrompt": "你确定现在可以完全控制他了吗？",
+      "messageCount": 66,
+      "created": "2026-02-26T06:49:01.473Z",
+      "modified": "2026-02-26T15:21:17.981Z",
+      "gitBranch": "",
+      "projectPath": "C:\\Users\\Administrator\\lobsterai\\project",
+      "isSidechain": false
+    },
+    {
+      "sessionId": "a4545abe-d4a4-44a8-9625-e268dc014b89",
+      "fullPath": "C:\\Users\\Administrator\\.claude\\projects\\C--Users-Administrator-lobsterai-project\\a4545abe-d4a4-44a8-9625-e268dc014b89.jsonl",
+      "fileMtime": 1772166729077,
+      "firstPrompt": "请你断开与我飞书的链接",
+      "messageCount": 3,
+      "created": "2026-02-27T04:31:33.871Z",
+      "modified": "2026-02-27T04:32:09.034Z",
+      "gitBranch": "",
+      "projectPath": "C:\\Users\\Administrator\\lobsterai\\project",
+      "isSidechain": false
+    }
+  ]
+}

@@ -1,0 +1,1 @@
+- [自动化测试笔记项目](project_automation_notes.md) — Obsidian 笔记库，初级自动化测试知识体系

@@ -1,0 +1,252 @@
+E:\毕业论文\bylw-vue\README.md:5:Learn more about the recommended Project Setup and IDE Support in the [Vue Docs TypeScript Guide](https://vuejs.org/guide/typescript/overview.html#project-setup).
+E:\毕业论文\bylw-vue\.vscode\extensions.json:2:  "recommendations": ["Vue.volar"]
+E:\毕业论文\bylw-vue\src\views\user\FoodDetail.vue:179:          <!-- Related Recommendations -->
+E:\毕业论文\bylw-vue\src\views\user\FoodDetail.vue:218:import { recommendApi } from '@/api/recommend'
+E:\毕业论文\bylw-vue\src\views\user\FoodDetail.vue:265:    const result = await recommendApi.getFoods(4)
+E:\毕业论文\bylw-vue\src\views\user\FoodDetail.vue:285:    recommendApi.recordBehavior({ targetType: 'food', targetId: id, behaviorType: 'purchase' }).catch(() => {})
+E:\毕业论文\bylw-vue\src\views\user\FoodDetail.vue:306:    await recommendApi.recordBehavior({ targetType: 'food', targetId: id, behaviorType: 'favorite' })
+E:\毕业论文\bylw-vue\src\views\user\EncyclopediaDetail.vue:38:import { recommendApi } from '@/api/recommend'
+E:\毕业论文\bylw-vue\src\views\user\EncyclopediaDetail.vue:64:    recommendApi.recordBehavior({ targetType: 'article', targetId: id, behaviorType: 'read' }).catch(() => {})
+E:\毕业论文\bylw-vue\src\views\user\Recommendations.vue:25:    <div v-else-if="recommendedFoods.length === 0" class="flex flex-col items-center justify-center py-20 text-gray-400">
+E:\毕业论文\bylw-vue\src\views\user\Recommendations.vue:30:        v-for="food in recommendedFoods"
+E:\毕业论文\bylw-vue\src\views\user\Recommendations.vue:46:import { recommendApi } from '@/api/recommend'
+E:\毕业论文\bylw-vue\src\views\user\Recommendations.vue:51:const recommendedFoods = ref<FoodCardItem[]>([])
+E:\毕业论文\bylw-vue\src\views\user\Recommendations.vue:59:    const result = await recommendApi.getFoods(pageSize.value)
+E:\毕业论文\bylw-vue\src\views\user\Recommendations.vue:60:    recommendedFoods.value = (result as any[]).map((r: any) => mapFoodToCard(r))
+E:\毕业论文\bylw-vue\src\views\user\Recommendations.vue:62:    recommendedFoods.value = []
+E:\毕业论文\bylw-vue\src\views\user\Recommendations.vue:73:    const result = await recommendApi.getFoods(pageSize.value)
+E:\毕业论文\bylw-vue\src\views\user\Recommendations.vue:74:    recommendedFoods.value = (result as any[]).map((r: any) => mapFoodToCard(r))
+E:\毕业论文\bylw-vue\src\components\ui\FoodCard.vue:74:import { recommendApi } from '@/api/recommend'
+E:\毕业论文\bylw-vue\src\components\ui\FoodCard.vue:92:    await recommendApi.recordBehavior({ targetType: 'food', targetId: Number(props.id), behaviorType: 'favorite' })
+E:\毕业论文\bylw-vue\src\router\index.ts:85:        path: 'recommendations',
+E:\毕业论文\bylw-vue\src\router\index.ts:86:        name: 'Recommendations',
+E:\毕业论文\bylw-vue\src\router\index.ts:87:        component: () => import('@/views/user/Recommendations.vue'),
+E:\毕业论文\bylw-vue\src\views\user\Home.vue:133:      <!-- Recommended Food Section -->
+E:\毕业论文\bylw-vue\src\views\user\Home.vue:146:            v-for="food in recommendedFoods"
+E:\毕业论文\bylw-vue\src\views\user\Home.vue:153:      <!-- Recommended Recipes Section -->
+E:\毕业论文\bylw-vue\src\views\user\Home.vue:217:import { recommendApi } from '@/api/recommend'
+E:\毕业论文\bylw-vue\src\views\user\Home.vue:230:const recommendedFoods = ref<FoodCardItem[]>([])
+E:\毕业论文\bylw-vue\src\views\user\Home.vue:237:      recommendApi.getFoods(4),
+E:\毕业论文\bylw-vue\src\views\user\Home.vue:238:      recommendApi.getRecipes(4),
+E:\毕业论文\bylw-vue\src\views\user\Home.vue:241:    recommendedFoods.value = (foodsResult as any[]).map((r: any) => mapFoodToCard(r))
+E:\毕业论文\bylw-vue\src\api\recommend.ts:14:export const recommendApi = {
+E:\毕业论文\bylw-vue\src\api\recommend.ts:15:  getAdminStats: () => api.get<AdminStatsDTO>('/recommend/stats'),
+E:\毕业论文\bylw-vue\src\api\recommend.ts:16:  getFoods: (limit?: number) => api.get<unknown[]>('/recommend/foods', { limit }),
+E:\毕业论文\bylw-vue\src\api\recommend.ts:17:  getArticles: (limit?: number) => api.get<unknown[]>('/recommend/articles', { limit }),
+E:\毕业论文\bylw-vue\src\api\recommend.ts:18:  getRecipes: (limit?: number) => api.get<unknown[]>('/recommend/recipes', { limit }),
+E:\毕业论文\bylw-vue\src\api\recommend.ts:20:    api.post('/recommend/behavior', data),
+E:\毕业论文\bylw-vue\src\views\admin\Dashboard.vue:172:import { recommendApi } from '@/api/recommend'
+E:\毕业论文\bylw-vue\src\views\admin\Dashboard.vue:345:      recommendApi.getAdminStats(),
+E:\毕业论文\bylw-vue\src\views\admin\Dashboard.vue:390:      recommendApi.getAdminStats(),
+E:\毕业论文\bylw-vue\node_modules\.tmp\tsconfig.app.tsbuildinfo:1:[Omitted long matching line]
+E:\毕业论文\bylw-vue\node_modules\@vue\tsconfig\tsconfig.lib.json:14:    // Part of the recommended tsconfig as of TS 5.9.
+E:\毕业论文\bylw-vue\node_modules\@vue\tsconfig\tsconfig.lib.json:16:    // So they are not suitable for existing codebases, but are recommended for new codebases,
+E:\毕业论文\bylw-vue\node_modules\@vue\tsconfig\tsconfig.json:7:    // As long as you are using a build tool, we recommend you to author and ship in ES modules.
+E:\毕业论文\bylw-vue\node_modules\@vue\tsconfig\tsconfig.json:11:    // This recommendation includes environments like Vitest, Vite Config File, Vite SSR, etc.
+E:\毕业论文\bylw-vue\node_modules\@vue\tsconfig\tsconfig.json:35:    // This option is part of the recommended tsconfig as of TS 5.9.
+E:\毕业论文\bylw-vue\node_modules\@vue\tsconfig\tsconfig.json:58:    // Recommended
+E:\毕业论文\bylw-vue\node_modules\.vite\deps\echarts_components.js:5570:	* so it is recommended to be called in "process stage" but not "model init
+E:\毕业论文\bylw-vue\node_modules\.vite\deps\customGraphicKeyframeAnimation-BxrU4Vrp.js.map:1:[Omitted long matching line]
+E:\毕业论文\bylw-vue\node_modules\.vite\deps\echarts_components.js.map:1:[Omitted long matching line]
+E:\毕业论文\bylw-vue\node_modules\.vite\deps\parseGeoJson-CMRjw_Lc.js.map:1:[Omitted long matching line]
+E:\毕业论文\bylw-vue\node_modules\@types\node\net.d.ts:699:         * It is not recommended to use this option once a socket has been sent to a child
+E:\毕业论文\bylw-vue\node_modules\@types\node\module.d.ts:103:         * For general use cases, it's recommended to call `module.enableCompileCache()` without specifying the
+E:\毕业论文\bylw-vue\node_modules\@types\node\diagnostics_channel.d.ts:18: * consume it is recommended that you include documentation of what named
+E:\毕业论文\bylw-vue\node_modules\@types\node\diagnostics_channel.d.ts:341:     * simplify the process of producing events for tracing application flow. {@link tracingChannel} is used to construct a `TracingChannel`. As with `Channel` it is recommended to create and reuse a
+E:\毕业论文\bylw-vue\node_modules\@types\node\buffer.d.ts:15: * recommended to explicitly reference it via an import or require statement.
+E:\毕业论文\bylw-vue\node_modules\@types\node\crypto.d.ts:1770:     * The `salt` should be as unique as possible. It is recommended that a salt is
+E:\毕业论文\bylw-vue\node_modules\@types\node\crypto.d.ts:1812:     * The `salt` should be as unique as possible. It is recommended that a salt is
+E:\毕业论文\bylw-vue\node_modules\@types\node\crypto.d.ts:2088:     * The `salt` should be as unique as possible. It is recommended that a salt is
+E:\毕业论文\bylw-vue\node_modules\@types\node\crypto.d.ts:2135:     * The `salt` should be as unique as possible. It is recommended that a salt is
+E:\毕业论文\bylw-vue\node_modules\@types\node\crypto.d.ts:2719:     * When encoding public keys, it is recommended to use `'spki'`. When encoding
+E:\毕业论文\bylw-vue\node_modules\@types\node\crypto.d.ts:2720:     * private keys, it is recommended to use `'pkcs8'` with a strong passphrase,
+E:\毕业论文\bylw-vue\node_modules\@types\node\crypto.d.ts:3017:     * It is recommended to encode public keys as `'spki'` and private keys as `'pkcs8'` with encryption for long-term storage:
+E:\毕业论文\bylw-vue\node_modules\@types\node\crypto.d.ts:3931:     * it's still recommended to use `crypto.createHash()` instead.
+E:\毕业论文\bylw-vue\node_modules\@types\node\crypto.d.ts:4610:     * The `nonce` should be as unique as possible. It is recommended that a nonce is
+E:\毕业论文\bylw-vue\node_modules\@types\node\crypto.d.ts:4654:     * The `nonce` should be as unique as possible. It is recommended that a nonce is
+E:\毕业论文\bylw-vue\node_modules\@types\node\child_process.d.ts:1285:     * recommended.
+E:\毕业论文\bylw-vue\node_modules\@types\node\fs.d.ts:1100:     * Using `fs.stat()` to check for the existence of a file before calling`fs.open()`, `fs.readFile()`, or `fs.writeFile()` is not recommended.
+E:\毕业论文\bylw-vue\node_modules\@types\node\fs.d.ts:1104:     * To check if a file exists without manipulating it afterwards, {@link access} is recommended.
+E:\毕业论文\bylw-vue\node_modules\@types\node\fs.d.ts:2659:     * recommended.
+E:\毕业论文\bylw-vue\node_modules\@types\node\fs.d.ts:3218:     * When `file` is a file descriptor, the behavior is similar to calling `fs.write()` directly (which is recommended). See the notes below on using
+E:\毕业论文\bylw-vue\node_modules\@types\node\fs.d.ts:3246:     * recommended.
+E:\毕业论文\bylw-vue\node_modules\@types\node\fs.d.ts:3662:     * has only one boolean parameter. This is one reason `fs.access()` is recommended
+E:\毕业论文\bylw-vue\node_modules\@types\node\fs.d.ts:3665:     * Using `fs.exists()` to check for the existence of a file before calling `fs.open()`, `fs.readFile()`, or `fs.writeFile()` is not recommended. Doing
+E:\毕业论文\bylw-vue\node_modules\@types\node\fs.d.ts:3670:     * **write (NOT RECOMMENDED)**
+E:\毕业论文\bylw-vue\node_modules\@types\node\fs.d.ts:3694:     * **write (RECOMMENDED)**
+E:\毕业论文\bylw-vue\node_modules\@types\node\fs.d.ts:3718:     * **read (NOT RECOMMENDED)**
+E:\毕业论文\bylw-vue\node_modules\@types\node\fs.d.ts:3742:     * **read (RECOMMENDED)**
+E:\毕业论文\bylw-vue\node_modules\@types\node\fs.d.ts:3767:     * The "not recommended" examples above check for existence and then use the
+E:\毕业论文\bylw-vue\node_modules\@types\node\fs.d.ts:3768:     * file; the "recommended" examples are better because they use the file directly
+E:\毕业论文\bylw-vue\node_modules\@types\node\fs.d.ts:3960:     * **write (NOT RECOMMENDED)**
+E:\毕业论文\bylw-vue\node_modules\@types\node\fs.d.ts:3985:     * **write (RECOMMENDED)**
+E:\毕业论文\bylw-vue\node_modules\@types\node\fs.d.ts:4010:     * **read (NOT RECOMMENDED)**
+E:\毕业论文\bylw-vue\node_modules\@types\node\fs.d.ts:4038:     * **read (RECOMMENDED)**
+E:\毕业论文\bylw-vue\node_modules\@types\node\fs.d.ts:4063:     * The "not recommended" examples above check for accessibility and then use the
+E:\毕业论文\bylw-vue\node_modules\@types\node\fs.d.ts:4064:     * file; the "recommended" examples are better because they use the file directly
+E:\毕业论文\bylw-vue\node_modules\@types\node\vm.d.ts:75:         * part of the experimental modules API. We do not recommend using it in a production environment. For detailed information, see
+E:\毕业论文\bylw-vue\node_modules\@types\node\vm.d.ts:121:         * part of the experimental modules API. We do not recommend using it in a production environment. For detailed information, see
+E:\毕业论文\bylw-vue\node_modules\@types\node\vm.d.ts:135:         * part of the experimental modules API. We do not recommend using it in a production environment. For detailed information, see
+E:\毕业论文\bylw-vue\node_modules\@types\node\vm.d.ts:155:         * part of the experimental modules API. We do not recommend using it in a production environment. For detailed information, see
+E:\毕业论文\bylw-vue\node_modules\@types\node\vm.d.ts:199:         * part of the experimental modules API. We do not recommend using it in a production environment. For detailed information, see
+E:\毕业论文\bylw-vue\node_modules\@types\node\vm.d.ts:904:         * part of the experimental modules API. We do not recommend using it in a production environment. For detailed information, see
+E:\毕业论文\bylw-vue\node_modules\@types\node\fs\promises.d.ts:524:     * calling `fsPromises.open()` is not recommended. Doing so introduces a race
+E:\毕业论文\bylw-vue\node_modules\@types\node\tls.d.ts:946:         * `secureProtocol` option, use one or the other.  It is not recommended to use
+E:\毕业论文\bylw-vue\node_modules\@types\node\tls.d.ts:982:         * any TLS protocol version up to TLSv1.3. It is not recommended to use
+E:\毕业论文\bylw-vue\node_modules\@types\node\sqlite.d.ts:54:         * are enabled. This is recommended but can be disabled for compatibility with
+E:\毕业论文\bylw-vue\node_modules\@types\node\sqlite.d.ts:65:         * This is not recommended but can be
+E:\毕业论文\bylw-vue\node_modules\@types\node\test.d.ts:1763:             * function manually is recommended.
+E:\毕业论文\bylw-vue\node_modules\@types\node\perf_hooks.d.ts:185:         * It is recommended to use this property inside a function whose execution was
+E:\毕业论文\bylw-vue\node_modules\@types\node\stream.d.ts:844:             * recommended to encapsulate the logic into a `Readable` and use {@link pipe}. However, if calling `write()` is preferred, it is
+E:\毕业论文\bylw-vue\node_modules\@napi-rs\wasm-runtime\dist\fs.js:1526: *   === false   Print warning and recommend using `buffer` v4.x which has an Object
+E:\毕业论文\bylw-vue\node_modules\@vue\reactivity\dist\reactivity.d.ts:196: * changes. It is **not** recommended to hold a persistent reference to the
+E:\毕业论文\bylw-vue\dist\assets\Recommendations-Dw0iOrfu.js:1:[Omitted long matching line]
+E:\毕业论文\bylw-vue\dist\assets\Recommendations-DdnlUprI.js:1:[Omitted long matching line]
+E:\毕业论文\bylw-vue\dist\assets\Recommendations-D9zOlKVs.js:1:[Omitted long matching line]
+E:\毕业论文\bylw-vue\dist\assets\EncyclopediaDetail-BGvvGX1x.js:1:[Omitted long matching line]
+E:\毕业论文\bylw-vue\dist\assets\Recommendations-Bu_AYrFd.js:1:[Omitted long matching line]
+E:\毕业论文\bylw-vue\dist\assets\recommend-CZgMMSsh.js:1:import{t as e}from"./api-Dd0C3nDt.js";var t={getAdminStats:()=>e.get(`/recommend/stats`),getFoods:t=>e.get(`/recommend/foods`,{limit:t}),getArticles:t=>e.get(`/recommend/articles`,{limit:t}),getRecipes:t=>e.get(`/recommend/recipes`,{limit:t}),recordBehavior:t=>e.post(`/recommend/behavior`,t)};export{t};
+E:\毕业论文\bylw-vue\dist\assets\recommend-CKPnC-nO.js:1:import{t as e}from"./api-CwxzG0QW.js";var t={getAdminStats:()=>e.get(`/recommend/stats`),getFoods:t=>e.get(`/recommend/foods`,{limit:t}),getArticles:t=>e.get(`/recommend/articles`,{limit:t}),getRecipes:t=>e.get(`/recommend/recipes`,{limit:t}),recordBehavior:t=>e.post(`/recommend/behavior`,t)};export{t};
+E:\毕业论文\bylw-vue\dist\assets\FoodDetail-CfLXXMT3.js:1:[Omitted long matching line]
+E:\毕业论文\bylw-vue\dist\assets\FoodDetail-B9d6XcI_.js:1:[Omitted long matching line]
+E:\毕业论文\bylw-vue\dist\assets\FoodDetail-B05UdCzy.js:1:[Omitted long matching line]
+E:\毕业论文\bylw-vue\dist\assets\Dashboard-BCRqINAz.js:1:[Omitted long matching line]
+E:\毕业论文\bylw-vue\dist\assets\Dashboard-DVCs7ipj.js:1:[Omitted long matching line]
+E:\毕业论文\bylw-vue\dist\assets\EncyclopediaDetail-g3O9Ox2n.js:1:[Omitted long matching line]
+E:\毕业论文\bylw-vue\node_modules\@vue\compiler-sfc\dist\compiler-sfc.cjs.js:3872:		    // Using .react extension is not recommended.
+E:\毕业论文\bylw-vue\dist\assets\Dashboard-CzDTJlTv.js:1:[Omitted long matching line]
+E:\毕业论文\bylw-vue\dist\assets\EncyclopediaDetail-DYtKwRzW.js:1:[Omitted long matching line]
+E:\毕业论文\bylw-vue\dist\assets\index-z0IvMKoJ.js:1:[Omitted long matching line]
+E:\毕业论文\bylw-vue\dist\assets\index-z0IvMKoJ.js:2:[Omitted long matching line]
+E:\毕业论文\bylw-vue\dist\assets\index-oCCzdZCT.js:1:[Omitted long matching line]
+E:\毕业论文\bylw-vue\dist\assets\index-oCCzdZCT.js:2:[Omitted long matching line]
+E:\毕业论文\bylw-vue\node_modules\csstype\README.md:196:    - The recommended way is to use **module augmentation**. Here's a few examples:
+E:\毕业论文\bylw-vue\dist\assets\index-CCmQCF7T.js:1:[Omitted long matching line]
+E:\毕业论文\bylw-vue\dist\assets\index-CCmQCF7T.js:2:[Omitted long matching line]
+E:\毕业论文\bylw-vue\dist\assets\index-BFymJyWQ.js:1:[Omitted long matching line]
+E:\毕业论文\bylw-vue\dist\assets\index-BFymJyWQ.js:2:[Omitted long matching line]
+E:\毕业论文\bylw-vue\dist\assets\Home-CqaUIKPF.js:1:[Omitted long matching line]
+E:\毕业论文\bylw-vue\dist\assets\Home--buCSMo8.js:1:[Omitted long matching line]
+E:\毕业论文\bylw-vue\dist\assets\Home-BVn-CMDa.js:1:[Omitted long matching line]
+E:\毕业论文\bylw-vue\node_modules\baseline-browser-mapping\README.md:40:[Omitted long matching line]
+E:\毕业论文\bylw-vue\node_modules\baseline-browser-mapping\LICENSE.txt:184:      comment syntax for the file format. We also recommend that a
+E:\毕业论文\bylw-vue\node_modules\birpc\README.md:78:As `JSON.stringify` does not supporting circular references, we recommend using [`structured-clone-es`](https://github.com/antfu/structured-clone-es) as the serializer when you expect to have circular references.
+E:\毕业论文\bylw-vue\node_modules\autoprefixer\README.md:8:from [Can I Use]. It is recommended by Google and used in Twitter and Alibaba.
+E:\毕业论文\bylw-vue\node_modules\detect-libc\LICENSE:184:      comment syntax for the file format. We also recommend that a
+E:\毕业论文\bylw-vue\node_modules\caniuse-lite\dist\lib\statuses.js:3:  2: 'rec', // W3C Recommendation
+E:\毕业论文\bylw-vue\node_modules\caniuse-lite\dist\lib\statuses.js:4:  3: 'pr', // W3C Proposed Recommendation
+E:\毕业论文\bylw-vue\node_modules\caniuse-lite\dist\lib\statuses.js:5:  4: 'cr', // W3C Candidate Recommendation
+E:\毕业论文\bylw-vue\node_modules\picomatch\README.md:339:| `expandRange`         | `function`     | `undefined` | Custom function for expanding ranges in brace patterns, such as `{a..z}`. The function receives the range values as two arguments, and it must return a string to be used in the generated regex. It's recommended that returned strings be wrapped in parentheses. |
+E:\毕业论文\bylw-vue\node_modules\echarts\lib\util\graphic.js:705:// by users, although we do not recommend that.
+E:\毕业论文\bylw-vue\node_modules\echarts\lib\model\globalDefault.js:128:  // It is recommended that `hoverLayerThreshold` is equivalent to or less than
+E:\毕业论文\bylw-vue\node_modules\zrender\package.README.md:5:The other entries listed in the `"exports"` field of `package.json` make the internal files visible, but they are legacy usages, not recommended but not forbidden (for the sake of keeping backward compatible). These entries are made from the search in github about which internal files are imported.
+E:\毕业论文\bylw-vue\node_modules\mitt\README.md:177:-   `evt` **Any?** Any value (object is recommended and powerful), passed to each handler
+E:\毕业论文\bylw-vue\node_modules\mitt\dist\mitt.umd.js.map:1:[Omitted long matching line]
+E:\毕业论文\bylw-vue\node_modules\mitt\dist\mitt.mjs.map:1:[Omitted long matching line]
+E:\毕业论文\bylw-vue\node_modules\mitt\dist\mitt.js.map:1:[Omitted long matching line]
+E:\毕业论文\bylw-vue\node_modules\echarts\package.README.md:27:The other entries listed in the `"exports"` field of `package.json` make the internal files visible, but they are legacy usages, not recommended but not forbidden (for the sake of keeping backward compatible). These entries are made from the search in github about which internal files are imported.
+E:\毕业论文\bylw-vue\node_modules\echarts\LICENSE:185:      comment syntax for the file format. We also recommend that a
+E:\毕业论文\bylw-vue\node_modules\rolldown\dist\shared\transform-C_gBfjMR.d.mts:45:* If you need to parallelize parsing multiple files, it is recommended to use worker threads.
+E:\毕业论文\bylw-vue\node_modules\rolldown\dist\shared\transform-C_gBfjMR.d.mts:57:* If you need to parallelize parsing multiple files, it is recommended to use worker threads
+E:\毕业论文\bylw-vue\node_modules\rolldown\dist\shared\rolldown-build-CPrIX9V6.mjs:519:* recommended in practice. Instead, `unknown` should be used to accept
+E:\毕业论文\bylw-vue\node_modules\jiti\README.md:129:**Note:** It is recommended that this option be enabled for better performance.
+E:\毕业论文\bylw-vue\node_modules\rolldown\dist\shared\parse-BGipdujE.mjs:51:* If you need to parallelize parsing multiple files, it is recommended to use worker threads.
+E:\毕业论文\bylw-vue\node_modules\rolldown\dist\shared\parse-BGipdujE.mjs:65:* If you need to parallelize parsing multiple files, it is recommended to use worker threads
+E:\毕业论文\bylw-vue\node_modules\jiti\lib\types.d.ts:36: * **Note:** It is recommended to use
+E:\毕业论文\bylw-vue\node_modules\jiti\lib\types.d.ts:91:   * **Note:** It is recommended to keep this option
+E:\毕业论文\bylw-vue\node_modules\@babel\parser\typings\babel-parser.d.ts:168:     * It is not recommended to use attachComment: false with Babel transform,
+E:\毕业论文\bylw-vue\node_modules\echarts\lib\data\helper\dimensionHelper.js:130:  // FIXME `encode.label` is not recommended, because formatter cannot be set
+E:\毕业论文\bylw-vue\node_modules\@babel\parser\lib\index.js.map:1:[Omitted long matching line]
+E:\毕业论文\bylw-vue\node_modules\rolldown\dist\shared\define-config-BkRKRADp.d.mts:940:  * > Enabling this option may negatively increase bundle size. It is recommended to use this option only when absolutely necessary.
+E:\毕业论文\bylw-vue\node_modules\rolldown\dist\shared\define-config-BkRKRADp.d.mts:1022:  * When using regular expression, it's recommended to use `[\\/]` to match the path separator instead of `/` to avoid potential issues on Windows.
+E:\毕业论文\bylw-vue\node_modules\rolldown\dist\shared\define-config-BkRKRADp.d.mts:1023:  * - ✅ Recommended: `/node_modules[\\/]react/`
+E:\毕业论文\bylw-vue\node_modules\rolldown\dist\shared\define-config-BkRKRADp.d.mts:1024:  * - ❌ Not recommended: `/node_modules/react/`
+E:\毕业论文\bylw-vue\node_modules\rolldown\dist\shared\define-config-BkRKRADp.d.mts:1134:  * If you want to disable this behavior, it's recommended to both set
+E:\毕业论文\bylw-vue\node_modules\rolldown\dist\shared\define-config-BkRKRADp.d.mts:2713:  * If you just need to read the options, it is recommended to use
+E:\毕业论文\bylw-vue\node_modules\rolldown\dist\shared\define-config-BkRKRADp.d.mts:2727:  * If you just need to read the output options, it is recommended to use
+E:\毕业论文\bylw-vue\node_modules\rolldown\dist\shared\define-config-BkRKRADp.d.mts:2737:  * This is the recommended hook to use when you need access to the options passed to {@linkcode rolldown | rolldown()} as it takes the transformations by all options hooks into account and also contains the right default values for unset options.
+E:\毕业论文\bylw-vue\node_modules\rolldown\dist\shared\define-config-BkRKRADp.d.mts:2822:  * This is the recommended hook to use when you need access to the output options passed to
+E:\毕业论文\bylw-vue\node_modules\rolldown\dist\shared\define-config-BkRKRADp.d.mts:3491:    * @hidden This option is only meant to be used by Vite. It is not recommended to use this option directly.
+E:\毕业论文\bylw-vue\node_modules\@babel\parser\CHANGELOG.md:156:We highly recommend everyone who uses babylon outside of babel to use this plugin. This will make it much easier for users to switch between different ESTree-compatible parsers. We so far tested several projects with different parsers and exchanged their parser to babylon and in nearly all cases it worked out of the box. Some other estree-compatible parsers include `acorn`, `esprima`, `espree`, `flow-parser`, etc.
+E:\毕业论文\bylw-vue\node_modules\lucide-vue-next\dist\umd\lucide-vue-next.min.js.map:1:[Omitted long matching line]
+E:\毕业论文\bylw-vue\node_modules\echarts\lib\core\echarts.js:1094:          // like "liquidfill", but recommend "series.liquidfill"
+E:\毕业论文\bylw-vue\node_modules\echarts\lib\core\CoordinateSystem.js:126:  // Therefor it is not recommended.
+E:\毕业论文\bylw-vue\node_modules\jiti\dist\babel.cjs:1:[Omitted long matching line]
+E:\毕业论文\bylw-vue\node_modules\jiti\dist\babel.cjs:114:[Omitted long matching line]
+E:\毕业论文\bylw-vue\node_modules\yargs\CHANGELOG.md:91:* **docs:** use recommended cjs import syntax for ts examples ([#1513](https://www.github.com/yargs/yargs/issues/1513)) ([f9a18bf](https://www.github.com/yargs/yargs/commit/f9a18bfd624a5013108084f690cd8a1de794c430))
+E:\毕业论文\bylw-vue\node_modules\yargs\CHANGELOG.md:361:* **completion:** Avoid default command and recommendations during completion ([#1123](https://github.com/yargs/yargs/issues/1123)) ([036e7c5](https://github.com/yargs/yargs/commit/036e7c5))
+E:\毕业论文\bylw-vue\node_modules\lucide-vue-next\dist\lucide-vue-next.d.ts:4508: * @deprecated Brand icons have been deprecated and are due to be removed, please refer to https://github.com/lucide-icons/lucide/issues/670. We recommend using https://simpleicons.org/?q=chromium instead. This icon will be removed in v1.0
+E:\毕业论文\bylw-vue\node_modules\lucide-vue-next\dist\lucide-vue-next.d.ts:5938: * @deprecated Brand icons have been deprecated and are due to be removed, please refer to https://github.com/lucide-icons/lucide/issues/670. We recommend using https://simpleicons.org/?q=codepen instead. This icon will be removed in v1.0
+E:\毕业论文\bylw-vue\node_modules\lucide-vue-next\dist\lucide-vue-next.d.ts:5951: * @deprecated Brand icons have been deprecated and are due to be removed, please refer to https://github.com/lucide-icons/lucide/issues/670. We recommend using https://simpleicons.org/?q=codesandbox instead. This icon will be removed in v1.0
+E:\毕业论文\bylw-vue\node_modules\lucide-vue-next\dist\lucide-vue-next.d.ts:7121: * @deprecated Brand icons have been deprecated and are due to be removed, please refer to https://github.com/lucide-icons/lucide/issues/670. We recommend using https://simpleicons.org/?q=dribbble instead. This icon will be removed in v1.0
+E:\毕业论文\bylw-vue\node_modules\lucide-vue-next\dist\lucide-vue-next.d.ts:7537: * @deprecated Brand icons have been deprecated and are due to be removed, please refer to https://github.com/lucide-icons/lucide/issues/670. We recommend using https://simpleicons.org/?q=facebook instead. This icon will be removed in v1.0
+E:\毕业论文\bylw-vue\node_modules\lucide-vue-next\dist\lucide-vue-next.d.ts:7628: * @deprecated Brand icons have been deprecated and are due to be removed, please refer to https://github.com/lucide-icons/lucide/issues/670. We recommend using https://simpleicons.org/?q=figma instead. This icon will be removed in v1.0
+E:\毕业论文\bylw-vue\node_modules\lucide-vue-next\dist\lucide-vue-next.d.ts:9175: * @deprecated Brand icons have been deprecated and are due to be removed, please refer to https://github.com/lucide-icons/lucide/issues/670. We recommend using https://simpleicons.org/?q=framer instead. This icon will be removed in v1.0
+E:\毕业论文\bylw-vue\node_modules\lucide-vue-next\dist\lucide-vue-next.d.ts:9669: * @deprecated Brand icons have been deprecated and are due to be removed, please refer to https://github.com/lucide-icons/lucide/issues/670. We recommend using https://simpleicons.org/?q=github instead. This icon will be removed in v1.0
+E:\毕业论文\bylw-vue\node_modules\lucide-vue-next\dist\lucide-vue-next.d.ts:9682: * @deprecated Brand icons have been deprecated and are due to be removed, please refer to https://github.com/lucide-icons/lucide/issues/670. We recommend using https://simpleicons.org/?q=gitlab instead. This icon will be removed in v1.0
+E:\毕业论文\bylw-vue\node_modules\lucide-vue-next\dist\lucide-vue-next.d.ts:10917: * @deprecated Brand icons have been deprecated and are due to be removed, please refer to https://github.com/lucide-icons/lucide/issues/670. We recommend using https://simpleicons.org/?q=instagram instead. This icon will be removed in v1.0
+E:\毕业论文\bylw-vue\node_modules\lucide-vue-next\dist\lucide-vue-next.d.ts:11619: * @deprecated Brand icons have been deprecated and are due to be removed, please refer to https://github.com/lucide-icons/lucide/issues/670. We recommend using https://simpleicons.org/?q=linkedin instead. This icon will be removed in v1.0
+E:\毕业论文\bylw-vue\node_modules\lucide-vue-next\dist\lucide-vue-next.d.ts:15233: * @deprecated Brand icons have been deprecated and are due to be removed, please refer to https://github.com/lucide-icons/lucide/issues/670. We recommend using https://simpleicons.org/?q=pocket instead. This icon will be removed in v1.0
+E:\毕业论文\bylw-vue\node_modules\lucide-vue-next\dist\lucide-vue-next.d.ts:15584: * @deprecated Brand icons have been deprecated and are due to be removed, please refer to https://github.com/lucide-icons/lucide/issues/670. We recommend using https://simpleicons.org/?q=rail-symbol instead. This icon will be removed in v1.0
+E:\毕业论文\bylw-vue\node_modules\lucide-vue-next\dist\lucide-vue-next.d.ts:17534: * @deprecated Brand icons have been deprecated and are due to be removed, please refer to https://github.com/lucide-icons/lucide/issues/670. We recommend using https://simpleicons.org/?q=slack instead. This icon will be removed in v1.0
+E:\毕业论文\bylw-vue\node_modules\lucide-vue-next\dist\lucide-vue-next.d.ts:20355: * @deprecated Brand icons have been deprecated and are due to be removed, please refer to https://github.com/lucide-icons/lucide/issues/670. We recommend using https://simpleicons.org/?q=trello instead. This icon will be removed in v1.0
+E:\毕业论文\bylw-vue\node_modules\lucide-vue-next\dist\lucide-vue-next.d.ts:20563: * @deprecated Brand icons have been deprecated and are due to be removed, please refer to https://github.com/lucide-icons/lucide/issues/670. We recommend using https://simpleicons.org/?q=twitch instead. This icon will be removed in v1.0
+E:\毕业论文\bylw-vue\node_modules\lucide-vue-next\dist\lucide-vue-next.d.ts:20589: * @deprecated Brand icons have been deprecated and are due to be removed, please refer to https://github.com/lucide-icons/lucide/issues/670. We recommend using https://simpleicons.org/?q=twitter instead. This icon will be removed in v1.0
+E:\毕业论文\bylw-vue\node_modules\lucide-vue-next\dist\lucide-vue-next.d.ts:21941: * @deprecated Brand icons have been deprecated and are due to be removed, please refer to https://github.com/lucide-icons/lucide/issues/670. We recommend using https://simpleicons.org/?q=youtube instead. This icon will be removed in v1.0
+E:\毕业论文\bylw-vue\node_modules\yargs\build\lib\yargs.js:972:    let recommendCommands;
+E:\毕业论文\bylw-vue\node_modules\yargs\build\lib\yargs.js:973:    self.recommendCommands = function (recommend = true) {
+E:\毕业论文\bylw-vue\node_modules\yargs\build\lib\yargs.js:974:        argsert_1.argsert('[boolean]', [recommend], arguments.length);
+E:\毕业论文\bylw-vue\node_modules\yargs\build\lib\yargs.js:975:        recommendCommands = recommend;
+E:\毕业论文\bylw-vue\node_modules\yargs\build\lib\yargs.js:1032:            const skipRecommendation = argv[helpOpt] || requestCompletions;
+E:\毕业论文\bylw-vue\node_modules\yargs\build\lib\yargs.js:1033:            const skipDefaultCommand = skipRecommendation && (handlerKeys.length > 1 || handlerKeys[0] !== '$0');
+E:\毕业论文\bylw-vue\node_modules\yargs\build\lib\yargs.js:1056:                    // recommend a command if recommendCommands() has
+E:\毕业论文\bylw-vue\node_modules\yargs\build\lib\yargs.js:1058:                    if (recommendCommands && firstUnknownCommand && !skipRecommendation) {
+E:\毕业论文\bylw-vue\node_modules\yargs\build\lib\yargs.js:1059:                        validation.recommendCommands(firstUnknownCommand, handlerKeys);
+E:\毕业论文\bylw-vue\node_modules\yargs\build\lib\yargs.d.ts:153:    recommendCommands(recommend: boolean): YargsInstance;
+E:\毕业论文\bylw-vue\node_modules\yargs\build\lib\validation.js:290:    self.recommendCommands = function recommendCommands(cmd, potentialCommands) {
+E:\毕业论文\bylw-vue\node_modules\yargs\build\lib\validation.js:293:        let recommended = null;
+E:\毕业论文\bylw-vue\node_modules\yargs\build\lib\validation.js:299:                recommended = candidate;
+E:\毕业论文\bylw-vue\node_modules\yargs\build\lib\validation.js:302:        if (recommended)
+E:\毕业论文\bylw-vue\node_modules\yargs\build\lib\validation.js:303:            usage.fail(__('Did you mean %s?', recommended));
+E:\毕业论文\bylw-vue\node_modules\yargs\build\lib\validation.d.ts:22:    recommendCommands(cmd: string, potentialCommands: string[]): void;
+E:\毕业论文\bylw-vue\node_modules\lucide-vue-next\dist\umd\lucide-vue-next.js.map:1:[Omitted long matching line]
+E:\毕业论文\bylw-vue\node_modules\echarts\lib\coord\geo\geoSourceManager.js:84:      // Recommend:
+E:\毕业论文\bylw-vue\node_modules\lucide-vue-next\dist\cjs\lucide-vue-next.js.map:1:[Omitted long matching line]
+E:\毕业论文\bylw-vue\node_modules\lucide-vue-next\dist\lucide-vue-next.suffixed.d.ts:4508: * @deprecated Brand icons have been deprecated and are due to be removed, please refer to https://github.com/lucide-icons/lucide/issues/670. We recommend using https://simpleicons.org/?q=chromium instead. This icon will be removed in v1.0
+E:\毕业论文\bylw-vue\node_modules\lucide-vue-next\dist\lucide-vue-next.suffixed.d.ts:5938: * @deprecated Brand icons have been deprecated and are due to be removed, please refer to https://github.com/lucide-icons/lucide/issues/670. We recommend using https://simpleicons.org/?q=codepen instead. This icon will be removed in v1.0
+E:\毕业论文\bylw-vue\node_modules\lucide-vue-next\dist\lucide-vue-next.suffixed.d.ts:5951: * @deprecated Brand icons have been deprecated and are due to be removed, please refer to https://github.com/lucide-icons/lucide/issues/670. We recommend using https://simpleicons.org/?q=codesandbox instead. This icon will be removed in v1.0
+E:\毕业论文\bylw-vue\node_modules\lucide-vue-next\dist\lucide-vue-next.suffixed.d.ts:7121: * @deprecated Brand icons have been deprecated and are due to be removed, please refer to https://github.com/lucide-icons/lucide/issues/670. We recommend using https://simpleicons.org/?q=dribbble instead. This icon will be removed in v1.0
+E:\毕业论文\bylw-vue\node_modules\lucide-vue-next\dist\lucide-vue-next.suffixed.d.ts:7537: * @deprecated Brand icons have been deprecated and are due to be removed, please refer to https://github.com/lucide-icons/lucide/issues/670. We recommend using https://simpleicons.org/?q=facebook instead. This icon will be removed in v1.0
+E:\毕业论文\bylw-vue\node_modules\lucide-vue-next\dist\lucide-vue-next.suffixed.d.ts:7628: * @deprecated Brand icons have been deprecated and are due to be removed, please refer to https://github.com/lucide-icons/lucide/issues/670. We recommend using https://simpleicons.org/?q=figma instead. This icon will be removed in v1.0
+E:\毕业论文\bylw-vue\node_modules\lucide-vue-next\dist\lucide-vue-next.suffixed.d.ts:9175: * @deprecated Brand icons have been deprecated and are due to be removed, please refer to https://github.com/lucide-icons/lucide/issues/670. We recommend using https://simpleicons.org/?q=framer instead. This icon will be removed in v1.0
+E:\毕业论文\bylw-vue\node_modules\lucide-vue-next\dist\lucide-vue-next.suffixed.d.ts:9669: * @deprecated Brand icons have been deprecated and are due to be removed, please refer to https://github.com/lucide-icons/lucide/issues/670. We recommend using https://simpleicons.org/?q=github instead. This icon will be removed in v1.0
+E:\毕业论文\bylw-vue\node_modules\lucide-vue-next\dist\lucide-vue-next.suffixed.d.ts:9682: * @deprecated Brand icons have been deprecated and are due to be removed, please refer to https://github.com/lucide-icons/lucide/issues/670. We recommend using https://simpleicons.org/?q=gitlab instead. This icon will be removed in v1.0
+E:\毕业论文\bylw-vue\node_modules\lucide-vue-next\dist\lucide-vue-next.suffixed.d.ts:10917: * @deprecated Brand icons have been deprecated and are due to be removed, please refer to https://github.com/lucide-icons/lucide/issues/670. We recommend using https://simpleicons.org/?q=instagram instead. This icon will be removed in v1.0
+E:\毕业论文\bylw-vue\node_modules\lucide-vue-next\dist\lucide-vue-next.suffixed.d.ts:11619: * @deprecated Brand icons have been deprecated and are due to be removed, please refer to https://github.com/lucide-icons/lucide/issues/670. We recommend using https://simpleicons.org/?q=linkedin instead. This icon will be removed in v1.0
+E:\毕业论文\bylw-vue\node_modules\lucide-vue-next\dist\lucide-vue-next.suffixed.d.ts:15233: * @deprecated Brand icons have been deprecated and are due to be removed, please refer to https://github.com/lucide-icons/lucide/issues/670. We recommend using https://simpleicons.org/?q=pocket instead. This icon will be removed in v1.0
+E:\毕业论文\bylw-vue\node_modules\lucide-vue-next\dist\lucide-vue-next.suffixed.d.ts:15584: * @deprecated Brand icons have been deprecated and are due to be removed, please refer to https://github.com/lucide-icons/lucide/issues/670. We recommend using https://simpleicons.org/?q=rail-symbol instead. This icon will be removed in v1.0
+E:\毕业论文\bylw-vue\node_modules\lucide-vue-next\dist\lucide-vue-next.suffixed.d.ts:17534: * @deprecated Brand icons have been deprecated and are due to be removed, please refer to https://github.com/lucide-icons/lucide/issues/670. We recommend using https://simpleicons.org/?q=slack instead. This icon will be removed in v1.0
+E:\毕业论文\bylw-vue\node_modules\lucide-vue-next\dist\lucide-vue-next.suffixed.d.ts:20355: * @deprecated Brand icons have been deprecated and are due to be removed, please refer to https://github.com/lucide-icons/lucide/issues/670. We recommend using https://simpleicons.org/?q=trello instead. This icon will be removed in v1.0
+E:\毕业论文\bylw-vue\node_modules\lucide-vue-next\dist\lucide-vue-next.suffixed.d.ts:20563: * @deprecated Brand icons have been deprecated and are due to be removed, please refer to https://github.com/lucide-icons/lucide/issues/670. We recommend using https://simpleicons.org/?q=twitch instead. This icon will be removed in v1.0
+E:\毕业论文\bylw-vue\node_modules\lucide-vue-next\dist\lucide-vue-next.suffixed.d.ts:20589: * @deprecated Brand icons have been deprecated and are due to be removed, please refer to https://github.com/lucide-icons/lucide/issues/670. We recommend using https://simpleicons.org/?q=twitter instead. This icon will be removed in v1.0
+E:\毕业论文\bylw-vue\node_modules\lucide-vue-next\dist\lucide-vue-next.suffixed.d.ts:21941: * @deprecated Brand icons have been deprecated and are due to be removed, please refer to https://github.com/lucide-icons/lucide/issues/670. We recommend using https://simpleicons.org/?q=youtube instead. This icon will be removed in v1.0
+E:\毕业论文\bylw-vue\node_modules\lucide-vue-next\dist\lucide-vue-next.prefixed.d.ts:4508: * @deprecated Brand icons have been deprecated and are due to be removed, please refer to https://github.com/lucide-icons/lucide/issues/670. We recommend using https://simpleicons.org/?q=chromium instead. This icon will be removed in v1.0
+E:\毕业论文\bylw-vue\node_modules\lucide-vue-next\dist\lucide-vue-next.prefixed.d.ts:5938: * @deprecated Brand icons have been deprecated and are due to be removed, please refer to https://github.com/lucide-icons/lucide/issues/670. We recommend using https://simpleicons.org/?q=codepen instead. This icon will be removed in v1.0
+E:\毕业论文\bylw-vue\node_modules\lucide-vue-next\dist\lucide-vue-next.prefixed.d.ts:5951: * @deprecated Brand icons have been deprecated and are due to be removed, please refer to https://github.com/lucide-icons/lucide/issues/670. We recommend using https://simpleicons.org/?q=codesandbox instead. This icon will be removed in v1.0
+E:\毕业论文\bylw-vue\node_modules\lucide-vue-next\dist\lucide-vue-next.prefixed.d.ts:7121: * @deprecated Brand icons have been deprecated and are due to be removed, please refer to https://github.com/lucide-icons/lucide/issues/670. We recommend using https://simpleicons.org/?q=dribbble instead. This icon will be removed in v1.0
+E:\毕业论文\bylw-vue\node_modules\lucide-vue-next\dist\lucide-vue-next.prefixed.d.ts:7537: * @deprecated Brand icons have been deprecated and are due to be removed, please refer to https://github.com/lucide-icons/lucide/issues/670. We recommend using https://simpleicons.org/?q=facebook instead. This icon will be removed in v1.0
+E:\毕业论文\bylw-vue\node_modules\lucide-vue-next\dist\lucide-vue-next.prefixed.d.ts:7628: * @deprecated Brand icons have been deprecated and are due to be removed, please refer to https://github.com/lucide-icons/lucide/issues/670. We recommend using https://simpleicons.org/?q=figma instead. This icon will be removed in v1.0
+E:\毕业论文\bylw-vue\node_modules\lucide-vue-next\dist\lucide-vue-next.prefixed.d.ts:9175: * @deprecated Brand icons have been deprecated and are due to be removed, please refer to https://github.com/lucide-icons/lucide/issues/670. We recommend using https://simpleicons.org/?q=framer instead. This icon will be removed in v1.0
+E:\毕业论文\bylw-vue\node_modules\lucide-vue-next\dist\lucide-vue-next.prefixed.d.ts:9669: * @deprecated Brand icons have been deprecated and are due to be removed, please refer to https://github.com/lucide-icons/lucide/issues/670. We recommend using https://simpleicons.org/?q=github instead. This icon will be removed in v1.0
+E:\毕业论文\bylw-vue\node_modules\lucide-vue-next\dist\lucide-vue-next.prefixed.d.ts:9682: * @deprecated Brand icons have been deprecated and are due to be removed, please refer to https://github.com/lucide-icons/lucide/issues/670. We recommend using https://simpleicons.org/?q=gitlab instead. This icon will be removed in v1.0
+E:\毕业论文\bylw-vue\node_modules\lucide-vue-next\dist\lucide-vue-next.prefixed.d.ts:10917: * @deprecated Brand icons have been deprecated and are due to be removed, please refer to https://github.com/lucide-icons/lucide/issues/670. We recommend using https://simpleicons.org/?q=instagram instead. This icon will be removed in v1.0
+E:\毕业论文\bylw-vue\node_modules\lucide-vue-next\dist\lucide-vue-next.prefixed.d.ts:11619: * @deprecated Brand icons have been deprecated and are due to be removed, please refer to https://github.com/lucide-icons/lucide/issues/670. We recommend using https://simpleicons.org/?q=linkedin instead. This icon will be removed in v1.0
+E:\毕业论文\bylw-vue\node_modules\lucide-vue-next\dist\lucide-vue-next.prefixed.d.ts:15233: * @deprecated Brand icons have been deprecated and are due to be removed, please refer to https://github.com/lucide-icons/lucide/issues/670. We recommend using https://simpleicons.org/?q=pocket instead. This icon will be removed in v1.0
+E:\毕业论文\bylw-vue\node_modules\lucide-vue-next\dist\lucide-vue-next.prefixed.d.ts:15584: * @deprecated Brand icons have been deprecated and are due to be removed, please refer to https://github.com/lucide-icons/lucide/issues/670. We recommend using https://simpleicons.org/?q=rail-symbol instead. This icon will be removed in v1.0
+E:\毕业论文\bylw-vue\node_modules\lucide-vue-next\dist\lucide-vue-next.prefixed.d.ts:17534: * @deprecated Brand icons have been deprecated and are due to be removed, please refer to https://github.com/lucide-icons/lucide/issues/670. We recommend using https://simpleicons.org/?q=slack instead. This icon will be removed in v1.0
+E:\毕业论文\bylw-vue\node_modules\lucide-vue-next\dist\lucide-vue-next.prefixed.d.ts:20355: * @deprecated Brand icons have been deprecated and are due to be removed, please refer to https://github.com/lucide-icons/lucide/issues/670. We recommend using https://simpleicons.org/?q=trello instead. This icon will be removed in v1.0
+E:\毕业论文\bylw-vue\node_modules\lucide-vue-next\dist\lucide-vue-next.prefixed.d.ts:20563: * @deprecated Brand icons have been deprecated and are due to be removed, please refer to https://github.com/lucide-icons/lucide/issues/670. We recommend using https://simpleicons.org/?q=twitch instead. This icon will be removed in v1.0
+E:\毕业论文\bylw-vue\node_modules\lucide-vue-next\dist\lucide-vue-next.prefixed.d.ts:20589: * @deprecated Brand icons have been deprecated and are due to be removed, please refer to https://github.com/lucide-icons/lucide/issues/670. We recommend using https://simpleicons.org/?q=twitter instead. This icon will be removed in v1.0
+E:\毕业论文\bylw-vue\node_modules\lucide-vue-next\dist\lucide-vue-next.prefixed.d.ts:21941: * @deprecated Brand icons have been deprecated and are due to be removed, please refer to https://github.com/lucide-icons/lucide/issues/670. We recommend using https://simpleicons.org/?q=youtube instead. This icon will be removed in v1.0
+
+[Showing results with pagination = limit: 250]
